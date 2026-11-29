@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools==83.0.0", "wheel==0.47.0"]
+requires = ["setuptools==84.1.0", "wheel==0.47.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -28,8 +28,8 @@ dependencies = [
 dev = [
     "pytest==9.1.1",
     "pytest-asyncio==1.4.0",
-    "black==26.5.1",
-    "pylint==4.0.6",
+    "black==26.10.1",
+    "pylint==4.0.9",
     "mypy==2.2.0",
     "isort==8.0.1",
     "pytest-cov==7.1.0",
