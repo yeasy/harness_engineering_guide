@@ -56,6 +56,7 @@ graph TB
 3. **决策**：提取工具调用意图
 4. **执行**：通过工具层执行操作
 5. **学习**：更新记忆和状态
+6. **判断**：决定是否继续下一轮循环
 
 关键设计模式：状态机管理、异步协调、超时控制
 
@@ -107,7 +108,7 @@ graph TB
 - **消息基类**
   - ToolCallMessage（工具调用）
   - ToolResultMessage（工具结果）
-  - TextMessage（文本信息）
+  - Message(type=MessageType.TEXT)（文本消息）
 
 #### 工具调用协议
 

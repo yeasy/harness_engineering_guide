@@ -70,13 +70,12 @@
 # stdio客户端
 client = StdioMCPClient("/path/to/server")
 client.start()
-client.initialize()
+client.discover()
 response = client.send_request("tools/list")
 
 # Streamable HTTP客户端
 client = StreamableHttpMCPClient("http://localhost:8000")
 await client.connect()
-await client.initialize()
 response = await client.send_request("tools/list")
 ```
 

@@ -103,7 +103,7 @@ Harness 明确了自己的职责：
 **OpenClaw**：
 
 - 自驱型设计，支持持久化长期运行
-- WebSocket + 30 分钟心跳机制
+- WebSocket + Heartbeat 心跳机制
 - ClawHub skills/plugins 注册中心
 - MEMORY.md + 每日记忆文件的明文记忆模型，SOUL.md 承担行为约束
 - Lobster 确定性工作流

@@ -196,8 +196,9 @@ Step 4: Send confirmation
 
 ```text
 初期:Approve Always(每次转账都需要人工批准)
-一周后:Ask First(小额转账自动,大额需要确认)
-一月后:Auto with Notification(自动执行并通知用户)
+30 天后:Approve Once(任务开始时批准一次)
+90 天后:Ask First(小额转账自动,大额需要确认)
+180 天后:Auto with Notification(自动执行并通知用户)
 ```
 
 **故障假设**：为可能的失败设计处理

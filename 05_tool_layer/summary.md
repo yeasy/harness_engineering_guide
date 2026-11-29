@@ -49,7 +49,7 @@ flowchart LR
     B --> C["输入验证"]
     C --> D["执行"]
     D --> E["结果处理"]
-    E --> F["持久化"]
+    E --> F["缓存 / 记录交接"]
 
     style A fill:#e8f4f8,stroke:#4a90a4,stroke-width:2px,color:#000000
     style B fill:#fff4e8,stroke:#a49044,stroke-width:2px,color:#000000
