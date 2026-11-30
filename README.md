@@ -75,7 +75,7 @@ MiniHarness 从第一章介绍、第二章搭建脚手架开始，每章在前�
 | 维度 | Codex（性能型） | Claude Code（任务型） | OpenClaw（自驱型） |
 |------|--------------------|-----------------------|--------------------|
 | 核心实现 | Rust | 以官方发布形态为准 | TypeScript/Gateway 架构 |
-| 触发方式 | 用户指令驱动 | 用户指令驱动 | Heartbeat 自主唤醒 + 定时任务 |
+| 触发方式 | 本地 CLI 接收用户指令 | 本地 CLI 接收用户指令，[云端任务](https://code.claude.com/docs/en/routines)可由定时计划、API 调用或 GitHub 事件触发 | Heartbeat 自主唤醒 + 定时任务 |
 | 运行模式 | 按需启动、完成即停 | 按需启动、完成即停 | 持续后台运行 |
 | 工具生态 | skills + core-skills 模块 + MCP | 内置工具 + MCP + skills 扩展 | ClawHub skills/plugins 注册中心 |
 | 记忆模型 | state 模块会话管理 | 公开记忆/compact/hooks 机制 | `MEMORY.md` + 每日记忆文件 |
