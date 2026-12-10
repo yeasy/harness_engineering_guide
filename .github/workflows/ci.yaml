@@ -6,6 +6,11 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+    inputs:
+      latest_mdpress_canary:
+        description: Test the latest stable mdPress release without publishing
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -83,24 +88,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra poppler-utils
-      - name: Resolve latest mdPress release
-        run: |
-          url="$(curl -fsSL --retry 3 -o /dev/null -w '%{url_effective}' https://github.com/yeasy/mdPress/releases/latest)"
-          version="${url##*/v}"
-          test -n "$version" || { echo "could not resolve latest mdPress release"; exit 1; }
-          echo "MDPRESS_VERSION=$version" >> "$GITHUB_ENV"
-          echo "resolved mdPress $version"
-      - name: Install mdPress (checksum-verified)
-        run: |
-          archive="/tmp/mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz"
-          curl -fsSL "https://github.com/yeasy/mdPress/releases/download/v${MDPRESS_VERSION}/mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz" -o "$archive"
-          expected="$(curl -fsSL --retry 3 "https://github.com/yeasy/mdPress/releases/download/v${MDPRESS_VERSION}/checksums.txt" \
-            | awk -v f="mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz" '$2==f {print $1}')"
-          test -n "$expected" || { echo "no published checksum for mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz"; exit 1; }
-          echo "${expected}  $archive" | sha256sum -c -
-          tar xzf "$archive" -C /tmp mdpress
-          sudo install -m 0755 /tmp/mdpress /usr/local/bin/mdpress
-          mdpress --version
+      - name: Install mdPress for this CI build
+        env:
+          MDPRESS_CHANNEL: ${{ inputs.latest_mdpress_canary && 'latest' || 'locked' }}
+        run: bash tools/install-mdpress-ci.sh "$MDPRESS_CHANNEL"
+
       - name: Install locked Mermaid CLI
         env:
           PUPPETEER_SKIP_DOWNLOAD: "true"
@@ -137,7 +129,7 @@ jobs:
       - name: Upload publication artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: harness-engineering-guide
+          name: harness-engineering-guide${{ inputs.latest_mdpress_canary && '-canary' || '' }}
           path: |
             dist/harness_engineering_guide.pdf
             dist/harness_engineering_guide.html

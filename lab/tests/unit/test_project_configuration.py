@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -81,18 +82,24 @@ def test_checkout_never_persists_repository_credentials():
 
 
 def test_artifact_toolchain_versions_and_download_digest_are_pinned():
-    workflows = "\n".join(
-        path.read_text(encoding="utf-8") for path in sorted(WORKFLOWS.glob("*.*ml"))
-    )
-    # mdPress deliberately tracks the latest release rather than a pinned version,
-    # so assert the integrity mechanism instead of a version literal: the archive is
-    # verified against that release's own checksums.txt and a missing entry aborts
-    # the step rather than letting an unverified binary through.
-    assert "releases/latest" in workflows
-    assert "checksums.txt" in workflows
-    assert 'test -n "$expected"' in workflows
-    assert "sha256sum -c -" in workflows
-    assert "version: 3.10" in workflows
+    lock = json.loads((ROOT / "tools" / "mdpress.lock.json").read_text(encoding="utf-8"))
+    assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", lock["version"])
+    assert re.fullmatch(r"[0-9a-f]{40}", lock["commit"])
+    assert set(lock["sha256"]) == {"darwin_arm64", "linux_amd64"}
+    assert all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in lock["sha256"].values())
+
+    for name, job, command in (
+        ("ci.yaml", "artifacts", 'bash tools/install-mdpress-ci.sh "$MDPRESS_CHANNEL"'),
+        ("auto-release.yml", "release", "bash tools/install-mdpress-ci.sh locked"),
+        ("preview-pdf.yml", "update-preview-pdf", "bash tools/install-mdpress-ci.sh locked"),
+    ):
+        text = (WORKFLOWS / name).read_text(encoding="utf-8")
+        steps = yaml.safe_load(text)["jobs"][job]["steps"]
+        assert sum(step.get("run") == command for step in steps) == 1, name
+        assert "releases/latest" not in text, name
+        if name != "ci.yaml":
+            assert "latest_mdpress_canary" not in text, name
+    assert "version: 3.10" in (WORKFLOWS / "ci.yaml").read_text(encoding="utf-8")
 
 
 def test_publication_workflows_use_the_locked_mermaid_cli():

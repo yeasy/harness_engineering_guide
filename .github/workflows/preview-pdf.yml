@@ -39,24 +39,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra poppler-utils
-      - name: Resolve latest mdPress release
-        run: |
-          url="$(curl -fsSL --retry 3 -o /dev/null -w '%{url_effective}' https://github.com/yeasy/mdPress/releases/latest)"
-          version="${url##*/v}"
-          test -n "$version" || { echo "could not resolve latest mdPress release"; exit 1; }
-          echo "MDPRESS_VERSION=$version" >> "$GITHUB_ENV"
-          echo "resolved mdPress $version"
-      - name: Install mdPress (checksum-verified)
-        run: |
-          archive="/tmp/mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz"
-          curl -fsSL "https://github.com/yeasy/mdPress/releases/download/v${MDPRESS_VERSION}/mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz" -o "$archive"
-          expected="$(curl -fsSL --retry 3 "https://github.com/yeasy/mdPress/releases/download/v${MDPRESS_VERSION}/checksums.txt" \
-            | awk -v f="mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz" '$2==f {print $1}')"
-          test -n "$expected" || { echo "no published checksum for mdpress_${MDPRESS_VERSION}_linux_amd64.tar.gz"; exit 1; }
-          echo "${expected}  $archive" | sha256sum -c -
-          tar xzf "$archive" -C /tmp mdpress
-          sudo install -m 0755 /tmp/mdpress /usr/local/bin/mdpress
-          mdpress --version
+      - name: Install locked mdPress
+        run: bash tools/install-mdpress-ci.sh locked
+
       - name: Install pinned MiniHarness dependencies
         run: python -m pip install -e "./lab[dev]"
       - name: Validate preview inputs
@@ -82,6 +67,8 @@ jobs:
             --expected-title "$title"
       - name: Write release notes
         run: |
+          # Markdown code spans in this format string are literal.
+          # shellcheck disable=SC2016
           printf 'Auto-updated preview PDF from `%s`.\n\n- Branch: `%s`\n- Commit: https://github.com/%s/commit/%s\n- Run: https://github.com/%s/actions/runs/%s\n' \
             "${GITHUB_SHA::7}" \
             "$GITHUB_REF_NAME" \
