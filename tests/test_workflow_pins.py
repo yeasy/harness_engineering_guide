@@ -47,6 +47,11 @@ ALLOWED_ACTIONS = frozenset(
     }
 )
 
+VERIFIED_DEPENDENCY_COMPOSITE = (
+    "yeasy/AgentGo/.github/actions/dependency-automerge"
+    "@7e264b13ce67ce1bcda82ea8d1016d15d4ee1a44 # commit 7e264b1"
+)
+
 USES_RE = re.compile(
     r"uses:\s+(?P<action>[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+)@"
     r"(?P<sha>[0-9a-f]{40})\s+#\s+(?P<version>v\d+\.\d+\.\d+)\s*$"
@@ -101,7 +106,11 @@ class WorkflowPinTests(unittest.TestCase):
         """
         for workflow in WORKFLOWS:
             text = workflow.read_text(encoding="utf-8")
-            for line in (l.strip() for l in text.splitlines() if "uses:" in l):
+            uses_lines = [line.strip() for line in text.splitlines() if "uses:" in line]
+            if workflow.name == "dependabot-automerge.yml":
+                self.assertEqual(uses_lines, [f"- uses: {VERIFIED_DEPENDENCY_COMPOSITE}"])
+                continue
+            for line in uses_lines:
                 with self.subTest(workflow=workflow.name, line=line):
                     match = USES_RE.search(line)
                     self.assertIsNotNone(
