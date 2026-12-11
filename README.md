@@ -119,8 +119,8 @@ MiniHarness 从第一章介绍、第二章搭建脚手架开始，每章在前�
 安装 [mdPress](https://github.com/yeasy/mdpress) 后，在仓库根目录启动本地预览，再打开 `http://localhost:9000`。
 
 ```bash
-brew tap yeasy/tap && brew install mdpress
-mdpress serve
+brew install --cask yeasy/tap/mdpress-cli
+mdpress-cli serve
 ```
 
 [默认分支 PDF 预览版](https://github.com/yeasy/harness_engineering_guide/releases/download/preview-pdf/harness_engineering_guide.pdf)随主线更新，正式版本以发布页为准。
