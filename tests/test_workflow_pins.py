@@ -59,6 +59,16 @@ USES_RE = re.compile(
 
 
 class WorkflowPinTests(unittest.TestCase):
+    def test_publication_workflows_apply_linked_cover(self) -> None:
+        for name in ("ci.yaml", "preview-pdf.yml", "auto-release.yml"):
+            text = (WORKFLOW_DIR / name).read_text(encoding="utf-8")
+            self.assertIn("python3-pikepdf", text, name)
+            self.assertRegex(
+                text,
+                r'--output ("?dist/\S+\.pdf"?)\s+/usr/bin/python3 tools/apply_cover\.py \1\s',
+                f"{name}: apply the linked cover to the built PDF before verification",
+            )
+
     def test_workflows_are_present(self) -> None:
         self.assertEqual(
             {w.name for w in WORKFLOWS},

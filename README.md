@@ -2,11 +2,11 @@
 
 设计智能体的运行时、工具、记忆与安全机制，并用 Python 逐步实现 MiniHarness。
 
-**[在线阅读](https://baohua.ai/books/harness_engineering_guide/)** · [GitBook 阅读](https://yeasy.gitbook.io/harness_engineering_guide/di-yi-bu-fen-harness-gong-cheng-ji-chu/01_harness_intro)
+**[在线阅读](https://baohua.ai/books/harness_engineering_guide/)** · [English edition](https://baohua.ai/books/harness_engineering_guide/en/) · [GitBook 阅读](https://yeasy.gitbook.io/harness_engineering_guide/di-yi-bu-fen-harness-gong-cheng-ji-chu/01_harness_intro)
 
 [全书目录（GitHub）](https://github.com/yeasy/harness_engineering_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/harness_engineering_guide/releases/latest)
 
-<img src="cover.png" width="210" alt="智能体 Harness 工程指南封面">
+<a href="https://baohua.ai/"><img src="cover.jpg" width="210" alt="智能体 Harness 工程指南封面"></a>
 
 ## 关于本书
 
