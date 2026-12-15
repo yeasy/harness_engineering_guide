@@ -38,7 +38,7 @@ jobs:
       - name: Install CJK fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra poppler-utils
+          sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra poppler-utils python3-pikepdf
       - name: Install locked mdPress
         run: bash tools/install-mdpress-ci.sh locked
 
@@ -61,6 +61,7 @@ jobs:
             echo "::warning::mdpress attempt $a failed; retrying in 10s"; sleep 10; done; return 1; }
           mkdir -p dist
           mdpress build --format pdf --output dist/harness_engineering_guide.pdf
+          /usr/bin/python3 tools/apply_cover.py dist/harness_engineering_guide.pdf
           title=$(python -c "import json; print(json.load(open('book.json', encoding='utf-8'))['title'])")
           python tools/verify_artifacts.py \
             --pdf dist/harness_engineering_guide.pdf \

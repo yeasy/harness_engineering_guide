@@ -6,7 +6,7 @@
 
 [全书目录（GitHub）](https://github.com/yeasy/harness_engineering_guide/blob/main/SUMMARY.md) · [正式 PDF（发布页）](https://github.com/yeasy/harness_engineering_guide/releases/latest)
 
-<img src="cover.png" width="210" alt="智能体 Harness 工程指南封面">
+<a href="https://baohua.ai/"><img src="cover.jpg" width="210" alt="智能体 Harness 工程指南封面"></a>
 
 ## 关于本书
 
