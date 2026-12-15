@@ -62,10 +62,22 @@ jobs:
           mkdir -p dist
           mdpress build --format pdf --output dist/harness_engineering_guide.pdf
           /usr/bin/python3 tools/apply_cover.py dist/harness_engineering_guide.pdf
+          mdpress build en --format pdf --output dist/harness_engineering_guide-en.pdf
           title=$(python -c "import json; print(json.load(open('book.json', encoding='utf-8'))['title'])")
           python tools/verify_artifacts.py \
             --pdf dist/harness_engineering_guide.pdf \
             --expected-title "$title"
+          test -s dist/harness_engineering_guide-en.pdf
+          en_title=$(sed -n 's/^# //p' en/README.md | sed -n '1p')
+          pdf_title=$(pdfinfo dist/harness_engineering_guide-en.pdf | sed -n 's/^Title:[[:space:]]*//p')
+          if [ -z "$en_title" ] || [ "$pdf_title" != "$en_title" ]; then
+            echo "::error::English PDF title does not match en/README.md"
+            exit 1
+          fi
+          pdftotext -f 2 -l 20 dist/harness_engineering_guide-en.pdf "$RUNNER_TEMP/english.txt"
+          grep -Fq 'Chapter 1' "$RUNNER_TEMP/english.txt"
+          (cd dist && sha256sum harness_engineering_guide.pdf harness_engineering_guide-en.pdf > SHA256SUMS)
+          (cd dist && sha256sum -c SHA256SUMS)
       - name: Write release notes
         run: |
           # Markdown code spans in this format string are literal.
@@ -101,4 +113,4 @@ jobs:
             gh release delete-asset preview-pdf latest.pdf -y
           fi
       - name: Upload preview PDF
-        run: gh release upload preview-pdf dist/harness_engineering_guide.pdf --clobber
+        run: gh release upload preview-pdf dist/harness_engineering_guide.pdf dist/harness_engineering_guide-en.pdf dist/SHA256SUMS --clobber
