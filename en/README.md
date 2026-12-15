@@ -6,7 +6,7 @@ Design an agent’s runtime, tools, memory, and security mechanisms, and build M
 
 [Contents on GitHub](https://github.com/yeasy/harness_engineering_guide/blob/main/en/SUMMARY.md) · [PDF releases (Chinese)](https://github.com/yeasy/harness_engineering_guide/releases/latest)
 
-<a href="https://baohua.ai/"><img src="../cover.jpg" width="210" alt="Harness Engineering Guide cover"></a>
+<a href="https://baohua.ai/"><img src="cover.png" width="210" alt="Harness Engineering Guide cover"></a>
 
 ## About This Book
 
