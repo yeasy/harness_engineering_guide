@@ -4,7 +4,7 @@ Design an agent’s runtime, tools, memory, and security mechanisms, and build M
 
 **[Read online](https://baohua.ai/books/harness_engineering_guide/en/)** · [Chinese edition](https://baohua.ai/books/harness_engineering_guide/) · [GitBook (Chinese)](https://yeasy.gitbook.io/harness_engineering_guide/di-yi-bu-fen-harness-gong-cheng-ji-chu/01_harness_intro)
 
-[Contents on GitHub](https://github.com/yeasy/harness_engineering_guide/blob/main/en/SUMMARY.md) · [PDF releases (Chinese)](https://github.com/yeasy/harness_engineering_guide/releases/latest)
+[Contents on GitHub](https://github.com/yeasy/harness_engineering_guide/blob/main/en/SUMMARY.md) · [Download PDF](https://github.com/yeasy/harness_engineering_guide/releases/download/preview-pdf/harness_engineering_guide-en.pdf)
 
 <a href="https://baohua.ai/"><img src="cover.png" width="210" alt="Harness Engineering Guide cover"></a>
 
@@ -123,7 +123,7 @@ brew install --cask yeasy/tap/mdpress-cli
 mdpress-cli serve
 ```
 
-The [default branch PDF preview](https://github.com/yeasy/harness_engineering_guide/releases/download/preview-pdf/harness_engineering_guide.pdf) updates with the main branch. See the releases page for official versions.
+The [default branch PDF preview](https://github.com/yeasy/harness_engineering_guide/releases/download/preview-pdf/harness_engineering_guide-en.pdf) updates with the main branch. See the releases page for official versions.
 
 </details>
 
