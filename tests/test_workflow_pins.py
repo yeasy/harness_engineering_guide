@@ -49,7 +49,7 @@ ALLOWED_ACTIONS = frozenset(
 
 VERIFIED_DEPENDENCY_COMPOSITE = (
     "yeasy/AgentGo/.github/actions/dependency-automerge"
-    "@7e264b13ce67ce1bcda82ea8d1016d15d4ee1a44 # commit 7e264b1"
+    "@e7de3b3d2684142cf17dffd2b6c8f99bccce8325 # commit e7de3b3"
 )
 
 USES_RE = re.compile(
