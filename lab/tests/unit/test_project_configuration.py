@@ -99,7 +99,10 @@ def test_artifact_toolchain_versions_and_download_digest_are_pinned():
         assert "releases/latest" not in text, name
         if name != "ci.yaml":
             assert "latest_mdpress_canary" not in text, name
-    assert "version: 3.10" in (WORKFLOWS / "ci.yaml").read_text(encoding="utf-8")
+    for name, job in (("ci.yaml", "artifacts"), ("auto-release.yml", "release")):
+        steps = yaml.safe_load((WORKFLOWS / name).read_text(encoding="utf-8"))["jobs"][job]["steps"]
+        pandoc = [step["with"]["version"] for step in steps if step.get("uses", "").startswith("pandoc/actions/setup@")]
+        assert pandoc == ["3.10"], name  # Unquoted, YAML reads 3.10 as the number 3.1.
 
 
 def test_publication_workflows_use_the_locked_mermaid_cli():
