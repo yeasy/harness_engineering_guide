@@ -26,7 +26,7 @@ MCP addresses these problems with a common protocol specification. A single MCP 
 
 ## Chapter Focus
 
-This chapter complements the *Claude Technical Guide* by examining how a harness integrates MCP. It covers protocol design, transports, server development, and integration patterns, then implements a complete MCP client in MiniHarness.
+This chapter complements the [*Claude Technical Guide*](https://baohua.ai/books/claude_guide/en/04_mcp/index.html) by examining how a harness integrates MCP. It covers protocol design, transports, server development, and integration patterns, then implements a complete MCP client in MiniHarness.
 
 ## Key Questions
 

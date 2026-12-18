@@ -18,7 +18,7 @@ This book uses a simple shorthand: **Agent = LLM + Harness**. The language model
 
 The verb *harness* means to bring under control. The noun originally referred to the reins and tack a rider used to control a spirited horse. Just as a rider uses reins and tack to direct a horse’s power, an agent harness turns a language model’s reasoning capabilities into a reliable, controllable, observable production system. Its core subsystems include a runtime engine, a tool layer, a memory subsystem, an orchestration engine, a security framework, and observability infrastructure.
 
-This book leaves the question “What is an agent?” to [The Definitive Guide to Agentic AI](https://yeasy.gitbook.io/agentic_ai_guide). [The Definitive Guide to Context Engineering for Language Models](https://yeasy.gitbook.io/context_engineering_guide) covers how to manage context, and [The Definitive Guide to Language Model Security](https://yeasy.gitbook.io/ai_security_guide) examines AI attacks and defenses in depth. This book addresses one question: **How do you design and build the engineering infrastructure that powers agents?**
+This book leaves the question “What is an agent?” to [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/). [Context Engineering Guide](https://baohua.ai/books/context_engineering_guide/en/) covers how to manage context, and [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/) examines AI attacks and defenses in depth. This book addresses one question: **How do you design and build the engineering infrastructure that powers agents?**
 
 ## Where to Start
 
@@ -68,7 +68,7 @@ These systems change rapidly, so the main text focuses on stable architectural f
 
 **[Claude Code](https://github.com/anthropics/claude-code)** illustrates the harness design of a **task-oriented agent**. Its architecture centers on interactive terminal sessions. It can read and write directly to a codebase, run commands, and connect to MCP. It offers permission modes including default, acceptEdits, plan, auto, dontAsk, and bypassPermissions. Publicly documented mechanisms such as skills, hooks, subagents, and memory/compact let users extend workflows.
 
-**[OpenClaw](https://github.com/openclaw/openclaw)** illustrates the harness design of a **self-directed agent**. It supports background automation through a Gateway control plane, Heartbeat/cron triggers, and a multichannel access layer. Its harness features include the Gateway protocol, configuration-based tool permissions and execution approvals, plain-text memory files (`MEMORY.md` + `memory/YYYY-MM-DD.md`), deterministic Lobster workflows, and ClawHub, a public skills/plugins registry. For more details, see [Mastering OpenClaw](https://yeasy.gitbook.io/openclaw_guide).
+**[OpenClaw](https://github.com/openclaw/openclaw)** illustrates the harness design of a **self-directed agent**. It supports background automation through a Gateway control plane, Heartbeat/cron triggers, and a multichannel access layer. Its harness features include the Gateway protocol, configuration-based tool permissions and execution approvals, plain-text memory files (`MEMORY.md` + `memory/YYYY-MM-DD.md`), deterministic Lobster workflows, and ClawHub, a public skills/plugins registry. For more details, see [OpenClaw Guide](https://baohua.ai/books/openclaw_guide/en/).
 
 These three systems illustrate how harness design trade-offs vary across use cases and technical approaches:
 
@@ -96,14 +96,15 @@ This book is part of the AI Engineering series and complements the other titles:
 
 | Book | Focus | Central Question |
 |------|---------|---------|
-| [AI for Absolute Beginners](https://yeasy.gitbook.io/ai_beginner_guide) | Concepts | What is AI, and how do you use it? |
-| [Prompt Engineering Guide for Language Models](https://yeasy.gitbook.io/prompt_engineering_guide) | Interaction | How do you communicate effectively with language models? |
-| [The Definitive Guide to Context Engineering for Language Models](https://yeasy.gitbook.io/context_engineering_guide) | Techniques | How do you manage an LLM’s context? |
-| [The Definitive Guide to Agentic AI](https://yeasy.gitbook.io/agentic_ai_guide) | Theory | What are the main agent paradigms, and how do agents reason, remember, and collaborate? |
-| [Claude Technical Guide](https://yeasy.gitbook.io/claude_guide) | Product | How do you use the full Claude ecosystem? |
-| [The Definitive Guide to Language Model Security](https://yeasy.gitbook.io/ai_security_guide) | Security | How do attacks, defenses, and compliance apply to AI systems? |
-| [Language Model Principles and Architecture](https://yeasy.gitbook.io/llm_internals) | Fundamentals | How do large language models work, and how are they structured? |
-| [Mastering OpenClaw](https://yeasy.gitbook.io/openclaw_guide) | Practice | How do you deploy and use OpenClaw? |
+| [AI for Beginners](https://baohua.ai/books/ai_beginner_guide/en/) | Concepts | What is AI, and how do you use it? |
+| [Prompt Engineering Guide](https://baohua.ai/books/prompt_engineering_guide/en/) | Interaction | How do you communicate effectively with language models? |
+| [Context Engineering Guide](https://baohua.ai/books/context_engineering_guide/en/) | Techniques | How do you manage an LLM’s context? |
+| [Agentic AI Guide](https://baohua.ai/books/agentic_ai_guide/en/) | Theory | What are the main agent paradigms, and how do agents reason, remember, and collaborate? |
+| [Claude Technical Guide](https://baohua.ai/books/claude_guide/en/) | Product | How do you use the full Claude ecosystem? |
+| [AI Security Guide](https://baohua.ai/books/ai_security_guide/en/) | Security | How do attacks, defenses, and compliance apply to AI systems? |
+| [LLM Internals](https://baohua.ai/books/llm_internals/en/) | Fundamentals | How do large language models work, and how are they structured? |
+| [OpenClaw Guide](https://baohua.ai/books/openclaw_guide/en/) | Practice | How do you deploy and use OpenClaw? |
+| [Software Engineering in the Age of AI](https://baohua.ai/books/ai_software_engineering_guide/en/) | Engineering practice | How do you deliver reliable software with coding agents? |
 |**This book: Harness Engineering Guide**|**Infrastructure**|**How do you build the engineering systems that power agents?**|
 
 </details>

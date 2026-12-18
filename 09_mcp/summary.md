@@ -6,7 +6,7 @@
 
 #### 9.1 Harness 中的 MCP 集成设计
 
-（MCP 协议基础已移交《Claude 技术指南》第四章，本节仅回顾理解集成设计所需的要点。）
+（MCP 协议基础已移交[《Claude 技术指南》第四章](https://baohua.ai/books/claude_guide/04_mcp/index.html)，本节仅回顾理解集成设计所需的要点。）
 
 **MCP 的核心定义**：
 

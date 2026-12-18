@@ -2,7 +2,7 @@
 
 Agents interact with external systems through tool calls. A malicious call can expose data, damage a system, or grant an agent additional privileges. **Harness security** focuses on detecting and blocking dangerous operations at runtime.
 
-This chapter complements the *AI Security Guide*. AI security research focuses on model alignment and defenses against prompt injection. Harness security focuses on operating system–level safeguards, including path validation, permission controls, sandbox isolation, and detection of dangerous commands. Agent systems need these safeguards as they move from the lab to production.
+This chapter complements the [*AI Security Guide*](https://baohua.ai/books/ai_security_guide/en/). AI security research focuses on model alignment and defenses against prompt injection. Harness security focuses on operating system–level safeguards, including path validation, permission controls, sandbox isolation, and detection of dangerous commands. Agent systems need these safeguards as they move from the lab to production.
 
 ## Core Topics
 

@@ -155,7 +155,7 @@ Harness 明确了自己的职责：
 
 ### 阅读建议
 
-- 如果对 Agent 的基本概念不熟悉，建议先阅读 [《智能体 AI 权威指南》](https://github.com/yeasy/agentic_ai_guide)
+- 如果对 Agent 的基本概念不熟悉，建议先阅读 [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/)
 - 如果急于动手，可以跳过 1.3 和 1.4 小节，直接阅读 1.5 并开始 MiniHarness 项目
 - 如果想深入理解设计哲学，可精读 1.4 小节的论证
 

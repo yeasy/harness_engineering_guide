@@ -155,7 +155,7 @@ Topics include MCP integration, production deployment, reliability engineering, 
 
 ### Reading Suggestions
 
-- If you are unfamiliar with basic agent concepts, start with [*The Definitive Guide to Agentic AI*](https://github.com/yeasy/agentic_ai_guide).
+- If you are unfamiliar with basic agent concepts, start with [*Agentic AI Guide*](https://baohua.ai/books/agentic_ai_guide/en/).
 - If you want to start coding right away, skip Sections 1.3 and 1.4 and go directly to Section 1.5 to begin the MiniHarness project.
 - For a deeper understanding of the design philosophy, read the arguments in Section 1.4 closely.
 

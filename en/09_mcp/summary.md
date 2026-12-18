@@ -4,7 +4,7 @@
 
 #### 9.1 Designing MCP Integration for a Harness
 
-Chapter 4 of the *Claude Technical Guide* covers MCP fundamentals. This section reviews the concepts needed for integration.
+[Chapter 4 of the *Claude Technical Guide*](https://baohua.ai/books/claude_guide/en/04_mcp/index.html) covers MCP fundamentals. This section reviews the concepts needed for integration.
 
 **Core MCP concepts**:
 

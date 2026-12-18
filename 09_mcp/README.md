@@ -24,7 +24,7 @@ MCP 用统一的协议规范解决了这些问题：一个 MCP Server 可以为�
 
 ## 本章的定位
 
-本章从协议设计哲学讲起，依次讨论传输层、服务端开发和 Harness 中的集成模式，最后在 MiniHarness 中实现完整的 MCP 客户端。本章与《Claude 技术指南》中的 MCP 章节互补，侧重 Harness 框架中的工程实现。
+本章从协议设计哲学讲起，依次讨论传输层、服务端开发和 Harness 中的集成模式，最后在 MiniHarness 中实现完整的 MCP 客户端。本章与[《Claude 技术指南》](https://baohua.ai/books/claude_guide/04_mcp/index.html)中的 MCP 章节互补，侧重 Harness 框架中的工程实现。
 
 ## 核心问题
 

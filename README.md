@@ -18,7 +18,7 @@
 
 Harness 一词意为“驾驭”，原指骑手驾驭烈马所用的缰绳和鞍具系统。骑手借缰绳和鞍具把烈马的奔腾之力化为可控的前行；Agent Harness 则把大模型的推理能力转化为可靠、可控、可观测的生产级系统。它包含运行时引擎、工具层、记忆子系统、编排引擎、安全体系和可观测性基础设施等核心子系统。
 
-本书不讲“Agent 是什么”，这是 [《智能体 AI 权威指南》](https://yeasy.gitbook.io/agentic_ai_guide) 的主题；不讲“上下文如何管理”，这属于 [《大模型上下文工程权威指南》](https://yeasy.gitbook.io/context_engineering_guide) 的范围；也不讲“AI 安全攻防”，[《大模型安全权威指南》](https://yeasy.gitbook.io/ai_security_guide) 已有深入论述。本书只回答一个问题： **如何设计和构建驱动智能体的工程基础设施**。
+本书不讲“Agent 是什么”，这是 [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/) 的主题；不讲“上下文如何管理”，这属于 [《大模型上下文工程权威指南》](https://baohua.ai/books/context_engineering_guide/) 的范围；也不讲“AI 安全攻防”，[《大模型安全权威指南》](https://baohua.ai/books/ai_security_guide/) 已有深入论述。本书只回答一个问题： **如何设计和构建驱动智能体的工程基础设施**。
 
 ## 从哪里开始
 
@@ -68,7 +68,7 @@ MiniHarness 从第一章介绍、第二章搭建脚手架开始，每章在前�
 
 **[Claude Code](https://github.com/anthropics/claude-code)** 代表 **任务型智能体** 的 Harness 范式。它围绕终端交互场景构建工程系统，核心特色包括：可直接读写代码库、运行命令、接入 MCP，提供 default、acceptEdits、plan、auto、dontAsk、bypassPermissions 等权限模式，并通过 skills、hooks、subagents、memory/compact 等公开机制扩展工作流。
 
-**[OpenClaw](https://github.com/openclaw/openclaw)** 代表 **自驱型智能体** 的 Harness 范式。它通过 Gateway 控制平面、Heartbeat/cron 触发机制和多渠道接入层，支持后台自动化运行。其 Harness 特色包括：Gateway 协议、基于配置的工具权限与执行审批、`MEMORY.md` + `memory/YYYY-MM-DD.md` 的明文记忆文件、Lobster 确定性工作流，以及作为公开 skills/plugins 注册中心的 ClawHub。更多内容可参考 [《OpenClaw 从入门到精通》](https://yeasy.gitbook.io/openclaw_guide)。
+**[OpenClaw](https://github.com/openclaw/openclaw)** 代表 **自驱型智能体** 的 Harness 范式。它通过 Gateway 控制平面、Heartbeat/cron 触发机制和多渠道接入层，支持后台自动化运行。其 Harness 特色包括：Gateway 协议、基于配置的工具权限与执行审批、`MEMORY.md` + `memory/YYYY-MM-DD.md` 的明文记忆文件、Lobster 确定性工作流，以及作为公开 skills/plugins 注册中心的 ClawHub。更多内容可参考 [《OpenClaw 入门到精通》](https://baohua.ai/books/openclaw_guide/)。
 
 这三个系统分别展示了 Harness 工程在不同场景和技术路线下的设计取舍：
 
@@ -96,14 +96,15 @@ MiniHarness 从第一章介绍、第二章搭建脚手架开始，每章在前�
 
 | 图书 | 聚焦层次 | 核心问题 |
 |------|---------|---------|
-| [零基础学 AI](https://yeasy.gitbook.io/ai_beginner_guide) | 概念层 | AI 是什么、怎么用 |
-| [大模型提示词工程指南](https://yeasy.gitbook.io/prompt_engineering_guide) | 交互层 | 如何与大模型高效对话 |
-| [大模型上下文工程权威指南](https://yeasy.gitbook.io/context_engineering_guide) | 技术层 | 如何管理 LLM 的上下文 |
-| [智能体 AI 权威指南](https://yeasy.gitbook.io/agentic_ai_guide) | 理论层 | Agent 的范式、推理、记忆与协作 |
-| [Claude 技术指南](https://yeasy.gitbook.io/claude_guide) | 产品层 | Claude 生态的全面使用 |
-| [大模型安全权威指南](https://yeasy.gitbook.io/ai_security_guide) | 安全层 | AI 系统的攻防与合规 |
-| [大模型原理与架构](https://yeasy.gitbook.io/llm_internals) | 原理层 | 大语言模型底层逻辑与架构 |
-| [OpenClaw 从入门到精通](https://yeasy.gitbook.io/openclaw_guide) | 实践层 | OpenClaw 的部署与使用 |
+| [零基础学 AI](https://baohua.ai/books/ai_beginner_guide/) | 概念层 | AI 是什么、怎么用 |
+| [大模型提示词工程指南](https://baohua.ai/books/prompt_engineering_guide/) | 交互层 | 如何与大模型高效对话 |
+| [大模型上下文工程权威指南](https://baohua.ai/books/context_engineering_guide/) | 技术层 | 如何管理 LLM 的上下文 |
+| [智能体 AI 权威指南](https://baohua.ai/books/agentic_ai_guide/) | 理论层 | Agent 的范式、推理、记忆与协作 |
+| [Claude 技术指南](https://baohua.ai/books/claude_guide/) | 产品层 | Claude 生态的全面使用 |
+| [大模型安全权威指南](https://baohua.ai/books/ai_security_guide/) | 安全层 | AI 系统的攻防与合规 |
+| [大模型原理与架构](https://baohua.ai/books/llm_internals/) | 原理层 | 大语言模型底层逻辑与架构 |
+| [OpenClaw 入门到精通](https://baohua.ai/books/openclaw_guide/) | 实践层 | OpenClaw 的部署与使用 |
+| [AI 时代的软件工程](https://baohua.ai/books/ai_software_engineering_guide/) | 工程实践层 | 如何用编码智能体交付可靠的软件 |
 |**本书：Harness 工程**|**基础设施层**|**如何构建驱动 Agent 的工程系统**|
 
 </details>
