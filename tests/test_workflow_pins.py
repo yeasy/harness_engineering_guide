@@ -47,9 +47,11 @@ ALLOWED_ACTIONS = frozenset(
     }
 )
 
+# This action receives a write token. Review its source before accepting a new SHA.
+VERIFIED_AUTOMERGE_SHA = "dc81f36b082fbe7e41bc435b04e1687023f8b7be"
 VERIFIED_DEPENDENCY_COMPOSITE = (
     "yeasy/AgentGo/.github/actions/dependency-automerge"
-    "@e7de3b3d2684142cf17dffd2b6c8f99bccce8325 # commit e7de3b3"
+    f"@{VERIFIED_AUTOMERGE_SHA} # commit {VERIFIED_AUTOMERGE_SHA[:7]}"
 )
 
 USES_RE = re.compile(
