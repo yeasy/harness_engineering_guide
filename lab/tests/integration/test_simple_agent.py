@@ -102,3 +102,35 @@ async def test_simple_agent_routes_tools_through_harness_application():
     assert response == "done"
     assert tool.calls == 1
     assert "tool.completed" in [event.event_type for event in application.event_trace]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("reason", ["length", "content_filter", None])
+async def test_incomplete_response_does_not_finish_or_execute_tools(reason, capsys):
+    module = load_example_module()
+
+    class InterruptedLLM(TwoTurnLLM):
+        async def chat_completion(self, **kwargs):
+            response = await super().chat_completion(**kwargs)
+            choice = response["choices"][0]
+            choice["finish_reason"] = reason
+            if reason != "length":
+                choice["message"] = {"role": "assistant", "content": "partial"}
+            return response
+
+    application = HarnessApplication(tool_registry=ToolRegistry())
+    agent = module.SimpleAgent(llm=InterruptedLLM(), application=application)
+    with pytest.raises(RuntimeError, match="finish_reason"):
+        await agent.run("test")
+    assert "Agent 完成" not in capsys.readouterr().out
+    assert not any(event.event_type.startswith("tool.") for event in application.event_trace)
+
+
+@pytest.mark.asyncio
+async def test_turn_limit_never_returns_the_last_tool_result():
+    module = load_example_module()
+    application = HarnessApplication(tool_registry=ToolRegistry())
+    agent = module.SimpleAgent(llm=TwoTurnLLM(), application=application)
+    agent.max_turns = 1
+    with pytest.raises(RuntimeError, match="最大轮数"):
+        await agent.run("test")

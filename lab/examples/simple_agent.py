@@ -131,7 +131,9 @@ class LLMClient:
                 except json.JSONDecodeError:
                     continue
 
-                choice = chunk.get("choices", [{}])[0]
+                if not chunk.get("choices"):
+                    continue
+                choice = chunk["choices"][0]
                 delta = choice.get("delta", {})
                 finish_reason = choice.get("finish_reason") or finish_reason
 
@@ -173,7 +175,7 @@ class LLMClient:
             "choices": [
                 {
                     "message": message,
-                    "finish_reason": finish_reason or "stop",
+                    "finish_reason": finish_reason,
                 }
             ],
         }
@@ -240,16 +242,19 @@ class SimpleAgent:
 
             choice = response["choices"][0]
             assistant_msg = choice["message"]
-            finish_reason = choice.get("finish_reason", "stop")
+            finish_reason = choice.get("finish_reason")
+            tool_calls = assistant_msg.get("tool_calls") or []
+            expected = "tool_calls" if tool_calls else "stop"
+            if finish_reason != expected:
+                raise RuntimeError(f"模型响应未完成或不一致：finish_reason={finish_reason!r}")
 
             # 将 assistant 消息加入历史
             self.messages.append(assistant_msg)
 
             # Step 2: 检查是否有工具调用
-            tool_calls = assistant_msg.get("tool_calls", [])
-
             if not tool_calls:
-                # 没有工具调用，Agent 结束
+                if not (assistant_msg.get("content") or "").strip():
+                    raise RuntimeError("模型没有返回最终文本")
                 print(f"\n✅ Agent 完成（共 {turn + 1} 轮）")
                 return assistant_msg.get("content", "")
 
@@ -301,8 +306,7 @@ class SimpleAgent:
 
             print()
 
-        print(f"⚠️  达到最大轮数 ({self.max_turns})")
-        return self.messages[-1].get("content", "")
+        raise RuntimeError(f"达到最大轮数 ({self.max_turns})，尚未生成最终回复")
 
 
 # ============================================================================
@@ -347,7 +351,10 @@ async def main():
 
     # 创建并运行 Agent
     agent = SimpleAgent(llm=llm, application=application)
-    final_response = await agent.run(user_input)
+    try:
+        final_response = await agent.run(user_input)
+    except RuntimeError as error:
+        sys.exit(f"Agent 未完成：{error}")
 
     print(f"\n{'='*60}")
     print(f"最终回复:\n{final_response}")
