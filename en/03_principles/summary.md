@@ -204,7 +204,7 @@ After 180 days: Auto with Notification (execute automatically and notify the use
 **Assume Failure**: Plan how to handle potential failures.
 
 ```text
-Failure scenario 1: Network timeout → Retry 3 times
+Failure scenario 1: Network timeout → Retry 3 times with the same idempotency key
 Failure scenario 2: Insufficient funds → Notify the user
 Failure scenario 3: External API outage → Use cached exchange rates
 Failure scenario 4: Multiple failed transfers → Trip the circuit breaker and stop new transfers
@@ -241,18 +241,20 @@ The MiniHarness project applies these principles in the following ways.
 Implement the constraints-first principle in the tool registry:
 
 ```python
-# Chapter 2 already defined ToolRegistry
-# Chapter 3 should add permission checks
+# Add permission checks to the ToolRegistry from Chapter 2
 
-from mini_harness.security.permissions import PermissionDecisionEngine
+from mini_harness.security.permissions import Decision, PermissionDecisionEngine
 
 class ToolRegistry:
-    async def call_tool(self, tool_name, params):
-        # Check permissions first
-        if not await permission_manager.check_permission(tool_name):
-            raise PermissionError(f"Tool {tool_name} not allowed")
+    def __init__(self, permissions: PermissionDecisionEngine):
+        self.permissions = permissions
 
-        # Then execute the tool
+    async def call_tool(self, tool_name, params, user_id):
+        # Neither ASK_USER nor DENY runs the tool, but ASK_USER may be retried after approval
+        decision = self.permissions.decide(tool_name, user_id)
+        if decision != Decision.ALLOW:
+            raise PermissionError(f"{tool_name}: {decision.name}")
+
         return await self._execute_tool(tool_name, params)
 ```
 
@@ -261,25 +263,25 @@ class ToolRegistry:
 Use structured logging to make execution verifiable:
 
 ```python
-# Add audit logging
+# Add execution logs
 
 from mini_harness.reliability.logging import StructuredLogger
 
 class ToolExecutor:
+    def __init__(self, logger: StructuredLogger):
+        self.logger = logger
+
     async def execute(self, tool_name, params):
-        logger.info("Tool execution started", extra={
-            "tool_name": tool_name,
-            "params": params
-        })
+        self.logger.info("Tool execution started", tool_name=tool_name)
 
         result = await self._execute_tool(tool_name, params)
 
-        logger.info("Tool execution completed", extra={
-            "tool_name": tool_name,
-            "status": result.status,
-            "duration_ms": result.duration
-        })
-
+        self.logger.log_tool_call(
+            tool_name,
+            duration_ms=result.execution_time * 1000,
+            status="success" if result.success else "error",
+            error=result.error_type
+        )
         return result
 ```
 
@@ -294,19 +296,16 @@ from mini_harness.security.permissions import PermissionLevel
 
 class AgentTrustManager:
     async def update_trust_level(self, agent_id):
-        # Evaluate whether to raise the trust level
-        # Adjust the permission level based on the agent's history
-        history = await self.get_agent_history(agent_id)
-
-        # Simplified promotion logic - actual implementations may be more complex
-        if history.success_rate > 0.95:
-            new_level = PermissionLevel.AUTO
-        else:
-            new_level = PermissionLevel.ASK
-
         current_level = await self.get_agent_level(agent_id)
-        if new_level and new_level.value > current_level.value:
-            await self.promote_agent(agent_id, new_level)
+
+        # Automate only ASK → AUTO. DENY is an explicit prohibition that no success rate can lift
+        if current_level != PermissionLevel.ASK:
+            return
+
+        # Simplified promotion criteria; see 3.3.4 for the full version
+        history = await self.get_agent_history(agent_id)
+        if history.total_operations >= 1000 and history.success_rate >= 0.995:
+            await self.promote_agent(agent_id, PermissionLevel.AUTO)
 ```
 
 #### Assuming Failure in MiniHarness
@@ -314,35 +313,43 @@ class AgentTrustManager:
 Implement fault tolerance mechanisms to handle failures:
 
 ```python
-# Add retry and fallback mechanisms
+# Add retries and graceful degradation
 
-from mini_harness.reliability.resilience import RetryConfig, CircuitBreaker
+import asyncio
+import json
+from mini_harness.reliability.resilience import RetryConfig
 
 class ResilientToolExecutor:
-    async def execute(self, tool_name, params):
-        # Configure retries
-        retry_config = RetryConfig(max_attempts=3, initial_delay=1.0)
+    # PermissionError is a subclass of OSError, so list the retryable exceptions explicitly
+    RETRY = RetryConfig(
+        max_attempts=3, retryable_exceptions={ConnectionError, TimeoutError}
+    )
 
-        try:
-            # Execute the tool call with retries
-            attempt = 1
-            while attempt <= retry_config.max_attempts:
-                try:
-                    return await self.tool_registry.call_tool(tool_name, params)
-                except Exception as e:
-                    if not retry_config.should_retry(e):
-                        raise
-                    if attempt >= retry_config.max_attempts:
-                        raise
-                    delay = retry_config.calculate_delay(attempt)
-                    await asyncio.sleep(delay)
-                    attempt += 1
-        except Exception as e:
-            # Fall back to a cached result or a default value
-            cached = self.cached_results.get(tool_name)
-            if cached:
-                return cached
-            return self.default_value_for(tool_name)
+    def __init__(self, tool_registry, read_only_tools):
+        self.tool_registry = tool_registry
+        self.read_only_tools = read_only_tools
+        self.cached_results = {}
+
+    async def execute(self, tool_name, params, user_id):
+        # A write may already have taken effect, so never retry it automatically or pass off an old result as success
+        if tool_name not in self.read_only_tools:
+            return await self.tool_registry.call_tool(tool_name, params, user_id)
+
+        cache_key = (user_id, tool_name, json.dumps(params, sort_keys=True))
+        for attempt in range(1, self.RETRY.max_attempts + 1):
+            try:
+                result = await self.tool_registry.call_tool(tool_name, params, user_id)
+            except Exception as e:
+                if not self.RETRY.should_retry(e):
+                    raise
+                if attempt == self.RETRY.max_attempts:
+                    if cache_key in self.cached_results:
+                        return self.cached_results[cache_key]
+                    raise
+                await asyncio.sleep(self.RETRY.calculate_delay(attempt))
+            else:
+                self.cached_results[cache_key] = result
+                return result
 ```
 
 ### Evaluation Checklists

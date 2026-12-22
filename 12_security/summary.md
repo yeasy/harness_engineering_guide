@@ -25,7 +25,7 @@ Claude Code 的 default、acceptEdits、plan、auto、dontAsk、bypassPermission
 
 三层护栏用于阻止危险操作：
 
-1. 危险命令检测：通过 AST 分析识别多种禁止命令及其管道组合
+1. 危险命令检测：解析命令结构，检查管道中每一段实际执行的命令，无法判断的语法一律拒绝
 2. 约束护栏：只读约束、参数范围约束、超时强制
 3. 审计日志：记录所有防护决策
 
@@ -37,11 +37,11 @@ Claude Code 的 default、acceptEdits、plan、auto、dontAsk、bypassPermission
 |----|-----------|--------|
 | 1 | 缓冲区溢出 | 长度检查 |
 | 2 | 多重编码 | 迭代 URL 解码 |
-| 3 | Unicode 规范化 | NFC 标准化 |
+| 3 | Unicode 规范化 | NFC 规范化，拒绝兼容分隔符 |
 | 4 | 平台特性 | 斜杠统一、./移除 |
 | 5 | 符号链接、.. | realpath + 边界检查 |
 
-第五层是核心：用 `realpath()` 实际解析文件系统，并检查解析后的路径是否在基目录内（注意：必须追加“/”避免前缀匹配误判）。
+第五层是核心：用 `realpath()` 实际解析文件系统，再用 `commonpath()` 检查解析后的路径是否在基目录内，不能只比较字符串前缀。
 
 #### 5. 实战集成
 
@@ -49,7 +49,7 @@ MiniHarness 安全层集成所有防护：
 
 - PermissionDecisionEngine：权限决策
 - PathValidator：路径校验（5 层）
-- GuardrailFramework：护栏检查
+- DangerousCommandDetector：危险命令检测
 - SecureToolExecutor：统一执行
 
 这些代码可作为生产安全层的教学骨架；落地前还需补齐 12.2 的细粒度权限、沙箱和审计配置。

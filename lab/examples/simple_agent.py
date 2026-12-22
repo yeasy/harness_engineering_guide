@@ -14,7 +14,7 @@ MiniHarness 最小智能体示例
   # OpenAI
   read -rsp "LLM_API_KEY: " LLM_API_KEY; echo; export LLM_API_KEY
   export LLM_BASE_URL="https://api.openai.com/v1"
-  export LLM_MODEL="gpt-4o-mini"
+  export LLM_MODEL="gpt-6-luna"
   python examples/simple_agent.py "读取 README.md 并总结项目"
 
   # DeepSeek
@@ -98,11 +98,16 @@ class LLMClient:
         body = {
             "model": self.model,
             "messages": messages,
-            "max_tokens": 4096,
             "stream": stream,
         }
+        # OpenAI 官方接口与多数兼容服务的参数名不同
+        is_openai = self.base_url == "https://api.openai.com/v1"
+        body["max_completion_tokens" if is_openai else "max_tokens"] = 4096
         if tools:
             body["tools"] = tools
+            if is_openai and self.model.startswith("gpt-6"):
+                # GPT-6 系列在 Chat Completions 中只有关闭推理才支持函数调用
+                body["reasoning_effort"] = "none"
 
         async with httpx.AsyncClient(timeout=120) as client:
             if stream:

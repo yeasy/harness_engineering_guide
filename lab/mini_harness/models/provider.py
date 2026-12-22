@@ -49,7 +49,7 @@ class ModelConfig:
 
     Args:
         provider: 模型提供者类型（CLAUDE 或 OPENAI）
-        model_id: 模型名称（如 "gpt-4o", "deepseek-flash", "qwen-plus"）
+        model_id: 模型名称（如 "gpt-6-luna", "deepseek-flash", "qwen-plus"）
         api_key: API 密钥
         base_url: API base URL（用于兼容服务，如 "https://api.deepseek.com"）
         timeout: 请求超时（秒）
@@ -293,10 +293,8 @@ class OpenAIProvider(BaseProvider):
         kwargs = self._chat_completion_kwargs(
             model=self.config.model_id,
             messages=api_messages,
+            tools=tools,
         )
-        if tools:
-            # 将 MiniHarness 工具格式转换为 OpenAI function calling 格式
-            kwargs["tools"] = self._convert_tools(tools)
 
         response = self.client.chat.completions.create(**kwargs)
         choice = response.choices[0]
@@ -346,27 +344,38 @@ class OpenAIProvider(BaseProvider):
             model=self.config.model_id,
             messages=api_messages,
             stream=True,
+            tools=tools,
         )
-        if tools:
-            kwargs["tools"] = self._convert_tools(tools)
 
         response = self.client.chat.completions.create(**kwargs)
         for chunk in response:
             if chunk.choices and chunk.choices[0].delta.content:
                 yield chunk.choices[0].delta.content
 
-    def _chat_completion_kwargs(self, **kwargs) -> Dict[str, Any]:
+    def _chat_completion_kwargs(
+        self, tools: Optional[List[Dict]] = None, **kwargs
+    ) -> Dict[str, Any]:
         token_param = (
             "max_completion_tokens"
             if self._uses_reasoning_completion_tokens()
             else "max_tokens"
         )
         kwargs[token_param] = self.config.max_tokens
+        if tools:
+            # 将 MiniHarness 工具格式转换为 OpenAI function calling 格式
+            kwargs["tools"] = self._convert_tools(tools)
+            if self.config.model_id.startswith("gpt-6") and self._is_first_party():
+                # GPT-6 系列在 Chat Completions 中只有关闭推理才支持函数调用
+                kwargs["reasoning_effort"] = "none"
         return kwargs
 
     def _uses_reasoning_completion_tokens(self) -> bool:
-        if not self.config.model_id.startswith("o"):
-            return False
+        return (
+            self.config.model_id.startswith(("o", "gpt-5", "gpt-6"))
+            and self._is_first_party()
+        )
+
+    def _is_first_party(self) -> bool:
         return self.config.base_url is None or self._is_first_party_openai_base_url(
             self.config.base_url
         )

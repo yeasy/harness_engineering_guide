@@ -70,7 +70,7 @@ Each stage has a clearly defined responsibility and its own error handling mecha
 ### Why Dynamic Loading Matters
 
 - **Lazy loading with shouldDefer**: Save memory by using context to decide whether to load a tool.
-- **6 priority levels for loading**: OpenClaw's tiered loading strategy supports flexible tool organization.
+- **Seven priority levels for loading skills**: OpenClaw loads skills from sources ranging from the workspace to plugins. For duplicate names, the higher-precedence source wins.
 - **Dynamic MCP registration**: Enable plug-and-play integration of third-party tools.
 - **Schema caching**: Reduce the cost of repeatedly building schemas.
 
@@ -82,7 +82,7 @@ Each stage has a clearly defined responsibility and its own error handling mecha
 | Execution mode | Concurrent | Sequential |
 | Interface design | Generic type Tool<I,O,P> | Tool Protocol |
 | Permission model | check_permissions() | Tool policies and access levels |
-| Loading strategy | shouldDefer | 6 priority levels |
+| Loading strategy | shouldDefer | Seven priority levels |
 | Caching | FileStateCache | Session memory |
 
 ### Lessons from Implementing MiniHarness

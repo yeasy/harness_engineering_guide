@@ -326,6 +326,8 @@ class TestDangerousCommandDetector:
         [
             'bash -c "rm -rf /tmp/x"',
             'sh -c "rm -rf /tmp/x"',
+            'bash -lc "rm -rf /tmp/x"',
+            "python3 -Ic \"open('/tmp/x', 'w').write('x')\"",
             "python -c \"open('/tmp/x', 'w').write('x')\"",
             "python3 -c \"open('/tmp/x', 'w').write('x')\"",
             "node -e \"require('fs').writeFileSync('/tmp/x', 'x')\"",

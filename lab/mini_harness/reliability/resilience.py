@@ -12,10 +12,10 @@ from typing import Any, Callable, Optional, Set, Type, TypeVar
 F = TypeVar("F", bound=Callable[..., Any])
 
 # 可恢复的异常类型 - 仅对这些异常进行重试
+# 不含 OSError：它的子类 PermissionError、FileNotFoundError 重试也不会成功
 RETRYABLE_EXCEPTIONS: Set[Type[Exception]] = {
     ConnectionError,
     TimeoutError,
-    OSError,
 }
 
 

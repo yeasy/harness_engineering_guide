@@ -104,6 +104,7 @@ graph TD
     C8 --> C8c["monitoring.py"]
     C8 --> C8d["logging.py"]
     C8 --> C8e["resilience.py"]
+    C8 --> C8f["redaction.py"]
 
     B3 --> C9["<b>security/</b><br/>安全防护第12章"]
     C9 --> C9a["__init__.py"]
@@ -118,6 +119,7 @@ graph TD
 
     B --> D["<b>examples/</b><br/>使用示例"]
     D --> D1["simple_agent.py"]
+    D --> D2["streamable_http_transport.py"]
 
     B --> E["<b>tests/</b><br/>测试套件第13章"]
     E --> E1["../conftest.py"]
@@ -400,9 +402,9 @@ MiniHarness 兼容所有 OpenAI API 格式的 LLM 服务。复制 `.env.example`
 cp .env.example .env
 
 # 支持的服务（任选其一）
-# OpenAI
+# OpenAI 或其他兼容服务;simple_agent.py 使用 max_tokens 参数,所选模型须支持
 read -rsp "LLM_API_KEY: " LLM_API_KEY; echo; export LLM_API_KEY
-export LLM_BASE_URL="https://api.openai.com/v1" LLM_MODEL="gpt-5.4-mini"
+export LLM_BASE_URL="<BASE_URL>" LLM_MODEL="<MODEL_ID>"
 # DeepSeek
 export LLM_API_KEY="<LLM_API_KEY>" LLM_BASE_URL="https://api.deepseek.com" LLM_MODEL="deepseek-flash"
 # Ollama 本地模型(无需付费 API Key)
@@ -475,18 +477,20 @@ print(response.tool_calls)
 ```python
 from mini_harness.models.provider import ModelConfig, ModelProviderType, ModelSelectionEngine, ProviderMessage
 
-primary = ModelConfig(ModelProviderType.OPENAI, "gpt-5.4", api_key="<LLM_API_KEY>")
-fallback = ModelConfig(ModelProviderType.OPENAI, "gpt-5.4-mini", api_key="<LLM_API_KEY>")
+primary = ModelConfig(ModelProviderType.OPENAI, "deepseek-flash", api_key="<LLM_API_KEY>",
+                      base_url="https://api.deepseek.com")
+fallback = ModelConfig(ModelProviderType.OPENAI, "qwen2.5:7b", api_key="ollama",
+                       base_url="http://localhost:11434/v1")
 
 engine = ModelSelectionEngine(primary, fallback_chain=[fallback])
-provider = engine.select_model()  # 自动选择可用的模型
+provider = engine.select_model()  # 按顺序选择熔断器未打开的模型
 
 try:
     response = provider.complete([ProviderMessage("user", "Hello")])
     engine.mark_success(provider.config.model_id)
 except Exception:
     engine.mark_failure(provider.config.model_id)
-    # 下次调用 select_model() 会自动切换到 fallback
+    # 连续失败 3 次后熔断,此后 select_model() 返回 fallback
 ```
 
 ### 架构总览图
@@ -545,6 +549,8 @@ graph TD
 | reliability/tracing.py | 11 | 链路追踪 |
 | reliability/monitoring.py | 11 | 指标收集 |
 | reliability/logging.py | 11 | 日志系统 |
+| reliability/redaction.py | 11 | 日志与追踪的敏感信息脱敏 |
+| reliability/resilience.py | 11 | 重试与熔断 |
 | security/permissions.py | 12.2 | 权限系统 |
 | security/path_validator.py | 12.4 | 路径校验 |
 | security/guardrails.py | 12.3 | 护栏防护 |
@@ -627,14 +633,7 @@ class MyLLMProvider(BaseProvider):
 
 ### 性能基准
 
-在标准硬件上的参考指标（仅供参考）：
-
-| 操作 | 延迟 | 吞吐量 |
-|-----|-----|-------|
-| 工具调用 | 10-50ms | 100-200 calls/sec |
-| 路径校验 | <1ms （缓存） | 10000+ validations/sec |
-| 权限决策 | 5-10ms | 1000-2000 decisions/sec |
-| 测试执行 | <100ms | 可实时运行 |
+仓库没有提供性能数据。延迟与吞吐取决于硬件、工具和模型服务，应在自己的环境中测量，写法见 13.5.5 节。
 
 ---
 

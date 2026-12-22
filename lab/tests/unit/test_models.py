@@ -158,6 +158,28 @@ class TestOpenAIProvider:
         assert kwargs["max_completion_tokens"] == 123
         assert "max_tokens" not in kwargs
 
+    @pytest.mark.parametrize(
+        "base_url, first_party", [(None, True), ("https://llm-gateway.example/v1", False)]
+    )
+    def test_gpt_6_tool_calls_disable_reasoning_on_openai_only(self, base_url, first_party):
+        provider = OpenAIProvider.__new__(OpenAIProvider)
+        provider.config = ModelConfig(
+            provider=ModelProviderType.OPENAI,
+            model_id="gpt-6-luna",
+            api_key="test",
+            max_tokens=123,
+            base_url=base_url,
+        )
+        provider.client = FakeOpenAIClient()
+        tool = {"name": "read_file", "description": "", "input_schema": {"type": "object"}}
+
+        provider.complete([ProviderMessage("user", "hello")], tools=[tool])
+
+        kwargs = provider.client.chat.completions.kwargs
+        assert kwargs.get("reasoning_effort") == ("none" if first_party else None)
+        assert ("max_completion_tokens" in kwargs) is first_party
+        assert kwargs["tools"][0]["function"]["name"] == "read_file"
+
     def test_o_series_with_explicit_openai_base_url_uses_max_completion_tokens(self):
         config = ModelConfig(
             provider=ModelProviderType.OPENAI,

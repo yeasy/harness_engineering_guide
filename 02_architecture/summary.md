@@ -86,7 +86,7 @@ graph TB
 
 #### 安全层的关键要素
 
-1. **权限管理**：梯度化的权限模型(Free → Ask-first → Approve-once)
+1. **权限管理**：六级权限模型（从 Manual Only 到 Full Trust），检查结果区分放行、待审批和拒绝
 2. **沙箱隔离**：进程级、容器级或 VM 级隔离
 3. **审计日志**：记录所有关键操作
 4. **输入验证**：防止注入攻击
@@ -222,7 +222,7 @@ flowchart TD
 | 执行循环 | 智能体的核心是感知-推理-决策-执行的循环 | RuntimeEngine 的步骤实现 |
 | 工具抽象 | 统一各种外部系统的接口 | ToolRegistry 和 Tool 基类 |
 | 三层记忆 | 工作+短期+长期（向量检索作语义索引），支持学习 | MemoryManager 的设计 |
-| 权限管理 | 梯度化信任，从 Free 到 Approve-once | PermissionManager 和 AuditLog |
+| 权限管理 | 六级信任，从 Manual Only 到 Full Trust | PermissionManager 和 AuditLog |
 | 可观测性 | 日志+追踪+指标 | Logger, Tracer, MetricsCollector |
 | 接口规范 | 清晰的消息格式和协议 | Message, ToolCallRequest/Response |
 

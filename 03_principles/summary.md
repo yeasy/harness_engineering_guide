@@ -204,7 +204,7 @@ Step 4: Send confirmation
 **故障假设**：为可能的失败设计处理
 
 ```text
-失败场景1:网络超时 → 重试3次
+失败场景1:网络超时 → 携带同一幂等键重试3次
 失败场景2:余额不足 → 报告给用户
 失败场景3:外部API宕机 → 使用缓存的汇率
 失败场景4:多个转账失败 → 启动熔断器,停止新转账
@@ -241,18 +241,20 @@ graph TD
 在工具注册表中实现约束优先原则：
 
 ```python
-# 第2章已经定义了ToolRegistry
-# 第3章应该添加权限检查
+# 第2章的ToolRegistry增加权限检查
 
-from mini_harness.security.permissions import PermissionDecisionEngine
+from mini_harness.security.permissions import Decision, PermissionDecisionEngine
 
 class ToolRegistry:
-    async def call_tool(self, tool_name, params):
-        # 首先检查权限
-        if not await permission_manager.check_permission(tool_name):
-            raise PermissionError(f"Tool {tool_name} not allowed")
+    def __init__(self, permissions: PermissionDecisionEngine):
+        self.permissions = permissions
 
-        # 然后执行
+    async def call_tool(self, tool_name, params, user_id):
+        # ASK_USER 与 DENY 都不执行，但前者可以在批准后重试
+        decision = self.permissions.decide(tool_name, user_id)
+        if decision != Decision.ALLOW:
+            raise PermissionError(f"{tool_name}: {decision.name}")
+
         return await self._execute_tool(tool_name, params)
 ```
 
@@ -261,25 +263,25 @@ class ToolRegistry:
 通过结构化日志实现可验证性：
 
 ```python
-# 添加审计日志
+# 添加执行日志
 
 from mini_harness.reliability.logging import StructuredLogger
 
 class ToolExecutor:
+    def __init__(self, logger: StructuredLogger):
+        self.logger = logger
+
     async def execute(self, tool_name, params):
-        logger.info("Tool execution started", extra={
-            "tool_name": tool_name,
-            "params": params
-        })
+        self.logger.info("Tool execution started", tool_name=tool_name)
 
         result = await self._execute_tool(tool_name, params)
 
-        logger.info("Tool execution completed", extra={
-            "tool_name": tool_name,
-            "status": result.status,
-            "duration_ms": result.duration
-        })
-
+        self.logger.log_tool_call(
+            tool_name,
+            duration_ms=result.execution_time * 1000,
+            status="success" if result.success else "error",
+            error=result.error_type
+        )
         return result
 ```
 
@@ -294,19 +296,16 @@ from mini_harness.security.permissions import PermissionLevel
 
 class AgentTrustManager:
     async def update_trust_level(self, agent_id):
-        # 评估是否应该提升信任等级
-        # 根据agent历史记录调整权限等级
-        history = await self.get_agent_history(agent_id)
-
-        # 简化的信任提升逻辑 - 实际实现可更复杂
-        if history.success_rate > 0.95:
-            new_level = PermissionLevel.AUTO
-        else:
-            new_level = PermissionLevel.ASK
-
         current_level = await self.get_agent_level(agent_id)
-        if new_level and new_level.value > current_level.value:
-            await self.promote_agent(agent_id, new_level)
+
+        # 只自动处理 ASK → AUTO；DENY 是明确禁止，不能靠成功率解除
+        if current_level != PermissionLevel.ASK:
+            return
+
+        # 简化的提升条件，完整标准见 3.3.4
+        history = await self.get_agent_history(agent_id)
+        if history.total_operations >= 1000 and history.success_rate >= 0.995:
+            await self.promote_agent(agent_id, PermissionLevel.AUTO)
 ```
 
 #### MiniHarness 中的故障假设
@@ -316,33 +315,41 @@ class AgentTrustManager:
 ```python
 # 添加重试和降级机制
 
-from mini_harness.reliability.resilience import RetryConfig, CircuitBreaker
+import asyncio
+import json
+from mini_harness.reliability.resilience import RetryConfig
 
 class ResilientToolExecutor:
-    async def execute(self, tool_name, params):
-        # 重试配置
-        retry_config = RetryConfig(max_attempts=3, initial_delay=1.0)
+    # PermissionError 是 OSError 的子类，因此显式列出可重试的异常
+    RETRY = RetryConfig(
+        max_attempts=3, retryable_exceptions={ConnectionError, TimeoutError}
+    )
 
-        try:
-            # 使用重试机制执行工具调用
-            attempt = 1
-            while attempt <= retry_config.max_attempts:
-                try:
-                    return await self.tool_registry.call_tool(tool_name, params)
-                except Exception as e:
-                    if not retry_config.should_retry(e):
-                        raise
-                    if attempt >= retry_config.max_attempts:
-                        raise
-                    delay = retry_config.calculate_delay(attempt)
-                    await asyncio.sleep(delay)
-                    attempt += 1
-        except Exception as e:
-            # 降级到缓存结果或默认值
-            cached = self.cached_results.get(tool_name)
-            if cached:
-                return cached
-            return self.default_value_for(tool_name)
+    def __init__(self, tool_registry, read_only_tools):
+        self.tool_registry = tool_registry
+        self.read_only_tools = read_only_tools
+        self.cached_results = {}
+
+    async def execute(self, tool_name, params, user_id):
+        # 写操作可能已经生效，不自动重试，也不能用旧结果冒充成功
+        if tool_name not in self.read_only_tools:
+            return await self.tool_registry.call_tool(tool_name, params, user_id)
+
+        cache_key = (user_id, tool_name, json.dumps(params, sort_keys=True))
+        for attempt in range(1, self.RETRY.max_attempts + 1):
+            try:
+                result = await self.tool_registry.call_tool(tool_name, params, user_id)
+            except Exception as e:
+                if not self.RETRY.should_retry(e):
+                    raise
+                if attempt == self.RETRY.max_attempts:
+                    if cache_key in self.cached_results:
+                        return self.cached_results[cache_key]
+                    raise
+                await asyncio.sleep(self.RETRY.calculate_delay(attempt))
+            else:
+                self.cached_results[cache_key] = result
+                return result
 ```
 
 ### 评估清单

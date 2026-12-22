@@ -138,8 +138,8 @@ class ContextAssembler:
         return "## Recent Feedback\n\n" + "\n\n".join(sections)
 
     def _estimate_tokens(self, text: str) -> int:
-        """粗略估算 tokens（实际应使用 tiktoken）"""
-        return len(text.split()) // 4 + 1
+        """粗略估算：每 4 个 UTF-8 字节约 1 个 token；精确值应使用模型的计数接口"""
+        return -(-len(text.encode("utf-8")) // 4)
 
     async def assemble(self, user_message: str) -> str:
         """组装最终上下文"""

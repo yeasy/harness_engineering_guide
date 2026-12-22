@@ -301,7 +301,7 @@ class TestAgent:
         )
         assert agent.agent_id == "agent-001"
         assert agent.name == "TestAgent"
-        assert agent.model_name == "claude-sonnet-4-6"
+        assert agent.model_name == "claude-sonnet-5-6"
         assert agent.max_steps == 10
         assert agent.metadata == {}
 

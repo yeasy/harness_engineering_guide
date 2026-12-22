@@ -186,7 +186,7 @@ This glossary lists the technical terms used throughout the book in alphabetical
 
 ### Z
 
-**Zero-Knowledge Proof**: A way to prove that a statement is true without disclosing the underlying information. In agent security, it is used to verify tool output.
+**Zero-Knowledge Proof**: A way to prove that a statement is true without disclosing the underlying information. It can prove that a tool computed its result correctly, but not that its input data was true.
 
 ---
 

@@ -269,6 +269,13 @@ class TestRetryDecorator:
         # Should not retry on non-retryable exception
         assert call_count == 1
 
+    def test_default_config_does_not_retry_permanent_os_errors(self):
+        config = RetryConfig()
+        assert config.should_retry(ConnectionResetError())
+        assert config.should_retry(TimeoutError())
+        assert not config.should_retry(PermissionError())
+        assert not config.should_retry(FileNotFoundError())
+
     def test_retry_config_delay_calculation(self):
         config = RetryConfig(
             max_attempts=3,

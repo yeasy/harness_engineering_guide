@@ -104,6 +104,7 @@ graph TD
     C8 --> C8c["monitoring.py"]
     C8 --> C8d["logging.py"]
     C8 --> C8e["resilience.py"]
+    C8 --> C8f["redaction.py"]
 
     B3 --> C9["<b>security/</b><br/>Security controls (Chapter 12)"]
     C9 --> C9a["__init__.py"]
@@ -118,6 +119,7 @@ graph TD
 
     B --> D["<b>examples/</b><br/>Usage examples"]
     D --> D1["simple_agent.py"]
+    D --> D2["streamable_http_transport.py"]
 
     B --> E["<b>tests/</b><br/>Test suite (Chapter 13)"]
     E --> E1["../conftest.py"]
@@ -400,9 +402,9 @@ MiniHarness works with any LLM service that supports the OpenAI API format. Copy
 cp .env.example .env
 
 # Supported services (choose one)
-# OpenAI
+# OpenAI or another compatible service. simple_agent.py sends max_tokens, so the model must support it.
 read -rsp "LLM_API_KEY: " LLM_API_KEY; echo; export LLM_API_KEY
-export LLM_BASE_URL="https://api.openai.com/v1" LLM_MODEL="gpt-5.4-mini"
+export LLM_BASE_URL="<BASE_URL>" LLM_MODEL="<MODEL_ID>"
 # DeepSeek
 export LLM_API_KEY="<LLM_API_KEY>" LLM_BASE_URL="https://api.deepseek.com" LLM_MODEL="deepseek-flash"
 # Local Ollama model (no paid API key required)
@@ -475,18 +477,20 @@ print(response.tool_calls)
 ```python
 from mini_harness.models.provider import ModelConfig, ModelProviderType, ModelSelectionEngine, ProviderMessage
 
-primary = ModelConfig(ModelProviderType.OPENAI, "gpt-5.4", api_key="<LLM_API_KEY>")
-fallback = ModelConfig(ModelProviderType.OPENAI, "gpt-5.4-mini", api_key="<LLM_API_KEY>")
+primary = ModelConfig(ModelProviderType.OPENAI, "deepseek-flash", api_key="<LLM_API_KEY>",
+                      base_url="https://api.deepseek.com")
+fallback = ModelConfig(ModelProviderType.OPENAI, "qwen2.5:7b", api_key="ollama",
+                       base_url="http://localhost:11434/v1")
 
 engine = ModelSelectionEngine(primary, fallback_chain=[fallback])
-provider = engine.select_model()  # Automatically select an available model
+provider = engine.select_model()  # Pick the first model whose circuit breaker is not open
 
 try:
     response = provider.complete([ProviderMessage("user", "Hello")])
     engine.mark_success(provider.config.model_id)
 except Exception:
     engine.mark_failure(provider.config.model_id)
-    # The next call to select_model() automatically switches to the fallback
+    # After 3 consecutive failures the breaker opens, and select_model() returns the fallback
 ```
 
 ### Architecture Overview
@@ -545,6 +549,8 @@ graph TD
 | reliability/tracing.py | 11 | Distributed tracing |
 | reliability/monitoring.py | 11 | Metrics collection |
 | reliability/logging.py | 11 | Logging system |
+| reliability/redaction.py | 11 | Redaction of sensitive data in logs and traces |
+| reliability/resilience.py | 11 | Retries and circuit breaking |
 | security/permissions.py | 12.2 | Permission system |
 | security/path_validator.py | 12.4 | Path validation |
 | security/guardrails.py | 12.3 | Guardrails |
@@ -627,14 +633,7 @@ class MyLLMProvider(BaseProvider):
 
 ### Performance Benchmarks
 
-The following figures for standard hardware are for reference only:
-
-| Operation | Latency | Throughput |
-|-----|-----|-------|
-| Tool call | 10–50 ms | 100–200 calls/sec |
-| Path validation | <1 ms (cached) | 10,000+ validations/sec |
-| Permission decision | 5–10 ms | 1,000–2,000 decisions/sec |
-| Test execution | <100 ms | Can run in real time |
+The repository provides no performance figures. Latency and throughput depend on the hardware, tools, and model service, so measure them in your own environment as described in Section 13.5.5.
 
 ---
 

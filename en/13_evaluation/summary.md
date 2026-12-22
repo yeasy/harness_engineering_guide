@@ -8,7 +8,7 @@ Evaluating agents at several levels helps teams distinguish mistakes in individu
 
 Evaluate agent systems at three levels: **step, trajectory, and task**.
 
-- **Step level**: Accuracy of individual tool calls (tool selection, argument correctness, execution success)
+- **Step level**: Accuracy of individual tool calls (tool selection, argument correctness, execution success), compared item by item after aligning the steps with a reference trajectory
 - **Trajectory level**: Efficiency of tool call sequences (optimality ratio, error recovery rate, repetition rate)
 - **Task level**: Achievement of the final goal (success rate, execution time, token efficiency, cost)
 
@@ -28,25 +28,25 @@ Four major academic benchmarks emphasize different capabilities:
 | Benchmark | Focus | Task Count | Difficulty |
 |-----|-----|-------|------|
 | GAIA | Reasoning and tool use | 466 | Three levels |
-| WebArena | Web automation | 812 | Real websites |
+| WebArena | Web automation | 812 | Realistic self-hosted websites |
 | SWE-Bench | Code changes | 2294 | Real GitHub issues |
 | AgentBench | Evaluation across multiple domains | 8 environments | Simulated work scenarios |
 
-Reproducing these benchmarks on your own system provides an objective measure of agent capabilities. NIST’s 2026 standardization initiative will further align evaluation methods.
+When reproducing a benchmark, only the scorer may read the reference answers. They must never appear in the agent’s input, tools, or working directory. Count a missing answer as a failure. Follow the official scoring rules, and do not replace them with substring matching. Report the sample size and a confidence interval with every success rate.
 
 #### 4. Continuous Monitoring in Production
 
 Real-time monitoring covers three areas:
 
 - Quality metrics: Success rate, error recovery rate, execution time
-- Anomaly detection: Use statistical methods such as Z-scores to detect performance degradation automatically.
+- Anomaly detection: Use statistical methods such as Z-scores to detect performance degradation. Build the baseline only from earlier normal data.
 - A/B testing: Use statistical methods to determine whether system improvements significantly outperform the baseline.
 
 Tools such as Langfuse and Prometheus help provide comprehensive observability.
 
 #### 5. A Complete Test Suite
 
-MiniHarness tests fall into four layers:
+MiniHarness tests are designed in four layers. The repository currently implements the first two:
 
 1. Unit tests: Verify individual modules such as path validation and command detection in isolation.
 2. Integration tests: Verify how modules work together, including permission workflows and guardrail integration.
@@ -90,7 +90,7 @@ flowchart LR
 #### Pitfall 1: Looking Only at Task Success Rates
 
 **Problem**: Success rates are high, but each task consumes so many tokens that costs become prohibitive.
-**Recommended approach**: Use a weighted score that balances success rate, efficiency, and cost.
+**Recommended approach**: Report success rate, efficiency, and cost separately, and calculate the cost per successful task. Treat safety metrics as hard requirements and keep them out of any weighted score.
 
 #### Pitfall 2: Relying on Human Ratings Instead of Automation
 
@@ -118,27 +118,6 @@ flowchart LR
 | Continuous monitoring | Medium | Real time | High |
 
 **Cost optimization**: Combine mocks with a sample of real calls to control overall costs.
-
-### Connections to AI Research
-
-Academic research and engineering practice form a feedback loop:
-
-```mermaid
-flowchart TD
-    A["<b>Researchers propose new benchmarks</b><br/>GAIA, WebArena"] --> B["<b>Engineers adopt the evaluation methods</b><br/>Reproduce the benchmarks"]
-    B --> C["<b>Identify system weaknesses</b><br/>Analyze failures"]
-    C --> D["Improve algorithms or frameworks"]
-    D --> E["Reevaluate performance"]
-    E --> F["Publish results to advance research"]
-    F -->|Next cycle| A
-
-    style A fill:#e3f2fd
-    style C fill:#ffebee
-    style D fill:#e8f5e9
-    style F fill:#f3e5f5
-```
-
-The evaluation methods in this chapter cover the engineering side of this loop.
 
 ### Production Readiness Checklist
 

@@ -25,7 +25,7 @@ Sandbox isolation grows stronger and more expensive as it moves from the process
 
 Three layers of guardrails help prevent dangerous operations:
 
-1. Dangerous command detection: Analyze the abstract syntax tree (AST) to identify prohibited commands and combinations of those commands in pipelines.
+1. Dangerous command detection: Parse the command structure, check the command each pipeline segment actually runs, and reject syntax that cannot be judged.
 2. Constraint enforcement: Enforce read-only access, argument ranges, and timeouts.
 3. Audit logging: Record all security decisions.
 
@@ -37,11 +37,11 @@ Path traversal is easy to attempt and poses a serious threat, making it a priori
 |----|-----------|--------|
 | 1 | Buffer overflow | Length check |
 | 2 | Multiple layers of encoding | Iterative URL decoding |
-| 3 | Unicode normalization | NFC normalization |
+| 3 | Unicode normalization | NFC normalization; reject compatibility separators |
 | 4 | Platform-specific behavior | Standardize slashes and remove ./ |
 | 5 | Symbolic links, .. | realpath + boundary check |
 
-Layer 5 is critical. Use `realpath()` to resolve the path against the actual file system, then verify that the resolved path falls within the base directory. (When matching prefixes, you must append “/” to avoid false matches.)
+Layer 5 is critical. Use `realpath()` to resolve the path against the actual file system, then use `commonpath()` to verify that the resolved path falls within the base directory. Comparing string prefixes is not enough.
 
 #### 5. Hands-On Integration
 
@@ -49,7 +49,7 @@ The MiniHarness security layer integrates all these defenses:
 
 - PermissionDecisionEngine: Permission decisions
 - PathValidator: Path validation (5 layers)
-- GuardrailFramework: Guardrail checks
+- DangerousCommandDetector: Dangerous command detection
 - SecureToolExecutor: Unified execution
 
 This code provides an instructional foundation for a production security layer. Before deployment, add the fine-grained permissions described in Section 12.2, sandboxing, and audit configuration.

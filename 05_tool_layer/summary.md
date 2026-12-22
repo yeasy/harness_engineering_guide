@@ -70,7 +70,7 @@ flowchart LR
 ### 动态加载的必要性
 
 - **shouldDefer 延迟加载**：根据上下文决定是否加载工具，节省内存
-- **6 级优先级加载**：OpenClaw 的分层加载策略，支持灵活的工具组织
+- **7 级技能加载优先级**：OpenClaw 从工作区到插件逐级加载技能，同名时高优先级来源生效
 - **MCP 动态注册**：支持第三方工具的即插即用
 - **Schema 缓存**：减少重复构建的开销
 
@@ -82,7 +82,7 @@ flowchart LR
 | 执行模式 | 并发 | 顺序 |
 | 接口设计 | Tool<I,O,P> 泛型 | Tool Protocol |
 | 权限模型 | check_permissions() | 工具策略和访问级别 |
-| 加载策略 | shouldDefer | 6 级优先级 |
+| 加载策略 | shouldDefer | 7 级优先级 |
 | 缓存 | FileStateCache | 会话记忆 |
 
 ### MiniHarness 的实现启示

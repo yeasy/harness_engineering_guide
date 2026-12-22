@@ -327,8 +327,9 @@ class TestContextAssembler:
         store = MemoryStore(tmp_dir)
         assembler = ContextAssembler(store)
         tokens = assembler._estimate_tokens("Hello world this is a test sentence")
-        assert tokens > 0
-        assert isinstance(tokens, int)
+        assert tokens == 9  # 35 bytes / 4, rounded up
+        # Chinese has no spaces, so a word count would report 1
+        assert assembler._estimate_tokens("患者空腹血糖升高" * 100) == 600
 
     @pytest.mark.asyncio
     async def test_assemble_with_recent_history(self, tmp_dir):

@@ -21,7 +21,7 @@ class Config:
         # ---- LLM 配置（OpenAI 兼容 API） ----
         self.LLM_API_KEY = os.getenv("LLM_API_KEY", "")
         self.LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")
-        self.LLM_MODEL = os.getenv("LLM_MODEL", "gpt-4o-mini")
+        self.LLM_MODEL = os.getenv("LLM_MODEL", "gpt-6-luna")
 
         # ---- Anthropic Claude API（使用 ClaudeProvider 时需要） ----
         self.ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")

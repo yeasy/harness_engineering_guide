@@ -31,13 +31,14 @@ The agent loop governs how the agent reasons and acts. The tool layer determines
 - **Two-layer architecture of Tools + Skills**:
   - **Tools**: Low-level capabilities (Bash, files, search)
   - **Skills**: High-level operations expressed as Markdown instructions
-- **Six priority levels for loading skills**:
-  1. Fixed system skills
-  2. Session context skills
-  3. User-defined skills
-  4. Domain-specific skills
-  5. General-purpose tools
-  6. Dynamically discovered skills
+- **Seven priority levels for loading skills**, from highest to lowest:
+  1. Workspace skills
+  2. Project agent skills
+  3. Personal agent skills
+  4. Managed skills
+  5. Workshop skills
+  6. Bundled skills
+  7. Extra directories and plugin skills
 - **Tool policies**: A tiered permission model with allow and deny rules.
 - **Single-threaded sequential execution**: Tools run one at a time, and results can be serialized.
 
@@ -85,4 +86,4 @@ graph TD
 | Error handling | Catches exceptions | Treats errors as observations | Combines both approaches |
 | Permission management | check_permissions() | Tool policies | Basic implementation |
 | Caching | FileStateCache | Session memory | Simple cache |
-| Discovery mechanism | Predefined tools | Six priority levels | Registry |
+| Discovery mechanism | Predefined tools | Seven priority levels | Registry |

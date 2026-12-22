@@ -1,5 +1,6 @@
 """Command guardrails for dangerous command detection."""
 
+import re
 import shlex
 from typing import Dict, List, Optional, Set
 
@@ -199,8 +200,15 @@ class DangerousCommandDetector:
         if not flags:
             return None
 
+        # Short flags can be combined, as in "bash -lc" or "node -pe"
+        short_flags = {flag[1] for flag in flags if not flag.startswith("--")}
         for token in tokens[1:]:
-            if token in flags or any(token.startswith(f"{flag}=") for flag in flags):
+            combined = re.fullmatch(r"-[A-Za-z]+", token) is not None
+            if (
+                token in flags
+                or any(token.startswith(f"{flag}=") for flag in flags)
+                or (combined and short_flags & set(token[1:]))
+            ):
                 return (
                     f"Inline interpreter execution via '{main_cmd} {token}' is blocked "
                     "by the command allowlist"

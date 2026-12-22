@@ -86,7 +86,7 @@ Two cross-cutting concerns span the entire system.
 
 #### Key Elements of the Security Layer
 
-1. **Permission management** — A graduated permission model (Free → Ask-first → Approve-once)
+1. **Permission management** — A six-level permission model (from Manual Only to Full Trust) whose checks distinguish allow, needs approval, and deny
 2. **Sandbox isolation** — Isolation at the process, container, or VM level
 3. **Audit logging** — Records of all critical operations
 4. **Input validation** — Protection against injection attacks
@@ -222,7 +222,7 @@ Figure 2-7. Chapter structure and learning path for Harness Engineering Guide
 | Execution loop | The agent's core loop cycles through perception, reasoning, decision, and action | Step implementation in RuntimeEngine |
 | Tool abstraction | A common interface to different external systems | ToolRegistry and the Tool base class |
 | Three-tier memory | Working, short-term, and long-term memory support learning, with a vector index for semantic retrieval | MemoryManager design |
-| Permission management | Graduated trust from Free to Approve-once | PermissionManager and AuditLog |
+| Permission management | Six trust levels, from Manual Only to Full Trust | PermissionManager and AuditLog |
 | Observability | Logs, traces, and metrics | Logger, Tracer, MetricsCollector |
 | Interface specifications | Clear message formats and protocols | Message, ToolCallRequest/Response |
 
