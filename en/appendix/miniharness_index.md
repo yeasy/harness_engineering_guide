@@ -1,16 +1,14 @@
 ## Appendix D: MiniHarness Hands-On Project
 
-MiniHarness is the companion project for this book. It implements a minimal but complete agent harness in Python. The source code is in the `lab/` directory.
+MiniHarness, the companion project for this book, implements a small agent harness in Python. The source code is in the `lab/` directory.
 
 ### Project Overview
 
-MiniHarness illustrates the core design principles of a harness through its architecture, tool calls, memory, orchestration, security, and evaluation. The project shows how the pieces of a harness fit together, how to implement security controls, and how to build an evaluation framework. You can use it as a foundation for a production-grade system.
-
-The project includes a complete tool-calling framework, multiple layers of security (permissions, path validation, and guardrails), an evaluation test suite, and infrastructure for observability and logging.
+The project covers tool calls, memory, orchestration, MCP, observability, security (permissions, path validation, and guardrails), and testing, so you can follow the implementation alongside each chapter. It is teaching code: it does not implement the sandbox from Section 12.2.3 and is not ready for production use as is.
 
 ### How It Works
 
-`examples/simple_agent.py` implements a complete agent in about 360 lines of code and illustrates the core harness loop:
+`examples/simple_agent.py` implements a working agent in about 380 lines of code and illustrates the core harness loop:
 
 ```mermaid
 flowchart TD
@@ -174,38 +172,39 @@ graph TD
 
 **Main methods**:
 
-- Message format definitions
-- Event type enumeration
+- `Message.to_dict()` and `Message.from_dict()` serialize and restore messages.
+- `Event.to_dict()` serializes events. `EventType` lists the event types.
 
-**Code reference**: Chapter 2 covers the implementation in detail.
+**Related chapter**: Chapter 2
 
 #### 2. Tool Base Class and Agent Definition
 
 `mini_harness/core/tool.py`, `mini_harness/core/agent.py`
 
-**Key classes**: `Tool`, `Agent`
+**Key classes**: `Tool`, `ToolResult`, `Agent`, `AgentState`
 
 **Main methods**:
 
-- Tool definition interface
-- Agent state management
+- `Tool.call()` executes the tool and is implemented by subclasses.
+- `Tool.input_schema()` returns the JSON Schema for the parameters.
+- `Tool.check_permissions()` runs the tool's own permission check.
 
-**Code reference**: Chapter 2 provides the complete implementation.
+**Related chapter**: Chapter 2
 
 #### 3. Runtime Engine
 
 `mini_harness/runtime/engine.py`, `mini_harness/runtime/checkpoint.py`
 
-**Key class**: `RuntimeEngine`
+**Key classes**: `RuntimeEngine`, `JSONCheckpointStore`
 
 **Main methods**:
 
 - `run()` runs the main agent loop and yields a stream of runtime events.
 - `_infer()` simulates model inference.
 - `_execute_tool()` executes a tool call and converts the result to a `ToolResultBlock`.
-- `JSONCheckpointStore` atomically writes tool call state and replayable results.
+- `JSONCheckpointStore.claim()` and `complete()` register a tool call and atomically write its state and replayable result.
 
-**Code reference**: Chapter 4 covers the implementation in detail.
+**Related chapter**: Chapter 4. See Chapter 11 for checkpoints.
 
 #### 4. Tool Registry
 
@@ -219,19 +218,20 @@ graph TD
 - `get()` retrieves a tool.
 - `list_tools()` lists all tools.
 
-**Code reference**: Chapter 5 provides the complete implementation.
+**Related chapter**: Chapter 5
 
 #### 5. Built-In Tools
 
 `mini_harness/tools/builtin.py`
 
-**Key classes**: Built-in tool implementations
+**Key classes**: `BashTool`, `FileReadTool`, `FileWriteTool`, `ExecutionPipeline`
 
 **Main methods**:
 
-- Complete implementations of standard tools
+- `call()` executes each tool.
+- `ExecutionPipeline.execute()` runs tool calls through the pipeline.
 
-**Code reference**: Chapter 5 presents the code in detail.
+**Related chapter**: Chapter 5
 
 #### 6. Memory Storage
 
@@ -241,11 +241,11 @@ graph TD
 
 **Main methods**:
 
-- Long-term memory storage
-- Context management
-- Memory consolidation
+- `MemoryStore.save()`, `load()`, and `search_by_tag()` save, read, and search long-term memory.
+- `ContextAssembler.assemble()` assembles context for a query.
+- `ConsolidationEngine.consolidate()` consolidates memories.
 
-**Code reference**: Chapter 6 provides the complete implementation.
+**Related chapter**: Chapter 6
 
 #### 7. Model Providers
 
@@ -255,11 +255,11 @@ graph TD
 
 **Main methods**:
 
-- Model invocation interface
-- Output parsing logic
-- Quality evaluation
+- `complete()`, `stream()`, and `complete_with_tools()` form the interface shared by all providers.
+- `ResponseParser.parse_response()` parses model output.
+- `QualityGate.validate_tool_call()` validates tool calls.
 
-**Code reference**: Chapter 7 covers the implementation in detail.
+**Related chapter**: Chapter 7
 
 #### 8. Orchestration Engine
 
@@ -269,11 +269,11 @@ graph TD
 
 **Main methods**:
 
-- Complex workflow orchestration
-- Multi-agent coordination
-- Model-based task graph generation, validation, repair, and replanning (Section 8.1.5)
+- `OrchestrationEngine.execute_workflow()` executes a workflow.
+- `LLMPlanner.plan()` and `replan()` have the model generate a task graph and replan after a failure (Section 8.1.5).
+- `PlanValidator.validate()` validates the task graph.
 
-**Code reference**: Chapter 8 provides the complete implementation.
+**Related chapter**: Chapter 8
 
 #### 9. MCP Integration
 
@@ -283,11 +283,11 @@ graph TD
 
 **Main methods**:
 
-- Lifecycle management for stdio and Streamable HTTP connections using the official SDK
-- Bearer tokens, custom request headers, cancellation on timeout, and explicit shutdown
-- Tool discovery, schema caching, and conversion to LLM-compatible formats
+- `MCPClient.initialize()`, `call_tool()`, and `close()` manage stdio and Streamable HTTP connections through the official SDK.
+- `MCPToolRegistry.discover_tools()` discovers tools and caches their schemas.
+- `MCPToolAdapter.get_available_tools()` converts tools to the format LLMs use.
 
-**Code reference**: Chapter 9 presents the code in detail.
+**Related chapter**: Chapter 9
 
 #### 10. Production Hardening
 
@@ -297,25 +297,25 @@ graph TD
 
 **Main methods**:
 
-- Configuration management
-- Parameter tuning for production
+- `Config.get_instance()` reads environment variables and `.env` and returns the configuration singleton.
 
-**Code reference**: Chapter 10 provides the complete implementation.
+**Related chapter**: Chapter 10
 
 #### 11. Observability and Reliability
 
-`mini_harness/reliability/tracing.py`, `mini_harness/reliability/monitoring.py`, `mini_harness/reliability/logging.py`, `mini_harness/reliability/resilience.py`
+`mini_harness/reliability/tracing.py`, `mini_harness/reliability/monitoring.py`, `mini_harness/reliability/logging.py`, `mini_harness/reliability/resilience.py`, `mini_harness/reliability/redaction.py`
 
 **Key classes**: `Span`, `TraceCollector`, `MonitoringSystem`, `StructuredLogger`, `RetryDecorator`, `CircuitBreaker`
 
 **Main methods**:
 
-- Distributed tracing
-- Metrics collection
-- Logging
-- Reliability mechanisms
+- `trace_span()` and `TraceCollector.get_trace_tree()` record and display call traces.
+- `MonitoringSystem.record_execution()` and `check_health()` collect metrics and check system health.
+- `StructuredLogger.log_tool_call()` logs tool calls.
+- `CircuitBreaker.call()` calls a function through the circuit breaker.
+- `sanitize_observability_value()` redacts log and trace data.
 
-**Code reference**: Chapter 11 covers the implementation in detail.
+**Related chapter**: Chapter 11
 
 #### 12. Permission System
 
@@ -328,11 +328,11 @@ graph TD
 
 **Main methods**:
 
-- `decide()` makes a permission decision (ASK/AUTO/DENY).
+- `decide()` returns a permission decision (ALLOW/DENY/ASK_USER).
 - `record_approval()` records user approval.
 - `get_audit_logs()` retrieves audit records of permission decisions.
 
-**Code reference**: Section 12.2 presents the code in detail.
+**Related chapter**: Section 12.5.1 excerpts this file. Section 12.2 is a separate, more complete example.
 
 #### 13. Path Validation
 
@@ -349,37 +349,36 @@ graph TD
   - `_normalize_path()`: Layer 4 — Path normalization (`posixpath.normpath` removes `..` and redundant separators)
   - `_resolve_and_check_boundaries()`: Layer 5 — realpath resolution and boundary checks
 
-**Code reference**: Section 12.4 provides the full instructional implementation, with separate methods for length checks and platform-specific normalization (`_check_length()` and `_normalize_platform()`, respectively). The streamlined version in Section 12.5 matches the repository code.
+**Related chapter**: Section 12.5.2 excerpts this file. Section 12.4 is a separate example that also rejects compatibility characters and encodings that do not converge.
 
 #### 14. Guardrail Framework
 
-`mini_harness/security/guardrails.py`
+`mini_harness/security/guardrails.py`, `mini_harness/security/secure_executor.py`
 
 **Key classes**:
 
 - `DangerousCommandDetector` detects dangerous commands.
+- `SecureToolExecutor` chains permission decisions, command guardrails, path validation, and user approval.
 
 **Main methods**:
 
 - `detect()` detects dangerous commands.
 - `get_reason()` returns the reason a command was flagged as dangerous.
+- `SecureToolExecutor.execute()` executes a tool call after the checks pass.
 
-**Code reference**: Section 12.3 provides the complete implementation.
+**Related chapter**: Sections 12.5.3 and 12.5.4. Section 12.3 is a separate example with stricter rules.
 
 #### 15. Evaluation System
 
 `lab/tests/`
 
-**Key classes**: Test suite
+**Test layers**:
 
-**Main methods**:
+- `unit/` contains unit tests, including security tests.
+- `integration/` contains integration tests.
+- The repository has no separate end-to-end or performance tests.
 
-- Unit tests
-- Integration tests
-- Security tests
-- End-to-end and performance testing are stretch goals. The repository currently has no separate test layers for them.
-
-**Code reference**: Chapter 13 provides the complete implementation.
+**Related chapter**: Chapter 13
 
 ### Quick Start
 
@@ -440,7 +439,6 @@ pytest tests/ --cov=mini_harness --cov-report=html
 You can also import MiniHarness modules into your own code:
 
 ```python
-import asyncio
 from mini_harness.tools.builtin import BashTool, FileReadTool, FileWriteTool
 from mini_harness.tools.registry import ToolRegistry
 from mini_harness.models.provider import (
@@ -465,7 +463,7 @@ provider = create_provider(config)
 # 3. Call the LLM with tools
 tools = registry.list_tools()
 response = provider.complete_with_tools(
-    messages=[ProviderMessage("user", "Use bash to display system information")],
+    messages=[ProviderMessage("user", "Use bash to print the current directory")],
     tools=tools,
 )
 print(response.content)
@@ -495,26 +493,26 @@ except Exception:
 
 ### Architecture Overview
 
-MiniHarness has a layered architecture. The diagram below shows how all the components fit together:
+The diagram below shows how the layers of MiniHarness fit together:
 
 ```mermaid
 graph TD
     A["<b>User application layer</b>"] --> B["<b>MiniHarness framework</b>"]
 
-    B --> C["<b>Runtime engine</b><br/>RuntimeEngine<br/>- Agent loop management<br/>- Tool call orchestration<br/>- Prompt construction and optimization"]
+    B --> C["<b>Runtime engine</b><br/>RuntimeEngine<br/>- Agent loop management<br/>- Tool call execution<br/>- Runtime event stream"]
 
-    C --> D["<b>Model</b><br/>Claude"]
+    C --> D["<b>Model</b><br/>Claude / OpenAI-compatible services"]
     C --> E["<b>Tool layer</b><br/>Tools"]
-    C --> F["<b>Data layer</b><br/>Storage"]
+    C --> F["<b>Memory layer</b><br/>Memory"]
 
     B --> G["<b>Supporting services</b>"]
 
-    G --> G1["<b>Security controls</b><br/>Safety<br/>Permissions/Paths/Guardrails"]
-    G --> G2["<b>Observability</b><br/>Observability<br/>Traces/Metrics/Logs"]
-    G --> G3["<b>Evaluation</b><br/>Tests<br/>Unit/Integration/End-to-end"]
-    G --> G4["<b>Orchestration</b><br/>Orchestration<br/>Workflows/Multi-agent coordination"]
+    G --> G1["<b>Security controls</b><br/>security/<br/>Permissions/Paths/Guardrails"]
+    G --> G2["<b>Observability</b><br/>reliability/<br/>Traces/Metrics/Logs"]
+    G --> G3["<b>Evaluation</b><br/>tests/<br/>Unit/Integration"]
+    G --> G4["<b>Orchestration</b><br/>orchestration/<br/>Workflows/Multi-agent coordination"]
 
-    B --> H["<b>Infrastructure layer</b><br/>File systems, databases, external APIs, container runtimes"]
+    B --> H["<b>External environment</b><br/>File system, model APIs, MCP servers"]
 
     style A fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
     style B fill:#fff3e0,stroke:#ffb74d,stroke-width:2px
@@ -527,13 +525,15 @@ graph TD
 
 | File | Chapter or Section | Key Concepts |
 |-----|---------|--------|
+| application.py | 4, 9, 11, 12 | Application entry point that composes the modules |
 | core/message.py | 2 | Message type definitions |
 | core/tool.py | 2 | Tool base class definition |
 | core/agent.py | 2 | Agent definition |
 | core/event.py | 2 | Event system |
 | runtime/engine.py | 4 | Execution flow and loops |
-| runtime/models.py | 4 | Model management |
+| runtime/models.py | 4 | Data structures for runtime messages, content blocks, and state |
 | runtime/events.py | 4 | Runtime events |
+| runtime/checkpoint.py | 11 | Tool call checkpoints |
 | tools/registry.py | 5 | Tool registration and management |
 | tools/builtin.py | 5 | Built-in tool implementations (BashTool, FileReadTool, FileWriteTool, ExecutionPipeline) |
 | memory/storage.py | 6 | Memory storage |
@@ -544,7 +544,10 @@ graph TD
 | models/quality.py | 7 | Quality evaluation |
 | orchestration/engine.py | 8 | Orchestration engine |
 | orchestration/planner.py | 8.1 | Planning, validation, and replanning with model-generated task graphs |
-| mcp/integration.py | 9 | MCP integration |
+| mcp/client.py | 9 | MCP client lifecycle |
+| mcp/transports.py | 9 | stdio and Streamable HTTP transports |
+| mcp/auth.py | 9 | Bearer token authentication |
+| mcp/integration.py | 9 | Tool discovery, schema caching, and format conversion |
 | utils/config.py | 10 | Production hardening |
 | reliability/tracing.py | 11 | Distributed tracing |
 | reliability/monitoring.py | 11 | Metrics collection |
@@ -553,7 +556,8 @@ graph TD
 | reliability/resilience.py | 11 | Retries and circuit breaking |
 | security/permissions.py | 12.2 | Permission system |
 | security/path_validator.py | 12.4 | Path validation |
-| security/guardrails.py | 12.3 | Guardrails |
+| security/guardrails.py | 12.3, 12.5 | Dangerous command detection |
+| security/secure_executor.py | 12.5 | Secure executor |
 | tests/ | 13 | Testing framework |
 
 ### Extension and Integration Points

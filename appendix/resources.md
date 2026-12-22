@@ -18,7 +18,7 @@
 - MCP 规范、参考实现、工具开发指南（Anthropic 发起，Linux Foundation 托管）
 - 推荐度：必读，5 星
 
-**Claude 代码示例库**
+**Claude Python SDK**
 
 - https://github.com/anthropics/anthropic-sdk-python
 - 官方 Python SDK 和完整示例
@@ -40,8 +40,8 @@
 
 **AutoGen / Microsoft Agent Framework**
 
-- https://microsoft.github.io/autogen/
-- 多智能体对话、协作框架（注意：Microsoft 已将 AutoGen 与 Semantic Kernel 整合为 Microsoft Agent Framework）
+- https://learn.microsoft.com/en-us/agent-framework/
+- 多智能体协作框架。Microsoft 已将 AutoGen 与 Semantic Kernel 整合为 Microsoft Agent Framework，AutoGen 仓库已归档，新项目应选用前者
 - 推荐度：多智能体项目参考，3 星
 
 ### 开源项目与工具
@@ -51,19 +51,19 @@
 **OpenClaw**
 
 - https://github.com/openclaw/openclaw
-- 由 Peter Steinberger 创建的自驱型智能体框架（前身 Clawdbot），支持 Heartbeat 模式、SOUL.md 行为约束
+- 由 Peter Steinberger 创建的自驱型智能体框架（前身 Clawdbot），支持自动化任务、命令审批和可选沙箱
 - 推荐度：架构参考，5 星
 
 **Claude Code**
 
 - https://github.com/anthropics/claude-code
-- Anthropic 官方智能体编码工具，含完整的 Harness 实现（权限、安全、评估功能）；仓库公开但许可证为 Anthropic 商业条款约束，不应称为开源
+- Anthropic 官方智能体编码工具，可参考其权限、沙箱、Hooks 与子智能体设计；仓库公开，但受 Anthropic 商业条款约束，不属于开源软件
 - 推荐度：必读，5 星
 
 **AgentLego**
 
 - https://github.com/InternLM/agentlego
-- 工具集成框架，支持多模态工具组合
+- 工具集成框架，支持多模态工具组合；最近一次提交在 2024 年
 - 推荐度：参考，3 星
 
 #### 可观测性与监控
@@ -76,6 +76,7 @@
 
 **LangSmith**
 
+- https://docs.langchain.com/langsmith/observability
 - LangChain 官方产品，智能体调试、评估、监控
 - 推荐度：LangChain 用户首选，4 星
 
@@ -112,7 +113,7 @@
 **Anthropic Academy**
 
 - https://anthropic.skilljar.com/
-- Anthropic 官方免费 AI 工程课程平台，已于 2026 年 3 月上线，提供 13+ 自学课程
+- Anthropic 官方课程平台，提供 Claude、Claude Code 和 Claude Platform 等自学课程
 - 推荐度：必学，5 星
 
 **LangChain Academy**
@@ -124,7 +125,7 @@
 **Fast.ai - Practical Deep Learning**
 
 - https://course.fast.ai
-- 虽然重点是深度学习，但涉及智能体相关内容
+- 面向实践的深度学习入门课程
 - 推荐度：基础补充，3 星
 
 #### 书籍
@@ -152,25 +153,20 @@
 **Anthropic Blog**
 
 - https://www.anthropic.com/research
-- 最新研究和技术洞察
-- 推荐度：必读，更新频率：双周
+- 研究与工程文章
+- 推荐度：必读
 
 **LangChain Blog**
 
 - https://www.langchain.com/blog
 - 智能体工程案例和最佳实践
-- 推荐度：必读，更新频率：周
+- 推荐度：必读
 
 **Towards AI on Medium**
 
 - https://pub.towardsai.net
 - 社区智能体工程文章和讨论
-- 推荐度：参考，更新频率：日
-
-**AI 工程化分享** （中文）
-
-- 国内从业者的实践经验分享
-- 推荐度：本地化参考，更新频率：不定
+- 推荐度：参考
 
 ### 工具与平台
 
@@ -228,10 +224,10 @@
 
 ### 安全资源
 
-**NIST AI Safety Institute (AISI) / CAISI**
+**NIST CAISSI（原 AISI、CAISI）**
 
-- https://www.nist.gov/caisi
-- AI 安全研究和标准化（2025 年更名为 Center for AI Standards and Innovation）
+- https://www.nist.gov/caissi
+- AI 安全研究和标准化。2025 年由 AI Safety Institute 更名为 Center for AI Standards and Innovation(CAISI)，现名 Center for Advancing Innovation and Standards for Super Intelligence(CAISSI)
 - 推荐度：标准化跟踪必读，5 星
 
 **CWE - Common Weakness Enumeration**
@@ -282,18 +278,13 @@
 - MCP 官方问题追踪和讨论
 - 推荐度：跟踪问题和建议，4 星
 
-**LangChain Discussions**
+**LangChain Forum**
 
-- https://github.com/langchain-ai/langchain/discussions
+- https://forum.langchain.com/
 - 社区讨论和知识共享
 - 推荐度：最佳实践参考，4 星
 
 #### 会议与线下活动
-
-**AI 工程化论坛** （中国区）
-
-- 不定期举办
-- 推荐度：本地化交流，4 星
 
 **Code with Claude** （Anthropic 开发者活动）
 
@@ -353,7 +344,7 @@
 
 - 多智能体系统原型
 - 标准化和互操作性探索
-- 关注 MCP 新版规范进展（协议采用日期版本号，如 `2025-11-25`、`2026-07-28`，没有“2.0”这样的语义版本；各语言 SDK 则采用语义版本，例如 Python `mcp` 包已发到 `2.0.0`。协议修订版与 SDK 版本号相互独立，不要混淆）
+- 关注 MCP 新版规范进展（协议采用日期版本号，如 `2025-11-25`、`2026-07-28`，没有“2.0”这样的语义版本；各语言 SDK 则采用语义版本，例如 Python `mcp` 包已进入 `2.x`。两者相互独立）
 
 **周 11-12**
 
@@ -471,18 +462,14 @@
 
 ---
 
-**资源更新频率**：此列表每季度更新一次，反映最新的工具、资源和社区动向。
-
-**反馈渠道**：如有资源推荐或错误发现，欢迎提交反馈。
-
 ## 2026-05 时效快照（as_of: 2026-05-18）
 
-下表收集 2026-04/05 与 Harness 工程直接相关的官方发布事件。具体技术细节以官方文档为准。
+下表列出与 Harness 工程直接相关的官方发布，技术细节以官方文档为准。
 
-| 条目 | 发起方 | 状态 | as_of | 官方链接 / 影响章节 |
+| 条目 | 发起方 | 状态 | 时间 | 官方链接 / 相关章节 |
 |------|--------|------|-------|----------------------|
-| Anthropic Managed Agents | Anthropic | 公测 (beta header `managed-agents-2026-04-01`)，standard token + $0.08/session-hour | 2026-04-09 | platform.claude.com/docs/en/managed-agents/overview；影响 §10.5、§14.1 |
-| Anthropic Cowork GA | Anthropic | GA | 2026-04-09 | anthropic.com/news；影响 §14.2 |
-| Anthropic Dreaming | Anthropic | Managed Agents 新增特性（离线记忆整合） | 2026-05-06 | anthropic.com/news；影响 §6.1 / §14.3 |
-| claude-agent-sdk 更名 | Anthropic | 由 `claude-code-sdk` 改名，面向 Harness/Agent 应用层 | 2026 | pypi.org/project/claude-agent-sdk；影响附录 C、§4.5 |
-| Claude Code Plugins + Marketplace | Anthropic | 公测（public beta）上线，提供 `.claude-plugin/marketplace.json` 与 `/plugin` 命令 | 2025-10 | code.claude.com/docs；影响 §10.2 |
+| Anthropic Managed Agents | Anthropic | 公测 (beta header `managed-agents-2026-04-01`)，standard token + $0.08/session-hour | 2026-04-08 | [文档](https://platform.claude.com/docs/en/managed-agents/overview)；第 2.2、6.1 节 |
+| Anthropic Cowork GA | Anthropic | GA | 2026-04-09 | [公告](https://claude.com/resources/articles/cowork-for-enterprise)；第 14.2 节 |
+| Anthropic Dreaming | Anthropic | Managed Agents 新增特性（离线记忆整合） | 2026-05-06 | [文档](https://platform.claude.com/docs/en/managed-agents/dreams)；第 6.1 节 |
+| claude-agent-sdk 更名 | Anthropic | 由 `claude-code-sdk` 改名 | 2025-09 | [PyPI](https://pypi.org/project/claude-agent-sdk/)；第 4.1、5.2 节 |
+| Claude Code Plugins + Marketplace | Anthropic | 公测（public beta）上线，提供 `.claude-plugin/marketplace.json` 与 `/plugin` 命令 | 2025-10 | [公告](https://claude.com/resources/articles/claude-code-plugins)；第 10.2 节 |

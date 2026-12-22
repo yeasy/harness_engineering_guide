@@ -18,13 +18,13 @@ This chapter examines how to evaluate agent systems systematically. The goal is 
 
 ## State of the Industry
 
-According to LangChain's 2026 State of Agent Engineering survey, 57.3% of respondents were running agents in production, about 89% had implemented observability, and about 52.4% had adopted offline evaluation. On February 17, 2026, NIST announced the AI Agent Standards Initiative, marking a more formal phase in the development of standards for agent interoperability, security, and identity.
+In LangChain’s [State of Agent Engineering](https://www.langchain.com/state-of-agent-engineering) survey, 87% of teams run evaluations, but only 12% are very confident that they would quickly notice a quality regression in production. On February 17, 2026, NIST announced the [AI Agent Standards Initiative](https://www.nist.gov/news-events/news/2026/02/announcing-ai-agent-standards-initiative-interoperable-and-secure) to advance standards for agent interoperability, security, and identity.
 
 ## How to Use This Chapter
 
 - Get started quickly: Skip to Section 13.2 to learn about the end-to-end testing framework.
 - Establish a baseline: Section 13.3 explains how to reproduce academic benchmarks on your own system.
-- Improve continuously: Section 13.4 shows how to integrate observability tools.
+- Improve continuously: Section 13.4 shows how to monitor production quality and integrate observability tools.
 
 ## Chapter Outline
 

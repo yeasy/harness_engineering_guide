@@ -1,6 +1,6 @@
 ## Appendix B: References
 
-This appendix lists the academic papers, technical specifications, and industry reports cited throughout the book, organized by topic. See Appendix C for open-source tools and learning resources.
+This appendix lists the main academic papers, technical specifications, and industry reports cited in the book, organized by topic. Other sources are linked directly in the text. See Appendix C for open-source tools and learning resources.
 
 ### Academic Papers and Research
 
@@ -10,7 +10,7 @@ This appendix lists the academic papers, technical specifications, and industry 
 
    - Mialon, Fourrier, et al. (Meta, Hugging Face, and others), 2023
    - https://arxiv.org/abs/2311.12983 | [archive.org](https://web.archive.org/web/*/arxiv.org/abs/2311.12983)
-   - About 466 tasks across three difficulty levels that evaluate agents’ reasoning and tool use
+   - 466 questions across three difficulty levels that evaluate agents’ reasoning and tool use
 
 2. **WebArena: A Realistic Web Environment for Building Autonomous Agents**
 
@@ -110,14 +110,14 @@ This appendix lists the academic papers, technical specifications, and industry 
 
     - Anthropic, 2026
     - https://code.claude.com/docs/en/overview and https://code.claude.com/docs/en/permissions
-    - Documentation specific to the Claude Code harness framework, including details on permissions, path validation, and guardrails
+    - Documentation on using and configuring Claude Code, including permission modes, permission rules, and sandboxing
 
 #### International Standards
 
 17. **NIST AI Agent Standards Initiative**
 
-    - NIST CAISI (Center for AI Standards and Innovation), 2026
-    - https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative | [archive.org](https://web.archive.org/web/*/nist.gov/artificial-intelligence/ai-agent-standards-initiative)
+    - NIST CAISI (Center for AI Standards and Innovation), 2026. Now called the SI Agent Standards Initiative
+    - https://www.nist.gov/super-intelligence/si-agent-standards-initiative | [archive.org](https://web.archive.org/web/*/nist.gov/artificial-intelligence/ai-agent-standards-initiative)
     - An AI agent standardization initiative launched by the U.S. National Institute of Standards and Technology. It covers interoperability, security, and other topics.
 
 18. **IEEE Standards for Autonomous Systems**
@@ -144,15 +144,15 @@ This appendix lists the academic papers, technical specifications, and industry 
 
     - Microsoft, 2023
     - https://microsoft.github.io/autogen
-    - Multi-agent frameworks and conversation engineering
+    - Multi-agent frameworks and conversation engineering. The repository is archived, and [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) is its successor
 
 ### Industry Reports
 
-22. **State of Agent Engineering**
+22. **2027 State of Agent Engineering**
 
-    - LangChain, 2026 (survey conducted in November and December 2025, 1,340 respondents)
+    - LangChain, December 2026 (survey conducted from November 3 to December 7, 2026, with 1,106 responses)
     - https://www.langchain.com/state-of-agent-engineering
-    - Reports that 57% of organizations already run agent systems in production and analyzes the maturity and challenges of agent engineering.
+    - Finds that 87% of teams run evaluations, but only 12% are very confident that they would quickly notice a quality regression in production. Security and compliance is the top blocker to production deployment.
 
 23. **Magic Quadrant for AI Application Development Platforms**
 
@@ -166,7 +166,7 @@ This appendix lists the academic papers, technical specifications, and industry 
     - https://www.beijing.gov.cn/zhengce/zhengcefagui/202607/t20260723_4781085.html
     - A policy document setting out 10 measures for developing Beijing’s agent industry. Article 2 formally introduces harness engineering and the Agent Interconnection Protocol (AIP). Article 3 names the role of forward-deployed engineer (FDE). Article 6 proposes a token economy and value-based pricing.
 
-25. **Implementation Guidelines for the Responsible Use and Innovative Development of Agents**
+25. **Implementation Guidelines for the Standardized Use and Innovative Development of Agents**
 
     - Cyberspace Administration of China, National Development and Reform Commission, and Ministry of Industry and Information Technology (three agencies), 2026-05-08
     - https://www.cac.gov.cn/2026-05/08/c_1779979789472520.htm
@@ -197,7 +197,3 @@ This appendix lists the academic papers, technical specifications, and industry 
     - Dex Horthy (HumanLayer), 2025
     - https://github.com/humanlayer/12-factor-agents
     - Principles for production-grade LLM applications modeled on the Twelve-Factor App. They include treating tools as structured outputs, owning your control flow, and treating agents as stateless reducers (cited in Section 1.4.4).
-
----
-
-**Access**: Most papers are freely available through arXiv, Google Scholar, or official websites. All open-source projects are available on GitHub. Commercial tools typically offer free trials.

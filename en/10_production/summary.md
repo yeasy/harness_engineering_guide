@@ -1,12 +1,12 @@
 ## Chapter Summary
 
-This chapter covers how to run a harness reliably and economically in production, and how to release changes without downtime.
+**Prompts, plugins, model calls, and feature switches keep changing in production, so every change needs limits, checks, and a way back.**
 
-- **System prompts (10.1)**: Put stable content such as identity, capabilities, and domain knowledge first, and task context after the cache boundary. Trim by priority when the budget is tight, and raise an error if required sections do not fit.
-- **Plugin system (10.2)**: A plugin packages skills, hooks, and commands. Every skill call passes a permission check and is denied without approval. A plugin in the host process has no real isolation.
-- **Performance and cost (10.3)**: Application caches reduce repeated discovery and calls, and prefix caching reduces repeated computation. Result cache keys must include the user or tenant. Judge model routing by cost per successful task, not by token price alone.
-- **Configuration and feature gates (10.4)**: Environment variables take precedence over project configuration, which takes precedence over global configuration. Rollout assignment must be consistent across processes. Track the error rate separately for each stage and roll back when it exceeds the threshold.
-- **MiniHarness in production (10.5)**: Layered configuration, manifest-driven plugin loading, and prompt templates extend the repository’s existing execution loop and tool registry.
+- **System prompts (10.1)**: Put stable content before the cache boundary and task context after it. Trim by priority when the budget is tight, and raise an error if required sections do not fit.
+- **Plugin system (10.2)**: A plugin packages skills, hooks, and commands, and a skill call is denied without approval. A plugin in the host process has no real isolation.
+- **Performance and cost (10.3)**: Result cache keys must include the user or tenant, and costs are reserved before each request. Judge model routing by cost per successful task, not by token price alone.
+- **Configuration and feature gates (10.4)**: Values come from environment variables, then project configuration, then global configuration. Rollout assignment stays consistent across processes, and a stage rolls back when its error rate exceeds the threshold.
+- **MiniHarness in production (10.5)**: Layered configuration, manifest-driven plugin loading, prompt templates, and a multi-turn execution loop extend the existing repository code.
 
 Confirm each item before release:
 

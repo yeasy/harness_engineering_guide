@@ -1,6 +1,6 @@
 ## 附录 B：参考文献
 
-本附录列举全书引用的学术论文、技术规范和行业报告，按主题分类。开源工具和学习资源见附录 C。
+本附录收录全书引用的主要学术论文、技术规范和行业报告，按主题分类；其余来源在正文中直接给出链接。开源工具和学习资源见附录 C。
 
 ### 学术论文与研究
 
@@ -10,7 +10,7 @@
 
    - Mialon, Fourrier 等（Meta, Hugging Face 等机构），2023
    - https://arxiv.org/abs/2311.12983 | [archive.org](https://web.archive.org/web/*/arxiv.org/abs/2311.12983)
-   - 涵盖三个难度等级的约 466 个任务，用于评估智能体推理和工具使用能力
+   - 涵盖三个难度等级的 466 个问题，用于评估智能体推理和工具使用能力
 
 2. **WebArena: A Realistic Web Environment for Building Autonomous Agents**
 
@@ -110,14 +110,14 @@
 
     - Anthropic, 2026
     - https://code.claude.com/docs/en/overview 和 https://code.claude.com/docs/en/permissions
-    - Harness 框架特定文档，含权限、路径校验、护栏细节
+    - Claude Code 的使用与配置文档，含权限模式、权限规则和沙箱
 
 #### 国际标准
 
 17. **NIST AI Agent Standards Initiative**
 
-    - NIST CAISI(Center for AI Standards and Innovation)，2026
-    - https://www.nist.gov/artificial-intelligence/ai-agent-standards-initiative | [archive.org](https://web.archive.org/web/*/nist.gov/artificial-intelligence/ai-agent-standards-initiative)
+    - NIST CAISI(Center for AI Standards and Innovation)，2026；现名 SI Agent Standards Initiative
+    - https://www.nist.gov/super-intelligence/si-agent-standards-initiative | [archive.org](https://web.archive.org/web/*/nist.gov/artificial-intelligence/ai-agent-standards-initiative)
     - 美国国家标准与技术研究院发起的 AI 智能体标准化工作，涵盖互操作性和安全等方面
 
 18. **IEEE Standards for Autonomous Systems**
@@ -144,15 +144,15 @@
 
     - Microsoft, 2023
     - https://microsoft.github.io/autogen
-    - 多智能体框架和对话工程
+    - 多智能体框架和对话工程；仓库已归档，后继项目为 [Microsoft Agent Framework](https://github.com/microsoft/agent-framework)
 
 ### 行业报告
 
-22. **State of Agent Engineering**
+22. **2027 State of Agent Engineering**
 
-    - LangChain, 2026（调研于 2025-11/12，1,340 名受访者）
+    - LangChain，2026-12（调研于 2026-11-03 至 12-07，1,106 份回复）
     - https://www.langchain.com/state-of-agent-engineering
-    - 57% 的组织已在生产运行智能体系统；智能体工程的成熟度和挑战分析
+    - 87% 的团队已开展评估，但只有 12% 非常有信心及时发现生产中的质量回退；安全与合规是生产部署的首要障碍
 
 23. **Magic Quadrant for AI Application Development Platforms**
 
@@ -197,7 +197,3 @@
     - Dex Horthy（HumanLayer），2025
     - https://github.com/humanlayer/12-factor-agents
     - 仿照 12 Factor App 的生产级 LLM 应用原则：工具即结构化输出、掌握自己的控制流、智能体即无状态 reducer 等（本书 1.4.4 引用）
-
----
-
-**获取方法**：大多数论文可通过 arXiv、Google Scholar、官方网站免费获取。开源项目均可通过 GitHub 访问。商业工具通常提供免费试用。

@@ -2,37 +2,22 @@
 
 ## Introduction
 
-The runtime engine drives each cycle of reasoning, decision, and action. It coordinates components, allocates resources, handles exceptional cases, and manages recovery.
+The runtime engine drives every round of an agent’s reasoning and action and manages the lifecycle of the session. It decides when the loop continues and when it stops, and it handles streaming responses, tool failures, and context overflow.
 
-A conventional runtime executes program code and manages the program’s lifecycle. An agent runtime manages a session that spans many cycles of reasoning and action.
-
-The chapter develops the runtime from its main loop through a working Python implementation.
-
-1. Implementing the agent loop: Translating the conceptual “think–act–observe” model into control flow in code
-2. Message and state management: Type system design and immutable state patterns
-3. Streaming and events. Parse tool arguments as they arrive and schedule each call as soon as its input is complete, even if the rest of the message is still in transit.
-4. Error handling and recovery: Strategies for tool failures, API timeouts, and truncated output
-5. Drift detection and correction: Keeping long-running tasks aligned with their goals
-6. Token budget management: Dynamic scheduling and compression within a limited context window
-7. MiniHarness implementation: Building a complete agent runtime from scratch in Python
+This chapter first implements the main loop, messages and state, and streaming. It then covers error recovery, drift correction, and token budgets, and ends with the MiniHarness runtime and the real-time control plane.
 
 ## How the Runtime Shapes System Behavior
 
-Five system properties depend on runtime design.
+- **Reliability**: Whether errors can be recovered from, and whether retries repeat side effects
+- **Responsiveness**: How soon users see the first output, and which tools can run concurrently
+- **Observability**: Whether events and logs are enough to reconstruct a failure
+- **Cost**: When the context is compacted, and how usage is limited per task and billing period
+- **Security**: Whether tool calls pass permission checks and argument validation before they run
 
-- **Reliability**. Error recovery affects how often tasks succeed.
-- **Throughput**. Streaming and concurrency influence response latency and the volume of work the system can handle.
-- **Observability**. Events and logs determine which problems operators can diagnose.
-- **Resource use**. Token budgets and memory management affect cost and scalability.
-- **Security**. The runtime enforces permissions, validates tool calls, and checks output.
+The two reference systems organize the loop differently:
 
-Two implementations illustrate different priorities.
-
-**Claude Code** uses an asynchronous generator loop based on `QueryEngine.submitMessage()`, concurrent tool execution through `StreamingToolExecutor`, context caching, and dynamic boundaries. Its emphasis on low latency and high throughput suits interactive tasks.
-
-**OpenClaw** follows a linear pipeline from intake through context assembly, inference, tool execution, streaming, and persistence. Its single-threaded session model favors determinism and traceability for long-running, autonomous agents.
-
-This chapter compares the two approaches and combines their strengths in MiniHarness.
+- **Claude Code** reports progress to the caller as an [asynchronous message stream](https://code.claude.com/docs/en/agent-sdk/agent-loop). Read-only tools can run concurrently, while tools that modify state run one at a time.
+- **OpenClaw** organizes a run as a [pipeline serialized per session](https://docs.openclaw.ai/concepts/agent-loop), from intake to persistence. Different sessions can run in parallel.
 
 ## Chapter Outline
 

@@ -1,6 +1,6 @@
 ## Appendix A: Glossary
 
-This glossary lists the technical terms used throughout the book in alphabetical order. Chinese terms appear alongside their English equivalents.
+This glossary lists the technical terms used throughout the book in alphabetical order.
 
 ### A
 
@@ -8,7 +8,7 @@ This glossary lists the technical terms used throughout the book in alphabetical
 
 **AgentBench**: A benchmark developed by Tsinghua University and other institutions to evaluate agents across 8 domains.
 
-**Always-On Assistant**: An agent that stays online for extended periods and maintains state and goals across sessions. OpenClaw’s Heartbeat mode is one implementation.
+**Always-On Assistant**: An agent that runs for extended periods and maintains state and goals across sessions, typically woken by scheduled jobs or external events. OpenClaw uses automation jobs for scheduled wake-ups.
 
 **Auto Mode Classifier**: The permission classifier that Claude Code Auto Mode uses to assess the risks of tool calls when running without prompting the user. It blocks actions that are irreversible, destructive, or outside the boundaries of the environment.
 
@@ -22,17 +22,17 @@ This glossary lists the technical terms used throughout the book in alphabetical
 
 **Capability**: A high-level function or set of permissions an agent exposes, typically backed by one or more tools, skills, or services. A capability describes what the system can do and is distinct from an individual executable call.
 
-**Checkpoint**: A saved point in an agent’s reasoning process that supports recovery and persistence.
+**Checkpoint**: Execution state saved to persistent storage, such as the progress and results of tool calls. After an interruption, an agent can resume from a checkpoint without repeating operations that have side effects.
 
 **Circuit Breaker**: A fault-tolerance pattern modeled on electrical circuit protection. It automatically stops calls when consecutive failures reach a threshold, preventing cascading failures. MiniHarness has two implementations. `models/provider.py` provides model failover for `ModelSelectionEngine`, and `reliability/resilience.py` provides general-purpose fault tolerance.
 
-**Claude Code**: Anthropic’s official agentic coding tool, with built-in permission management, path validation, and dangerous command detection.
+**Claude Code**: Anthropic’s official agentic coding tool, with permission modes and rules, hooks, MCP integration, and an optional Bash sandbox.
 
 **Composed Tool**: A high-level tool that combines multiple basic tools.
 
 ### D
 
-**Dangerous Patterns**: The dangerous command detection module in Claude Code. It contains several blocklists of prohibited commands.
+**Dangerous Patterns**: Rules for recognizing high-risk commands, such as command blocklists and limits on inline interpreter execution. These rules miss some cases, so combine them with a command allowlist and a sandbox. See Section 12.3.
 
 **Defense in Depth**: A security design that uses multiple layers of protection so that a failure in any one layer does not compromise the entire system.
 
@@ -56,19 +56,19 @@ This glossary lists the technical terms used throughout the book in alphabetical
 
 ### G
 
-**GAIA**: A benchmark for general-purpose AI assistants developed by researchers at Meta, Hugging Face, and other institutions. It includes about 466 tasks across three difficulty levels.
+**GAIA**: A benchmark for general-purpose AI assistants developed by researchers at Meta, Hugging Face, and other institutions. It includes 466 questions across three difficulty levels.
 
-**Guardrail**: A check that runs before a tool call to prevent dangerous actions. Examples include detecting dangerous commands, checking constraints, and enforcing timeouts.
+**Guardrail**: A mechanism that checks and limits tool calls. Examples include dangerous command detection, argument constraints, and execution timeouts.
 
 ### H
 
 **Harness**: The central concept of this book. The word *harness* originally referred to the reins and tack a rider used to control a spirited horse. In this book, a harness is the complete engineering infrastructure that surrounds a language model and turns its reasoning capabilities into a reliable, controllable, production-grade system.
 
-**Heartbeat**: OpenClaw’s autonomous mode, which periodically checks for pending tasks and carries them out.
+**Heartbeat**: A mechanism that periodically wakes an agent to check for pending tasks. OpenClaw used this approach early on and has since replaced it with [automation jobs](https://docs.openclaw.ai/gateway/heartbeat).
 
 ### I
 
-**Injection Attack**: An attack that uses malicious input to alter system behavior. Examples include prompt injection and path traversal.
+**Injection Attack**: An attack that uses malicious input to alter system behavior. Examples include prompt injection and command injection.
 
 **Interoperability**: The ability of different frameworks and systems to work together.
 
@@ -100,13 +100,13 @@ This glossary lists the technical terms used throughout the book in alphabetical
 
 ### N
 
-**NIST**: The U.S. National Institute of Standards and Technology, which launched the AI Agent Standards Initiative in 2026.
+**NIST**: The U.S. National Institute of Standards and Technology, which launched the AI Agent Standards Initiative in 2026. The program is now called the SI Agent Standards Initiative.
 
 **Null Hypothesis**: The default hypothesis in a statistical test, used to determine whether an improvement is statistically significant.
 
 ### O
 
-**OpenClaw**: An open-source framework for autonomous agents, formerly known as Clawdbot. Its defining features are Heartbeat mode and the behavioral constraints in SOUL.md. Peter Steinberger created OpenClaw. It is independent of Anthropic’s internal projects.
+**OpenClaw**: An open-source framework for autonomous agents, formerly known as Clawdbot. It is built around a Gateway and uses automation jobs to wake agents on a schedule. Created by Peter Steinberger, it is not an Anthropic project.
 
 **Orchestration**: The coordination and control of multiple tools or agents.
 
@@ -114,9 +114,9 @@ This glossary lists the technical terms used throughout the book in alphabetical
 
 **Pareto Frontier**: The set of optimal solutions in a multi-objective optimization problem for which no objective can improve without worsening at least one other objective.
 
-**Path Validation**: A five-layer defense against path traversal attacks covering length, decoding, Unicode, platform-specific checks, and realpath.
+**Path Validation**: A check, made before file access, that the target lies inside an allowed directory. The implementation in this book has five layers: length, URL decoding, Unicode, platform-specific normalization, and realpath with a boundary check. See Section 12.4.
 
-**PermissionMode**: The permission management mode in Claude Code. The main modes include default (ask as needed), acceptEdits (automatically accept edits), plan (read-only planning), auto, dontAsk, and bypassPermissions (skip permission checks, for isolated environments only).
+**PermissionMode**: The permission management mode in Claude Code. The modes are default (ask before editing files or running commands), acceptEdits (approve edits automatically), plan (research and propose a plan first), auto (a classifier reviews actions), dontAsk (deny calls that would prompt), and bypassPermissions (stop asking, with a few exceptions, for isolated environments only). See Section 12.2.
 
 **Prompt Injection**: The use of malicious input to alter an LLM’s behavior and cause it to perform unintended actions.
 
@@ -138,7 +138,7 @@ This glossary lists the technical terms used throughout the book in alphabetical
 
 **Schema Validation**: Checking whether tool parameters conform to the defined schema.
 
-**SOUL.md**: The document in OpenClaw that defines an agent’s operating principles and behavioral limits.
+**SOUL.md**: A file in an OpenClaw workspace that describes the agent’s voice, stance, and style and is loaded into the prompt for each session. It is a soft constraint that the runtime does not enforce. Operating rules belong in `AGENTS.md`, while tool policy, approvals, and sandboxing enforce permissions. See Section 3.1.5.
 
 **Streaming**: Returning model output to the client incrementally, one token or event at a time. Streaming reduces time to first token and supports real-time feedback. See Section 4.3.
 
@@ -174,7 +174,7 @@ This glossary lists the technical terms used throughout the book in alphabetical
 
 **WebArena**: A web automation benchmark developed by CMU researchers that includes 812 realistic website tasks.
 
-**Whitelist**: A list of permitted operations or resources. It is more secure than a blocklist.
+**Whitelist**: A list of permitted operations or resources. Everything else is denied, so a missing entry does not let something through, as it would with a blocklist.
 
 ### X
 
@@ -182,12 +182,8 @@ This glossary lists the technical terms used throughout the book in alphabetical
 
 ### Y
 
-**YOLO Mode**: An informal name in Claude Code for running with the `--dangerously-skip-permissions` flag to skip all permission checks. Auto Mode differs in that it uses a machine learning classifier to make decisions automatically.
+**YOLO Mode**: An informal name in Claude Code for running with the `--dangerously-skip-permissions` flag, which starts bypassPermissions mode. Auto Mode is different: a classifier reviews actions.
 
 ### Z
 
 **Zero-Knowledge Proof**: A way to prove that a statement is true without disclosing the underlying information. It can prove that a tool computed its result correctly, but not that its input data was true.
-
----
-
-**Note**: This glossary is updated regularly to reflect recent developments in the field. Feedback on omissions or errors is welcome.

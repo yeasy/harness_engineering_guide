@@ -10,13 +10,13 @@
 
 ## 关于本书
 
-随着智能体工程进入生产场景，越来越多的生产案例表明： **模型能力只是必要条件，外围 Harness 系统决定了能力能否稳定转化为结果**。
+要让智能体可靠地完成任务，只有强大的模型还不够。**模型外围的 Harness 决定了模型能力能否稳定转化为结果。**
 
-“Harness 工程”(Harness Engineering)这一概念开始进入主流视野。多个生产级智能体项目(Agent)的经验表明：当基础模型接近同一能力带时，差异往往转移到围绕模型构建的工程系统。
+随着越来越多的智能体(Agent)投入生产，“Harness 工程”(Harness Engineering)受到广泛关注。模型能力相近时，实际表现的差异往往来自围绕模型构建的工程系统。
 
-本书用一个工程化简写来概括： **智能体 = 大模型 + Harness**。大模型提供推理的“大脑”，Harness 提供执行、记忆与安全保障的“身体”。验证循环、重试策略、状态管理、检查点恢复等 Harness 层能力，决定了一个智能体系统能否从原型走向生产。软件工程社区开始系统化地探讨这一工程范式。
+本书用一个简写来概括： **智能体 = 大模型 + Harness**。大模型负责推理，Harness 负责执行、记忆与安全保障。智能体要从原型走向生产，离不开结果验证、失败重试、状态管理和检查点恢复，这些都由 Harness 提供。
 
-Harness 一词意为“驾驭”，原指骑手驾驭烈马所用的缰绳和鞍具系统。骑手借缰绳和鞍具把烈马的奔腾之力化为可控的前行；Agent Harness 则把大模型的推理能力转化为可靠、可控、可观测的生产级系统。它包含运行时引擎、工具层、记忆子系统、编排引擎、安全体系和可观测性基础设施等核心子系统。
+Harness 原指马具，骑手用它引导马匹的方向，本书取“驾驭”之意。Agent Harness 包含运行时引擎、工具层、记忆子系统、模型集成与输出治理、编排引擎五大核心子系统，以及贯穿其中的安全层和可观测性层。
 
 本书不讲“Agent 是什么”，这是 [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/) 的主题；不讲“上下文如何管理”，这属于 [《大模型上下文工程权威指南》](https://baohua.ai/books/context_engineering_guide/) 的范围；也不讲“AI 安全攻防”，[《大模型安全权威指南》](https://baohua.ai/books/ai_security_guide/) 已有深入论述。本书只回答一个问题： **如何设计和构建驱动智能体的工程基础设施**。
 
@@ -64,25 +64,25 @@ MiniHarness 从第一章介绍、第二章搭建脚手架开始，每章在前�
 
 <summary>比较 Codex、Claude Code 和 OpenClaw</summary>
 
-**[OpenAI Codex](https://github.com/openai/codex)** 代表 **性能型智能体** 的 Harness 范式。它以 Rust 为核心实现语言，通过系统级编程实现了高性能、内存安全的 Harness 架构。其特色包括：基于 Starlark 的执行策略引擎(execpolicy)、平台原生沙箱（Linux 上优先用 `PATH` 上找到的第一个 Bubblewrap，找不到时回退到 Codex 自带的 `codex-resources/bwrap`；Bubblewrap 生效期间再叠加 `PR_SET_NO_NEW_PRIVS` 与 seccomp 网络过滤，Landlock 则退为需显式打开 `features.use_legacy_landlock` 的遗留路径。macOS 使用 Seatbelt/sandbox-exec，Windows 原生支持 `elevated` / `unelevated` sandbox；WSL2 走与 Linux 相同的 Bubblewrap 路径）、skills/core-skills 技能模块体系、OpenTelemetry 原生可观测性（otel 模块），以及内置 MCP 服务端支持等。
+**[OpenAI Codex](https://github.com/openai/codex)** 代表 **性能型智能体** 的 Harness 范式。它以 Rust 为核心实现语言，通过系统级编程实现了高性能、内存安全的 Harness 架构。其特色包括：基于 Starlark 的执行策略引擎(execpolicy)、平台原生沙箱（Linux 上优先用 `PATH` 上找到的第一个 Bubblewrap，找不到时回退到 Codex 自带的 `codex-resources/bwrap`；Bubblewrap 生效期间再叠加 `PR_SET_NO_NEW_PRIVS` 与 seccomp 网络过滤，旧版 Landlock 选项不再适用于限制文件系统访问的策略。macOS 使用 Seatbelt/sandbox-exec，Windows 原生支持 `elevated` / `unelevated` sandbox；WSL2 走与 Linux 相同的 Bubblewrap 路径）、skills/core-skills 技能模块体系、OpenTelemetry 原生可观测性（otel 模块），以及内置 MCP 服务端支持等。
 
 **[Claude Code](https://github.com/anthropics/claude-code)** 代表 **任务型智能体** 的 Harness 范式。它围绕终端交互场景构建工程系统，核心特色包括：可直接读写代码库、运行命令、接入 MCP，提供 default、acceptEdits、plan、auto、dontAsk、bypassPermissions 等权限模式，并通过 skills、hooks、subagents、memory/compact 等公开机制扩展工作流。
 
-**[OpenClaw](https://github.com/openclaw/openclaw)** 代表 **自驱型智能体** 的 Harness 范式。它通过 Gateway 控制平面、Heartbeat/cron 触发机制和多渠道接入层，支持后台自动化运行。其 Harness 特色包括：Gateway 协议、基于配置的工具权限与执行审批、`MEMORY.md` + `memory/YYYY-MM-DD.md` 的明文记忆文件、Lobster 确定性工作流，以及作为公开 skills/plugins 注册中心的 ClawHub。更多内容可参考 [《OpenClaw 入门到精通》](https://baohua.ai/books/openclaw_guide/)。
+**[OpenClaw](https://github.com/openclaw/openclaw)** 代表 **自驱型智能体** 的 Harness 范式。它通过 Gateway 控制平面、自动化任务(automation jobs)和多渠道接入层，支持后台自动化运行。其 Harness 特色包括：Gateway 协议、基于配置的工具权限与执行审批、`MEMORY.md` + `memory/YYYY-MM-DD.md` 的明文记忆文件、Lobster 确定性工作流，以及作为公开 skills/plugins 注册中心的 ClawHub。更多内容可参考 [《OpenClaw 入门到精通》](https://baohua.ai/books/openclaw_guide/)。
 
 这三个系统分别展示了 Harness 工程在不同场景和技术路线下的设计取舍：
 
 | 维度 | Codex（性能型） | Claude Code（任务型） | OpenClaw（自驱型） |
 |------|--------------------|-----------------------|--------------------|
 | 核心实现 | Rust | 以官方发布形态为准 | TypeScript/Gateway 架构 |
-| 触发方式 | 本地 CLI 接收用户指令 | 本地 CLI 接收用户指令，[云端任务](https://code.claude.com/docs/en/routines)可由定时计划、API 调用或 GitHub 事件触发 | Heartbeat 自主唤醒 + 定时任务 |
+| 触发方式 | 本地 CLI 接收用户指令 | 本地 CLI 接收用户指令，[云端任务](https://code.claude.com/docs/en/routines)可由定时计划、API 调用或 GitHub 事件触发 | 自动化任务定时唤醒（取代早期的 Heartbeat） |
 | 运行模式 | 按需启动、完成即停 | 按需启动、完成即停 | 持续后台运行 |
 | 工具生态 | skills + core-skills 模块 + MCP | 内置工具 + MCP + skills 扩展 | ClawHub skills/plugins 注册中心 |
 | 记忆模型 | state 模块会话管理 | 公开记忆/compact/hooks 机制 | `MEMORY.md` + 每日记忆文件 |
 | 安全模型 | execpolicy 策略引擎(allow/prompt/forbidden) | 分模式权限控制 + 规则配置 | 工具 allow/deny + exec 审批策略 |
-| 沙箱实现 | 平台原生沙箱（Bubblewrap + seccomp，自带 bwrap 兜底）| 权限模式 + 可选 dev container/VM 隔离 | main 默认主机执行，non-main 可启用 Docker/SSH/OpenShell 沙箱 |
+| 沙箱实现 | 平台原生沙箱（Bubblewrap + seccomp，自带 bwrap 兜底）| [Bash 沙箱](https://code.claude.com/docs/en/sandboxing)（默认关闭）+ 可选容器/VM 隔离 | [默认关闭](https://docs.openclaw.ai/gateway/sandboxing)，可对全部或非主会话启用 Docker、Podman、SSH 等后端 |
 | 多智能体 | 分层 Agent 消息协议 | Coordinator 模式 + 子智能体 | Lobster 工作流引擎 |
-| 可观测性 | OpenTelemetry 原生集成 | OpenTelemetry 导出指标与事件（traces 为 beta） | 每日记忆日志 |
+| 可观测性 | OpenTelemetry 原生集成 | OpenTelemetry 导出指标与事件（traces 为 beta） | 结构化日志，可选 OpenTelemetry 导出 |
 
 </details>
 

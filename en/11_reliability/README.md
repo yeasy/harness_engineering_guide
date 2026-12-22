@@ -2,7 +2,7 @@
 
 ## Introduction
 
-An agent must perform well in normal operation, but its behavior under failure matters even more. This chapter explains how to design and build agent systems that tolerate faults and recover.
+An agent system must complete tasks in normal operation and also limit the damage and recover when something fails. This chapter covers the design and implementation.
 
 ### Real-World Failure Scenarios
 
@@ -50,27 +50,27 @@ In production, a harness can encounter several kinds of failures:
 
 ### Connections to Other Chapters
 
-- ← The configuration system from Chapter 10 controls fault tolerance policies
-- → This is the last chapter on functionality. It sets the stage for evaluation and future directions
+- Task orchestration in Chapter 8 relies on this chapter’s checkpoints and compensation
+- MCP tool calls in Chapter 9 need timeouts, circuit breakers, and error classification
+- Configuration and feature gates in Chapter 10 adjust fault tolerance policies and support fast rollbacks
+- The permission engine in Chapter 12 decides which actions need this chapter’s approval workflow
+- Chapter 13 explains how to build labeled datasets and evaluate reliability
 
 ## Measuring Reliability
 
-Before discussing specific techniques, we need to define reliability targets:
+Before discussing specific techniques, set measurable targets. The values below are only examples. Base actual targets on business impact and historical data:
 
-| Metric | Definition | Production Target |
+| Metric | Definition | Example Target |
 |------|------|--------|
-| Availability | System uptime / total time | 99.9% |
-| MTBF (mean time between failures) | Time between failures | >1,000 hours |
-| MTTR (mean time to recovery) | Average time to repair | <5 minutes |
-| Error Rate | Proportion of requests that fail | <0.1% |
-| P99 Latency | Time within which 99% of requests complete | <10 seconds |
+| Availability | Successful requests / valid requests | 99.9% |
+| Tool call success rate | Measured per tool, with business errors separated from infrastructure failures | >99.5% |
+| End-to-end P99 latency | The time from receiving a request to returning the final result that 99% of requests stay within | <10 seconds |
+| MTBF (mean time between failures) | Average operating time between two failures | >1,000 hours |
+| MTTR (mean time to recovery) | Average time from the alert to restored service | <5 minutes |
+| Rate of claims that contradict evidence | From a sample labeled by hand, with a confidence interval | Set by task risk |
+
+Availability here is based on requests: 99.9% means that at most 1 in 1,000 valid requests fails. Measured by time, the same figure means about 1.4 minutes of downtime per day. Do not mix the two definitions.
 
 ## Learning Path
 
-Work through the sections in order:
-
-1. 11.1 Establish a foundation for observability
-2. 11.2 Design feedback mechanisms
-3. 11.3 Implement fault tolerance
-4. 11.4 Guard against hallucinations
-5. 11.5 Integrate these safeguards into MiniHarness
+Read the sections in order. Establish observability first, then add feedback, fault tolerance, and safeguards against hallucinations, and finally integrate them into MiniHarness.

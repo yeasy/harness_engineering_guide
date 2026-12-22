@@ -23,15 +23,15 @@ This chapter examines how a harness manages memory and compares the approaches u
 **Claude Code's three-layer model**:
 
 - Conversation history: All messages in the current session
-- CLAUDE.md: User feedback, project information, and reference materials
-- Automated consolidation pipeline: autoDream uses three gates to trigger four stages of consolidation (Orient → Gather → Consolidate → Prune). See Section 6.4 for details. The feature exists but is absent from the official documentation.
+- [CLAUDE.md](https://code.claude.com/docs/en/memory): Instructions and rules written by the user
+- Auto memory: Preferences, feedback, and project information written by Claude, indexed by `MEMORY.md`. autoDream consolidates it periodically, using three gates to trigger four stages (Orient → Gather → Consolidate → Prune). See Section 6.4 for details. The feature exists but is absent from the official documentation.
 
-**OpenClaw's two-layer model**:
+**[OpenClaw's two-layer model](https://docs.openclaw.ai/concepts/memory)**:
 
-- MEMORY.md: Permanent memory (key facts, lessons learned, and history)
-- Daily logs: Detailed records of the current session
-- Semantic retrieval with memory_search: Finds relevant historical information
-- Automatic flushing: Writes key facts to disk before compression (the example in this book triggers a flush at 70% context utilization)
+- `MEMORY.md`: Curated long-term facts and decisions, loaded when a session starts
+- `memory/YYYY-MM-DD.md`: Daily notes with detailed records, searched on demand
+
+`memory_search` finds relevant memories through hybrid retrieval. Before compaction, OpenClaw reminds the agent to write important information to disk (the example in this book triggers a flush at 70% context utilization).
 
 ## Chapter Outline
 

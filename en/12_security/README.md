@@ -1,26 +1,26 @@
 # Chapter 12: Harness Security
 
-Agents interact with external systems through tool calls. A malicious call can expose data, damage a system, or grant an agent additional privileges. **Harness security** focuses on detecting and blocking dangerous operations at runtime.
+Agents operate external systems through tool calls. A mistaken or malicious call can expose data, damage a system, or escalate privileges. **Harness security** covers how to detect and block dangerous operations at runtime and limit their effects.
 
-This chapter complements the [*AI Security Guide*](https://baohua.ai/books/ai_security_guide/en/). AI security research focuses on model alignment and defenses against prompt injection. Harness security focuses on operating system–level safeguards, including path validation, permission controls, sandbox isolation, and detection of dangerous commands. Agent systems need these safeguards as they move from the lab to production.
+This chapter complements the [*AI Security Guide*](https://baohua.ai/books/ai_security_guide/en/). That book focuses on model alignment and defenses against prompt injection, while this chapter focuses on permission controls, sandbox isolation, dangerous command detection, and path validation.
 
 ## Core Topics
 
-1. **Threat model**: Security threats specific to harnesses that distinguish them from general-purpose AI systems.
+1. **Threat model**: Eleven threat categories at the harness layer and their priorities.
 2. **Permissions and sandboxing**: Layered isolation strategies ranging from processes to virtual machines.
 3. **Tool call guardrails**: Automatic detection and blocking of dangerous operations.
-4. **Path validation**: The most complex and critical safeguard. It must address multiple attack vectors, including URL encoding, Unicode, and symbolic links.
-5. **Hands-on integration**: Integrating all safeguards into MiniHarness.
+4. **Path validation**: Handling escapes through URL encoding, Unicode, and symbolic links, and the limits of validation.
+5. **Hands-on integration**: Chaining permission decisions, guardrails, path validation, and user approval in MiniHarness.
 
 ## Related Implementations
 
-- **Claude Code**: Permission modes (default, acceptEdits, plan, auto, dontAsk, bypassPermissions), allow/deny rules for tools, organization-wide policies, and safeguards against dangerous commands.
-- **OpenClaw**: A three-tier permission system (deny/allowlist/full), behavioral constraints in SOUL.md, and Docker container sandboxes.
+- **Claude Code**: Six permission modes, deny/ask/allow rules, organization-wide policies, critical path protection, and an optional Bash sandbox.
+- **OpenClaw**: A command execution policy (deny/allowlist/ask/auto/full) with approvals, and optional sandbox backends such as Docker. `SOUL.md` affects only tone and behavioral tendencies and is not a security mechanism (see Section 3.1.5).
 
 ## How to Read This Chapter
 
 - Quick start: Read Sections 12.3 and 12.4 to understand the core safeguards.
-- In-depth study: Start with Section 12.1 for a comprehensive view of the threat landscape.
+- Systematic study: Start with Section 12.1 and read in order.
 - Hands-on implementation: Skip to Section 12.5 to integrate the security layer into MiniHarness.
 
 ## Chapter Outline

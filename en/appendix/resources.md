@@ -18,7 +18,7 @@ This appendix lists key resources and references for learning and practicing har
 - MCP specification, reference implementations, and tool development guides (initiated by Anthropic and hosted by the Linux Foundation)
 - Recommendation: Essential reading, 5 stars
 
-**Claude Code Examples**
+**Claude Python SDK**
 
 - https://github.com/anthropics/anthropic-sdk-python
 - Official Python SDK and complete examples
@@ -40,8 +40,8 @@ This appendix lists key resources and references for learning and practicing har
 
 **AutoGen / Microsoft Agent Framework**
 
-- https://microsoft.github.io/autogen/
-- Multi-agent conversations and collaboration frameworks (Microsoft has combined AutoGen and Semantic Kernel into Microsoft Agent Framework)
+- https://learn.microsoft.com/en-us/agent-framework/
+- A multi-agent collaboration framework. Microsoft has combined AutoGen and Semantic Kernel into Microsoft Agent Framework and archived the AutoGen repository, so use Microsoft Agent Framework for new projects
 - Recommendation: Reference for multi-agent projects, 3 stars
 
 ### Open-Source Projects and Tools
@@ -51,19 +51,19 @@ This appendix lists key resources and references for learning and practicing har
 **OpenClaw**
 
 - https://github.com/openclaw/openclaw
-- An autonomous agent framework created by Peter Steinberger (formerly Clawdbot). Supports Heartbeat mode and behavioral constraints defined in SOUL.md.
+- An autonomous agent framework created by Peter Steinberger (formerly Clawdbot). Supports automation jobs, command approvals, and optional sandboxing.
 - Recommendation: Architecture reference, 5 stars
 
 **Claude Code**
 
 - https://github.com/anthropics/claude-code
-- Anthropic’s official agentic coding tool includes a complete harness implementation covering permissions, security, and evaluation. The repository is public, but Anthropic’s commercial terms govern its use. It should not be described as open source.
+- Anthropic’s official agentic coding tool, a useful reference for permissions, sandboxing, hooks, and subagents. The repository is public, but Anthropic’s commercial terms govern its use, so it is not open source.
 - Recommendation: Essential reading, 5 stars
 
 **AgentLego**
 
 - https://github.com/InternLM/agentlego
-- A tool integration framework that supports combining multimodal tools
+- A tool integration framework that supports combining multimodal tools. Its most recent commit was in 2024
 - Recommendation: Reference, 3 stars
 
 #### Observability and Monitoring
@@ -76,6 +76,7 @@ This appendix lists key resources and references for learning and practicing har
 
 **LangSmith**
 
+- https://docs.langchain.com/langsmith/observability
 - LangChain’s official product for debugging, evaluating, and monitoring agents
 - Recommendation: First choice for LangChain users, 4 stars
 
@@ -112,7 +113,7 @@ This appendix lists key resources and references for learning and practicing har
 **Anthropic Academy**
 
 - https://anthropic.skilljar.com/
-- Anthropic’s official platform for free AI engineering courses. Launched in March 2026, it offers 13+ self-paced courses.
+- Anthropic’s official course platform, with self-paced courses on Claude, Claude Code, the Claude Platform, and more
 - Recommendation: Essential coursework, 5 stars
 
 **LangChain Academy**
@@ -124,7 +125,7 @@ This appendix lists key resources and references for learning and practicing har
 **Fast.ai - Practical Deep Learning**
 
 - https://course.fast.ai
-- Focuses on deep learning and also covers topics relevant to agents
+- A practical introduction to deep learning
 - Recommendation: Supplementary background, 3 stars
 
 #### Books
@@ -152,25 +153,20 @@ This appendix lists key resources and references for learning and practicing har
 **Anthropic Blog**
 
 - https://www.anthropic.com/research
-- Latest research and technical insights
-- Recommendation: Essential reading. Updated every two weeks.
+- Research and engineering articles
+- Recommendation: Essential reading
 
 **LangChain Blog**
 
 - https://www.langchain.com/blog
 - Agent engineering case studies and best practices
-- Recommendation: Essential reading. Updated weekly.
+- Recommendation: Essential reading
 
 **Towards AI on Medium**
 
 - https://pub.towardsai.net
 - Community articles and discussions on agent engineering
-- Recommendation: Reference. Updated daily.
-
-**AI Engineering in Practice** (in Chinese)
-
-- Practical experience shared by practitioners in China
-- Recommendation: Reference for local practices. Updated irregularly.
+- Recommendation: Reference
 
 ### Tools and Platforms
 
@@ -228,10 +224,10 @@ This appendix lists key resources and references for learning and practicing har
 
 ### Security Resources
 
-**NIST AI Safety Institute (AISI) / CAISI**
+**NIST CAISSI (formerly AISI and CAISI)**
 
-- https://www.nist.gov/caisi
-- AI safety research and standardization (renamed the Center for AI Standards and Innovation in 2025)
+- https://www.nist.gov/caissi
+- AI safety research and standardization. The AI Safety Institute became the Center for AI Standards and Innovation (CAISI) in 2025 and is now the Center for Advancing Innovation and Standards for Super Intelligence (CAISSI)
 - Recommendation: Essential reading for tracking standards development, 5 stars
 
 **CWE - Common Weakness Enumeration**
@@ -282,18 +278,13 @@ This appendix lists key resources and references for learning and practicing har
 - Official MCP issue tracker and discussion forum
 - Recommendation: For tracking issues and proposals, 4 stars
 
-**LangChain Discussions**
+**LangChain Forum**
 
-- https://github.com/langchain-ai/langchain/discussions
+- https://forum.langchain.com/
 - Community discussions and knowledge sharing
 - Recommendation: Reference for best practices, 4 stars
 
 #### Conferences and In-Person Events
-
-**AI Engineering Forum** (China)
-
-- Held at irregular intervals
-- Recommendation: For connecting with local practitioners, 4 stars
 
 **Code with Claude** (Anthropic developer event)
 
@@ -353,7 +344,7 @@ This appendix lists key resources and references for learning and practicing har
 
 - Prototype a multi-agent system.
 - Explore standardization and interoperability.
-- Track revisions to the MCP specification. (The protocol uses date-based version numbers such as `2025-11-25` and `2026-07-28`. It has no semantic versions such as “2.0.” Language-specific SDKs use semantic versioning. For example, the Python `mcp` package has reached `2.0.0`. Protocol revisions and SDK version numbers are independent. Keep them distinct.)
+- Track revisions to the MCP specification. (The protocol uses date-based version numbers such as `2025-11-25` and `2026-07-28`. It has no semantic versions such as “2.0.” Language-specific SDKs use semantic versioning. For example, the Python `mcp` package is now at `2.x`. The two are independent.)
 
 **Weeks 11–12**
 
@@ -471,18 +462,14 @@ This appendix lists key resources and references for learning and practicing har
 
 ---
 
-**Resource Update Schedule**: This list is updated quarterly to reflect the latest tools, resources, and community developments.
-
-**Feedback**: Please submit feedback if you have a resource to recommend or find an error.
-
 ## May 2026 Snapshot (as_of: 2026-05-18)
 
-The following table lists official announcements from April and May 2026 directly related to harness engineering. Consult the official documentation for definitive technical details.
+The following table lists official releases directly related to harness engineering. Consult the official documentation for technical details.
 
-| Item | Organization | Status | as_of | Official Link / Affected Sections |
+| Item | Organization | Status | Date | Official Link / Related Sections |
 |------|--------|------|-------|----------------------|
-| Anthropic Managed Agents | Anthropic | Public beta (beta header `managed-agents-2026-04-01`), standard token rates + $0.08/session-hour | 2026-04-09 | platform.claude.com/docs/en/managed-agents/overview, affects §10.5 and §14.1 |
-| Anthropic Cowork GA | Anthropic | GA | 2026-04-09 | anthropic.com/news, affects §14.2 |
-| Anthropic Dreaming | Anthropic | New Managed Agents feature (offline memory consolidation) | 2026-05-06 | anthropic.com/news, affects §6.1 / §14.3 |
-| claude-agent-sdk rename | Anthropic | Renamed from `claude-code-sdk` for use in the harness/agent application layer | 2026 | pypi.org/project/claude-agent-sdk, affects Appendix C and §4.5 |
-| Claude Code Plugins + Marketplace | Anthropic | Public beta launched with `.claude-plugin/marketplace.json` and the `/plugin` command | 2025-10 | code.claude.com/docs, affects §10.2 |
+| Anthropic Managed Agents | Anthropic | Public beta (beta header `managed-agents-2026-04-01`), standard token rates + $0.08/session-hour | 2026-04-08 | [Documentation](https://platform.claude.com/docs/en/managed-agents/overview), Sections 2.2 and 6.1 |
+| Anthropic Cowork GA | Anthropic | GA | 2026-04-09 | [Announcement](https://claude.com/resources/articles/cowork-for-enterprise), Section 14.2 |
+| Anthropic Dreaming | Anthropic | New Managed Agents feature (offline memory consolidation) | 2026-05-06 | [Documentation](https://platform.claude.com/docs/en/managed-agents/dreams), Section 6.1 |
+| claude-agent-sdk rename | Anthropic | Renamed from `claude-code-sdk` | 2025-09 | [PyPI](https://pypi.org/project/claude-agent-sdk/), Sections 4.1 and 5.2 |
+| Claude Code Plugins + Marketplace | Anthropic | Public beta launched with `.claude-plugin/marketplace.json` and the `/plugin` command | 2025-10 | [Announcement](https://claude.com/resources/articles/claude-code-plugins), Section 10.2 |

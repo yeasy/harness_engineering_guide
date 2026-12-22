@@ -1,16 +1,14 @@
 ## 附录 D：MiniHarness 实战项目
 
-MiniHarness 是本书配套的实战项目，一个用 Python 实现、最小但完整的 Agent Harness 系统。源代码位于 `lab/` 目录。
+MiniHarness 是本书的配套项目，用 Python 实现了一个小型 Agent Harness。源代码位于 `lab/` 目录。
 
 ### 项目概览
 
-MiniHarness 从架构、工具调用、记忆、编排、安全、评估等方面展示 Harness 框架的核心设计原理。借助本项目，读者可以理解 Harness 系统的完整架构，学习安全防护的具体实现，掌握评估框架的搭建，并在此基础上构建生产级系统。
-
-项目特性包括：完整的工具调用框架、多层安全防护（权限、路径校验、护栏）、评估测试体系、可观测性与日志基础设施。
+项目覆盖工具调用、记忆、编排、MCP、可观测性、安全防护（权限、路径校验、护栏）和测试，用于对照各章理解实现。它是教学代码，没有实现第 12.2.3 节的沙箱，不能直接用于生产。
 
 ### 工作原理
 
-`examples/simple_agent.py` 实现了一个约 360 行的完整 Agent，展示了 Harness 的核心循环：
+`examples/simple_agent.py` 用约 380 行代码实现了一个可运行的 Agent，展示 Harness 的核心循环：
 
 ```mermaid
 flowchart TD
@@ -162,9 +160,9 @@ graph TD
 
 **主要方法**：
 
-- `prepare_context()`：组装记忆上下文，事件只记录长度而不记录正文
-- `execute_tool()`：让本地与 MCP 工具共用权限、护栏、重试、事件和检查点
-- `list_tools()`：向模型适配层提供本地工具 Schema
+- `prepare_context()`: 组装记忆上下文，事件只记录长度而不记录正文
+- `execute_tool()`: 让本地与 MCP 工具共用权限、护栏、重试、事件和检查点
+- `list_tools()`: 向模型适配层提供本地工具 Schema
 
 #### 1. 消息和事件
 
@@ -174,38 +172,39 @@ graph TD
 
 **主要方法**：
 
-- 消息格式定义
-- 事件类型枚举
+- `Message.to_dict()`、`Message.from_dict()`: 消息的序列化与还原
+- `Event.to_dict()`: 事件序列化；事件类型见 `EventType`
 
-**代码位置**：第 2 章详细代码实现
+**对应章节**：第 2 章
 
 #### 2. Tool 基类和智能体定义
 
 `mini_harness/core/tool.py`、`mini_harness/core/agent.py`
 
-**关键类**：`Tool`、`Agent`
+**关键类**：`Tool`、`ToolResult`、`Agent`、`AgentState`
 
 **主要方法**：
 
-- 工具定义接口
-- Agent 状态管理
+- `Tool.call()`: 执行工具，由子类实现
+- `Tool.input_schema()`: 返回参数的 JSON Schema
+- `Tool.check_permissions()`: 工具自身的权限检查
 
-**代码位置**：第 2 章完整实现
+**对应章节**：第 2 章
 
 #### 3. 运行时引擎
 
 `mini_harness/runtime/engine.py`、`mini_harness/runtime/checkpoint.py`
 
-**关键类**：`RuntimeEngine`
+**关键类**：`RuntimeEngine`、`JSONCheckpointStore`
 
 **主要方法**：
 
 - `run()`: 主智能体循环，生成运行时事件流
 - `_infer()`: 模拟模型推理
 - `_execute_tool()`: 执行工具调用并转换为 `ToolResultBlock`
-- `JSONCheckpointStore`: 原子写入工具调用状态和可重放结果
+- `JSONCheckpointStore.claim()`、`complete()`: 登记工具调用，并原子写入状态和可重放结果
 
-**代码位置**：第 4 章详细代码实现
+**对应章节**：第 4 章；检查点见第 11 章
 
 #### 4. 工具注册表
 
@@ -219,19 +218,20 @@ graph TD
 - `get()`: 获取工具
 - `list_tools()`: 列出所有工具
 
-**代码位置**：第 5 章完整实现
+**对应章节**：第 5 章
 
 #### 5. 内置工具
 
 `mini_harness/tools/builtin.py`
 
-**关键类**：内置工具实现
+**关键类**：`BashTool`、`FileReadTool`、`FileWriteTool`、`ExecutionPipeline`
 
 **主要方法**：
 
-- 标准工具的完整实现
+- 各工具的 `call()`: 执行工具
+- `ExecutionPipeline.execute()`: 按流水线执行工具调用
 
-**代码位置**：第 5 章详细代码
+**对应章节**：第 5 章
 
 #### 6. 记忆存储
 
@@ -241,11 +241,11 @@ graph TD
 
 **主要方法**：
 
-- 长期记忆存储
-- 上下文管理
-- 记忆整合
+- `MemoryStore.save()`、`load()`、`search_by_tag()`: 保存、读取和检索长期记忆
+- `ContextAssembler.assemble()`: 按查询组装上下文
+- `ConsolidationEngine.consolidate()`: 整合记忆
 
-**代码位置**：第 6 章完整实现
+**对应章节**：第 6 章
 
 #### 7. 模型提供者
 
@@ -255,11 +255,11 @@ graph TD
 
 **主要方法**：
 
-- 模型调用接口
-- 输出解析逻辑
-- 质量评估
+- `complete()`、`stream()`、`complete_with_tools()`: 各提供者共用的调用接口
+- `ResponseParser.parse_response()`: 解析模型输出
+- `QualityGate.validate_tool_call()`: 校验工具调用
 
-**代码位置**：第 7 章详细代码实现
+**对应章节**：第 7 章
 
 #### 8. 编排引擎
 
@@ -269,11 +269,11 @@ graph TD
 
 **主要方法**：
 
-- 复杂工作流编排
-- 多智能体协调
-- 由模型生成任务图并校验、修复、重规划（8.1.5）
+- `OrchestrationEngine.execute_workflow()`: 执行工作流
+- `LLMPlanner.plan()`、`replan()`: 由模型生成任务图，失败后重新规划（8.1.5）
+- `PlanValidator.validate()`: 校验任务图
 
-**代码位置**：第 8 章完整实现
+**对应章节**：第 8 章
 
 #### 9. MCP 集成
 
@@ -283,11 +283,11 @@ graph TD
 
 **主要方法**：
 
-- 官方 SDK 的 stdio 与 Streamable HTTP 生命周期
-- Bearer Token、自定义请求头、超时取消和显式关闭
-- 工具发现、Schema 缓存与 LLM 格式适配
+- `MCPClient.initialize()`、`call_tool()`、`close()`: 通过官方 SDK 管理 stdio 与 Streamable HTTP 连接
+- `MCPToolRegistry.discover_tools()`: 发现工具并缓存 Schema
+- `MCPToolAdapter.get_available_tools()`: 转换为 LLM 使用的工具格式
 
-**代码位置**：第 9 章详细代码
+**对应章节**：第 9 章
 
 #### 10. 生产化加固
 
@@ -297,25 +297,25 @@ graph TD
 
 **主要方法**：
 
-- 配置管理
-- 生产参数调优
+- `Config.get_instance()`: 读取环境变量和 `.env`，返回配置单例
 
-**代码位置**：第 10 章完整实现
+**对应章节**：第 10 章
 
 #### 11. 可观测性和可靠性
 
-`mini_harness/reliability/tracing.py`、`mini_harness/reliability/monitoring.py`、`mini_harness/reliability/logging.py`、`mini_harness/reliability/resilience.py`
+`mini_harness/reliability/tracing.py`、`mini_harness/reliability/monitoring.py`、`mini_harness/reliability/logging.py`、`mini_harness/reliability/resilience.py`、`mini_harness/reliability/redaction.py`
 
 **关键类**：`Span`、`TraceCollector`、`MonitoringSystem`、`StructuredLogger`、`RetryDecorator`、`CircuitBreaker`
 
 **主要方法**：
 
-- 链路追踪
-- 指标收集
-- 日志记录
-- 可靠性保障
+- `trace_span()`、`TraceCollector.get_trace_tree()`: 记录和查看调用链
+- `MonitoringSystem.record_execution()`、`check_health()`: 收集指标并检查健康状态
+- `StructuredLogger.log_tool_call()`: 记录工具调用
+- `CircuitBreaker.call()`: 通过熔断器调用函数
+- `sanitize_observability_value()`: 对日志与追踪数据脱敏
 
-**代码位置**：第 11 章详细代码实现
+**对应章节**：第 11 章
 
 #### 12. 权限系统
 
@@ -328,11 +328,11 @@ graph TD
 
 **主要方法**：
 
-- `decide()`: 做出权限决策(ASK/AUTO/DENY)
+- `decide()`: 返回权限决策(ALLOW/DENY/ASK_USER)
 - `record_approval()`: 记录用户批准
 - `get_audit_logs()`: 读取权限决策审计记录
 
-**代码位置**：第 12.2 节详细代码
+**对应章节**：第 12.5.1 节节选自本文件；第 12.2 节是功能更完整的独立示例
 
 #### 13. 路径校验
 
@@ -349,37 +349,36 @@ graph TD
   - `_normalize_path()`: 第 4 层 - 路径规范化（`posixpath.normpath`，移除 `..` 与冗余分隔符）
   - `_resolve_and_check_boundaries()`: 第 5 层 - realpath + 边界检查
 
-**代码位置**：第 12.4 节给出完整的教学实现（其中长度检查与平台规范化各自拆成了独立方法 `_check_length()`、`_normalize_platform()`），第 12.5 节的精简版与本仓库代码一致
+**对应章节**：第 12.5.2 节节选自本文件；第 12.4 节是独立的示例，额外拒绝兼容字符和未收敛的编码
 
 #### 14. 护栏框架
 
-`mini_harness/security/guardrails.py`
+`mini_harness/security/guardrails.py`、`mini_harness/security/secure_executor.py`
 
 **关键类**：
 
 - `DangerousCommandDetector`: 危险命令检测
+- `SecureToolExecutor`: 串联权限决策、命令护栏、路径校验和用户批准
 
 **主要方法**：
 
 - `detect()`: 检测危险命令
 - `get_reason()`: 返回危险命令命中的原因
+- `SecureToolExecutor.execute()`: 检查通过后执行工具调用
 
-**代码位置**：第 12.3 节完整实现
+**对应章节**：第 12.5.3、12.5.4 节；第 12.3 节是规则更严格的独立示例
 
 #### 15. 评估系统
 
 `lab/tests/`
 
-**关键类**：测试套件
+**测试分层**：
 
-**主要方法**：
+- `unit/`: 单元测试，含安全测试
+- `integration/`: 集成测试
+- 仓库没有单独的端到端和性能测试
 
-- 单元测试
-- 集成测试
-- 安全测试
-- 端到端和性能测试属于扩展目标，当前仓库未提供独立测试层
-
-**代码位置**：第 13 章完整实现
+**对应章节**：第 13 章
 
 ### 快速开始
 
@@ -440,7 +439,6 @@ pytest tests/ --cov=mini_harness --cov-report=html
 除了运行示例，还可以在自己的代码中导入 MiniHarness 模块：
 
 ```python
-import asyncio
 from mini_harness.tools.builtin import BashTool, FileReadTool, FileWriteTool
 from mini_harness.tools.registry import ToolRegistry
 from mini_harness.models.provider import (
@@ -465,7 +463,7 @@ provider = create_provider(config)
 # 3. 调用 LLM（带工具）
 tools = registry.list_tools()
 response = provider.complete_with_tools(
-    messages=[ProviderMessage("user", "用 bash 查看系统信息")],
+    messages=[ProviderMessage("user", "用 bash 显示当前目录")],
     tools=tools,
 )
 print(response.content)
@@ -495,26 +493,26 @@ except Exception:
 
 ### 架构总览图
 
-MiniHarness 的整体架构由多个层级组成，以下是完整的系统架构关系：
+下图概括 MiniHarness 各层的关系：
 
 ```mermaid
 graph TD
     A["<b>用户应用层</b>"] --> B["<b>MiniHarness 框架</b>"]
 
-    B --> C["<b>运行时引擎</b><br/>RuntimeEngine<br/>- 智能体循环管理<br/>- 工具调用编排<br/>- 提示词构建与优化"]
+    B --> C["<b>运行时引擎</b><br/>RuntimeEngine<br/>- 智能体循环管理<br/>- 工具调用执行<br/>- 运行时事件流"]
 
-    C --> D["<b>模型</b><br/>Claude"]
+    C --> D["<b>模型</b><br/>Claude / OpenAI 兼容服务"]
     C --> E["<b>工具层</b><br/>Tools"]
-    C --> F["<b>数据层</b><br/>Storage"]
+    C --> F["<b>记忆层</b><br/>Memory"]
 
     B --> G["<b>基础保障</b>"]
 
-    G --> G1["<b>安全防护</b><br/>Safety<br/>权限/路径/护栏"]
-    G --> G2["<b>可观测性</b><br/>Observability<br/>追踪/指标/日志"]
-    G --> G3["<b>评估</b><br/>Tests<br/>单元/集成/端到端"]
-    G --> G4["<b>编排</b><br/>Orchestration<br/>工作流/多智能体"]
+    G --> G1["<b>安全防护</b><br/>security/<br/>权限/路径/护栏"]
+    G --> G2["<b>可观测性</b><br/>reliability/<br/>追踪/指标/日志"]
+    G --> G3["<b>评估</b><br/>tests/<br/>单元/集成"]
+    G --> G4["<b>编排</b><br/>orchestration/<br/>工作流/多智能体"]
 
-    B --> H["<b>基础设施层</b><br/>文件系统、数据库、外部API、容器运行时"]
+    B --> H["<b>外部环境</b><br/>文件系统、模型 API、MCP 服务器"]
 
     style A fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
     style B fill:#fff3e0,stroke:#ffb74d,stroke-width:2px
@@ -527,13 +525,15 @@ graph TD
 
 | 文件 | 对应章节 | 关键概念 |
 |-----|---------|--------|
+| application.py | 4、9、11、12 | 组合各模块的应用入口 |
 | core/message.py | 2 | 消息类型定义 |
 | core/tool.py | 2 | Tool 基类定义 |
 | core/agent.py | 2 | Agent 定义 |
 | core/event.py | 2 | 事件系统 |
 | runtime/engine.py | 4 | 执行流程和循环 |
-| runtime/models.py | 4 | 模型管理 |
+| runtime/models.py | 4 | 运行时消息、内容块与状态的数据结构 |
 | runtime/events.py | 4 | 运行时事件 |
+| runtime/checkpoint.py | 11 | 工具调用检查点 |
 | tools/registry.py | 5 | 工具注册和管理 |
 | tools/builtin.py | 5 | 内置工具实现（BashTool、FileReadTool、FileWriteTool、ExecutionPipeline） |
 | memory/storage.py | 6 | 记忆存储 |
@@ -544,7 +544,10 @@ graph TD
 | models/quality.py | 7 | 质量评估 |
 | orchestration/engine.py | 8 | 编排引擎 |
 | orchestration/planner.py | 8.1 | 模型生成任务图的规划、校验与重规划 |
-| mcp/integration.py | 9 | MCP 集成 |
+| mcp/client.py | 9 | MCP 客户端生命周期 |
+| mcp/transports.py | 9 | stdio 与 Streamable HTTP 传输 |
+| mcp/auth.py | 9 | Bearer Token 认证 |
+| mcp/integration.py | 9 | 工具发现、Schema 缓存与格式适配 |
 | utils/config.py | 10 | 生产化加固 |
 | reliability/tracing.py | 11 | 链路追踪 |
 | reliability/monitoring.py | 11 | 指标收集 |
@@ -553,7 +556,8 @@ graph TD
 | reliability/resilience.py | 11 | 重试与熔断 |
 | security/permissions.py | 12.2 | 权限系统 |
 | security/path_validator.py | 12.4 | 路径校验 |
-| security/guardrails.py | 12.3 | 护栏防护 |
+| security/guardrails.py | 12.3、12.5 | 危险命令检测 |
+| security/secure_executor.py | 12.5 | 安全执行器 |
 | tests/ | 13 | 测试框架 |
 
 ### 扩展和集成点

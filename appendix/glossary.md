@@ -1,6 +1,6 @@
 ## 附录 A：术语表
 
-本术语表收录全书涉及的技术术语，按字母排序。中文术语标注中英对照。
+本术语表收录全书涉及的技术术语，按字母排序。
 
 ### A
 
@@ -8,7 +8,7 @@
 
 **AgentBench**：Tsinghua University 等机构开发的多领域 Agent 基准测试，覆盖 8 个领域。
 
-**Always-On Assistant** （持久化助手）：长期在线的 Agent，能跨会话维持状态和目标。OpenClaw 的 Heartbeat 模式是其实现。
+**Always-On Assistant** （持久化助手）：长期运行、能跨会话保持状态和目标的智能体，通常由定时任务或外部事件唤醒。OpenClaw 用自动化任务（automation jobs）实现定时唤醒。
 
 **Auto Mode Classifier**：Claude Code Auto Mode 使用的权限分类器，用于在无提示运行时评估工具调用风险，并阻止不可逆、破坏性或超出环境边界的操作。
 
@@ -22,17 +22,17 @@
 
 **Capability** （能力/功能）：智能体对外暴露的高层能力或权限面，通常由一个或多个工具、技能或服务支撑。它描述“系统能做什么”，不等同于单个可执行调用。
 
-**Checkpoint** （检查点）：智能体推理过程的保存点，用于恢复和持久化。
+**Checkpoint** （检查点）：执行过程中持久化保存的状态，如工具调用的进度和结果。中断后可从检查点恢复，避免重复执行有副作用的操作。
 
 **Circuit Breaker** （熔断器，又译断路器）：借鉴电路保护的容错模式：连续失败次数达到阈值时自动切断调用，避免雪崩。MiniHarness 中有两处实现：`models/provider.py` 供 `ModelSelectionEngine` 做模型故障转移，`reliability/resilience.py` 用于通用容错。
 
-**Claude Code**：Anthropic 官方提供的智能体编码工具(Agentic Coding Tool)，内置权限管理、路径校验、危险命令检测。
+**Claude Code**：Anthropic 官方提供的智能体编码工具(Agentic Coding Tool)，提供权限模式与规则、Hooks、MCP 集成和可选的 Bash 沙箱。
 
 **Composed Tool** （复合工具）：由多个基础工具组合而成的高层工具。
 
 ### D
 
-**Dangerous Patterns**：Claude Code 中的危险命令检测模块，包含多个禁止命令的黑名单。
+**Dangerous Patterns** （危险命令模式）：用于识别高风险命令的规则，如命令黑名单和对解释器内联执行的限制。这类规则会漏判，应与命令白名单、沙箱配合使用。参见第 12.3 节。
 
 **Defense in Depth** （纵深防护）：多层安全防护设计，单层失效不导致整体失败。
 
@@ -56,19 +56,19 @@
 
 ### G
 
-**GAIA**：由 Meta、Hugging Face 等机构研究者开发的通用 AI 助手基准，三个难度等级，约 466 个任务。
+**GAIA**：由 Meta、Hugging Face 等机构研究者开发的通用 AI 助手基准，三个难度等级，共 466 个问题。
 
-**Guardrail** （护栏）：执行前对工具调用的检查机制，防止危险操作。包括危险命令检测、约束检查、超时强制。
+**Guardrail** （护栏）：检查和限制工具调用的机制，包括危险命令检测、参数约束和执行超时。
 
 ### H
 
 **Harness** （驾驭）：本书的核心概念。Harness 一词意为“驾驭”，原指骑手用以驾驭烈马的缰绳和鞍具系统。在本书中，Harness 是指包裹在大模型外围、将其推理能力转化为可靠可控生产级系统的完整工程基础设施。
 
-**Heartbeat** （心跳）：OpenClaw 的自驱模式，定期检查待办事项并执行。
+**Heartbeat** （心跳）：定期唤醒智能体检查待办事项的机制。OpenClaw 早期采用这一模式，现已由[自动化任务](https://docs.openclaw.ai/gateway/heartbeat)取代。
 
 ### I
 
-**Injection Attack** （注入攻击）：通过恶意输入改变系统行为的攻击。包括提示注入、路径穿越等。
+**Injection Attack** （注入攻击）：通过恶意输入改变系统行为的攻击。包括提示注入、命令注入等。
 
 **Interoperability** （互操作性）：不同框架和系统之间的兼容性和协作能力。
 
@@ -100,13 +100,13 @@
 
 ### N
 
-**NIST**：美国国家标准技术研究院，2026 年发起 AI Agent 标准化倡议。
+**NIST**：美国国家标准技术研究院，2026 年发起 AI Agent Standards Initiative，现名 SI Agent Standards Initiative。
 
 **Null Hypothesis** （零假设）：统计测试中的默认假设，用于验证改进是否显著。
 
 ### O
 
-**OpenClaw**：开源自驱型智能体框架（前身为 Clawdbot），特色是 Heartbeat 模式和 SOUL.md 行为约束。由 Peter Steinberger 创建，非 Anthropic 内部项目。
+**OpenClaw**：开源自驱型智能体框架（前身为 Clawdbot），以 Gateway 为核心，用自动化任务定时唤醒智能体。由 Peter Steinberger 创建，并非 Anthropic 的项目。
 
 **Orchestration** （编排）：多工具或多智能体的协调和控制。
 
@@ -114,9 +114,9 @@
 
 **Pareto Frontier** （帕累托前沿）：多目标优化中，无法同时改进所有目标的最优解集合。
 
-**Path Validation** （路径校验）：防止路径穿越攻击的 5 层防护机制（长度、解码、Unicode、平台、realpath）。
+**Path Validation** （路径校验）：访问文件前确认目标位于允许目录内的检查。本书的实现分为五层：长度、URL 解码、Unicode、平台规范化、realpath 与边界检查。参见第 12.4 节。
 
-**PermissionMode**：Claude Code 的权限管理模式，主要包括 default（按需询问）、acceptEdits（自动接受编辑）、plan（只读计划）、auto、dontAsk 和 bypassPermissions（跳过权限检查，仅限隔离环境）等。
+**PermissionMode**：Claude Code 的权限管理模式，包括 default（编辑文件或执行命令前询问）、acceptEdits（自动批准编辑）、plan（先研究并提出计划）、auto（由分类器审查）、dontAsk（拒绝需要询问的调用）和 bypassPermissions（除少数例外外不再询问，仅限隔离环境）。参见第 12.2 节。
 
 **Prompt Injection** （提示注入）：通过恶意输入改变 LLM 的行为，使其执行非预期操作。
 
@@ -138,7 +138,7 @@
 
 **Schema Validation** （Schema 校验）：验证工具参数是否符合定义的 Schema。
 
-**SOUL.md**：OpenClaw 中的智能体行为约束文档，定义智能体的工作原则和限制。
+**SOUL.md**：OpenClaw 工作区中描述智能体语气、立场和风格的文件，会随会话载入提示词。它属于软约束，运行时不强制执行；操作规则写在 `AGENTS.md` 中，权限限制由工具策略、审批和沙箱实施。参见第 3.1.5 节。
 
 **Streaming** （流式处理）：将模型输出按 token 或事件逐步返回给客户端的方式，降低首字延迟并支持实时反馈。参见第 4.3 节。
 
@@ -174,7 +174,7 @@
 
 **WebArena**：CMU 研究者开发的网页自动化基准，包含 812 个现实网站任务。
 
-**Whitelist** （白名单）：允许的操作或资源列表。相比黑名单更安全。
+**Whitelist** （白名单）：允许的操作或资源列表，未列出的一律拒绝，因此不会像黑名单那样因遗漏条目而放行。
 
 ### X
 
@@ -182,12 +182,8 @@
 
 ### Y
 
-**YOLO Mode**：Claude Code 中的非正式称呼，指使用 `--dangerously-skip-permissions` 标志跳过所有权限检查的模式。注意与 Auto Mode（使用 ML 分类器自动决策）不同。
+**YOLO Mode**：Claude Code 中的非正式称呼，指用 `--dangerously-skip-permissions` 启动的 bypassPermissions 模式。它与 Auto Mode 不同，后者由分类器审查操作。
 
 ### Z
 
 **Zero-Knowledge Proof** （零知识证明）：证明某个陈述真实，而无需披露具体信息。可证明工具的计算过程正确，但不能证明其输入数据真实。
-
----
-
-**说明**：本术语表定期更新，反映该领域的最新发展。有遗漏或错误，欢迎反馈。

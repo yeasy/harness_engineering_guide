@@ -1,20 +1,16 @@
 # Chapter 3: Design Principles and Methodology
 
-Five design principles guide the development of a production harness.
+This chapter presents five principles for designing a production harness. Claude Code, OpenClaw, and other agent systems have different architectures, but all of them apply these principles in some form.
 
-Claude Code, OpenClaw, and other agent systems apply these principles despite their architectural differences.
+**Constraint-first design** decides what an agent must not do before adding capabilities, which makes its behavior safer and more predictable.
 
-**Constraint-first design** sets limits before adding capabilities. Clear boundaries make an agent’s actions safer and more predictable.
+**Verifiability** requires operations that can be audited, traced, and replayed for compliance reviews and troubleshooting.
 
-**Verifiability** requires an audit trail that lets engineers inspect, replay, and verify operations. These records support compliance and troubleshooting.
+**Progressive trust** moves from human control to autonomy one level at a time. Every change needs evidence and can be reversed.
 
-**Progressive trust** moves an agent from close human supervision toward greater autonomy in observable, reversible steps.
+**Design for failure** assumes that any step may fail and plans the response in advance, so the system can degrade or recover when something goes wrong.
 
-**Design for failure** assumes that any step may fail. Planning the response in advance lets a system preserve essential functions when problems arise.
-
-**Agent ergonomics** treats the agent as the user of the harness. In this approach, introduced by Dongxu Huang at QCon 2026, software and development tools provide clear instructions, prompt feedback, and standard interfaces that an agent can use without relying on human judgment.
-
-Together, these principles help teams manage risk while keeping the system reliable and usable.
+**Agent ergonomics** treats the agent as the user of software and tools, providing clear instructions, prompt feedback, and consistent interfaces. Dongxu Huang introduced the concept at QCon 2026.
 
 ## Chapter Outline
 
