@@ -152,7 +152,7 @@ Several new sandbox options for AI agents emerged alongside Firecracker in 2025â
 ### Further Reading
 
 - OWASP Top 10 for Agentic Applications 2026: https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/
-- OWASP Top 10 for LLM Applications 2025: https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/
+- OWASP Top 10 for LLM Applications 2026: https://genai.owasp.org/top-10-for-llm-applications-2026/
 - OWASP Path Traversal: https://owasp.org/www-community/attacks/Path_Traversal
 - Linux Capabilities: https://man7.org/linux/man-pages/man7/capabilities.7.html
 - AppArmor Security Profiles: https://gitlab.com/apparmor/apparmor/-/wikis/home
