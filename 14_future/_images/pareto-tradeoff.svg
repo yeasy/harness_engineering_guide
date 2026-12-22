@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">成功率、速度与成本之间的取舍</title>
+<desc id="d">三角形的三个顶点是成功率高、响应快和成本低。选择任意两项，都要以第三项为代价：成功率高且响应快，成本就高；成功率高且成本低，响应就慢；响应快且成本低，成功率就低。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="300" fill="#FFFFFF"/>
+<path d="M360 34L150 262L570 262Z" fill="#F7F8FA" stroke="#8D8D8D" stroke-width="1.4"/>
+<rect x="285.0" y="12" width="150" height="44" rx="22" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="360.0" y="39.0" font-weight="600" text-anchor="middle">成功率高</text>
+<rect x="75.0" y="240" width="150" height="44" rx="22" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="150.0" y="267.0" font-weight="600" text-anchor="middle">成本低</text>
+<rect x="495.0" y="240" width="150" height="44" rx="22" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="570.0" y="267.0" font-weight="600" text-anchor="middle">响应快</text>
+<rect x="187.0" y="129.0" width="136" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="255.0" y="153.0" text-anchor="middle">代价：响应慢</text>
+<rect x="397.0" y="129.0" width="136" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="465.0" y="153.0" text-anchor="middle">代价：成本高</text>
+<rect x="292.0" y="243" width="136" height="38" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="267.0" text-anchor="middle">代价：成功率低</text>
+</svg>

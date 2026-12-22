@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 468" width="720" height="468" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">智能体操作系统的四层结构</title>
+<desc id="d">自上而下为应用层、智能体操作系统层、操作系统层和硬件层。应用层包括多智能体协作、长期自驱和智能工作流。智能体操作系统层是设想中的统一层，其智能体进程、上下文管理、工具挂载、智能体通信和权限框架，分别对应操作系统层的进程管理、内存管理、文件系统、进程间通信和权限控制。硬件层提供物理计算资源。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="468" fill="#FFFFFF"/>
+<rect x="10" y="10" width="700" height="82" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="26" y="33" font-weight="600">智能体应用层</text>
+<rect x="26.0" y="44" width="214.7" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="133.35" y="67.0" font-size="13" text-anchor="middle">多智能体协作</text>
+<rect x="252.7" y="44" width="214.7" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.04999999999995" y="67.0" font-size="13" text-anchor="middle">长期自驱</text>
+<rect x="479.3" y="44" width="214.7" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="586.65" y="67.0" font-size="13" text-anchor="middle">智能工作流</text>
+<rect x="10" y="132" width="700" height="82" rx="8" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="26" y="155" font-weight="600">智能体操作系统层（设想）</text>
+<rect x="26.0" y="166" width="124.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="88.0" y="189.0" font-size="13" text-anchor="middle">智能体进程</text>
+<rect x="162.0" y="166" width="124.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="224.0" y="189.0" font-size="13" text-anchor="middle">上下文管理</text>
+<rect x="298.0" y="166" width="124.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="189.0" font-size="13" text-anchor="middle">工具挂载</text>
+<rect x="434.0" y="166" width="124.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="496.0" y="189.0" font-size="13" text-anchor="middle">智能体通信</text>
+<rect x="570.0" y="166" width="124.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="632.0" y="189.0" font-size="13" text-anchor="middle">权限框架</text>
+<rect x="10" y="254" width="700" height="82" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="26" y="277" font-weight="600">操作系统层</text>
+<rect x="26.0" y="288" width="124.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="88.0" y="311.0" font-size="13" text-anchor="middle">进程管理</text>
+<rect x="162.0" y="288" width="124.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="224.0" y="311.0" font-size="13" text-anchor="middle">内存管理</text>
+<rect x="298.0" y="288" width="124.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="311.0" font-size="13" text-anchor="middle">文件系统</text>
+<rect x="434.0" y="288" width="124.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="496.0" y="311.0" font-size="13" text-anchor="middle">进程间通信</text>
+<rect x="570.0" y="288" width="124.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="632.0" y="311.0" font-size="13" text-anchor="middle">权限控制</text>
+<rect x="10" y="376" width="700" height="82" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="26" y="399" font-weight="600">硬件层</text>
+<rect x="26.0" y="410" width="668.0" height="36" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="433.0" font-size="13" text-anchor="middle">物理计算资源</text>
+<path d="M360 92L360 131" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="372" y="116" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">调用智能体操作系统服务</text>
+<path d="M88.0 214L88.0 253" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M224.0 214L224.0 253" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M360.0 214L360.0 253" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M496.0 214L496.0 253" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M632.0 214L632.0 253" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="428" y="238" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">映射到操作系统原语</text>
+<path d="M360 336L360 375" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="372" y="360" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">驱动硬件</text>
+</svg>

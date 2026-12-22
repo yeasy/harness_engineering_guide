@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 382" width="720" height="382" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">When a person steps in at each of the six permission levels</title>
+<desc id="d">Each row is a permission level and each column a moment in the same task. Manual Only: a person performs every operation. Approve Always: every operation needs approval. Approve Once: one approval at the start of the task, then automatic execution. Ask First: the system asks the first time, runs a repeat within 24 hours automatically, and asks again for a different operation. Auto with Notification: automatic execution plus a notification. Full Trust: automatic execution without a notification.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="382" fill="#FFFFFF"/>
+<text x="48" y="28" font-size="13" fill="#525252">Permission level</text>
+<text x="292.0" y="28" font-size="13" text-anchor="middle" fill="#525252">Task start</text>
+<text x="412.0" y="28" font-size="13" text-anchor="middle" fill="#525252">Operation A</text>
+<text x="532.0" y="28" font-size="13" text-anchor="middle" fill="#525252">A again</text>
+<text x="652.0" y="28" font-size="13" text-anchor="middle" fill="#525252">Operation B</text>
+<path d="M24 56L24 354" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="48" y="65" font-weight="600">Manual Only</text>
+<text x="48" y="83" font-size="12" fill="#525252">MANUAL_ONLY</text>
+<text x="292.0" y="73" font-size="13" text-anchor="middle" fill="#8D8D8D">—</text>
+<rect x="356" y="50" width="112" height="36" rx="6" fill="#E0ECFF" stroke="#0F62FE" stroke-width="1.5"/>
+<text x="412.0" y="73.0" font-size="13" font-weight="600" text-anchor="middle">by a person</text>
+<rect x="476" y="50" width="112" height="36" rx="6" fill="#E0ECFF" stroke="#0F62FE" stroke-width="1.5"/>
+<text x="532.0" y="73.0" font-size="13" font-weight="600" text-anchor="middle">by a person</text>
+<rect x="596" y="50" width="112" height="36" rx="6" fill="#E0ECFF" stroke="#0F62FE" stroke-width="1.5"/>
+<text x="652.0" y="73.0" font-size="13" font-weight="600" text-anchor="middle">by a person</text>
+<path d="M48 95H708" stroke="#E8EAED" stroke-width="1"/>
+<text x="48" y="119" font-weight="600">Approve Always</text>
+<text x="48" y="137" font-size="12" fill="#525252">APPROVE_ALWAYS</text>
+<text x="292.0" y="127" font-size="13" text-anchor="middle" fill="#8D8D8D">—</text>
+<rect x="356" y="104" width="112" height="36" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="412.0" y="127.0" font-size="13" font-weight="600" text-anchor="middle">approve</text>
+<rect x="476" y="104" width="112" height="36" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="532.0" y="127.0" font-size="13" font-weight="600" text-anchor="middle">approve</text>
+<rect x="596" y="104" width="112" height="36" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="652.0" y="127.0" font-size="13" font-weight="600" text-anchor="middle">approve</text>
+<path d="M48 149H708" stroke="#E8EAED" stroke-width="1"/>
+<text x="48" y="173" font-weight="600">Approve Once</text>
+<text x="48" y="191" font-size="12" fill="#525252">APPROVE_ONCE</text>
+<rect x="236" y="158" width="112" height="36" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="292.0" y="181.0" font-size="13" font-weight="600" text-anchor="middle">approve</text>
+<rect x="356" y="158" width="112" height="36" rx="6" fill="#FFFFFF" stroke="#A6C8FF" stroke-width="1"/>
+<text x="412.0" y="181.0" font-size="13" text-anchor="middle">automatic</text>
+<rect x="476" y="158" width="112" height="36" rx="6" fill="#FFFFFF" stroke="#A6C8FF" stroke-width="1"/>
+<text x="532.0" y="181.0" font-size="13" text-anchor="middle">automatic</text>
+<rect x="596" y="158" width="112" height="36" rx="6" fill="#FFFFFF" stroke="#A6C8FF" stroke-width="1"/>
+<text x="652.0" y="181.0" font-size="13" text-anchor="middle">automatic</text>
+<path d="M48 203H708" stroke="#E8EAED" stroke-width="1"/>
+<text x="48" y="227" font-weight="600">Ask First</text>
+<text x="48" y="245" font-size="12" fill="#525252">ASK_FIRST</text>
+<text x="292.0" y="235" font-size="13" text-anchor="middle" fill="#8D8D8D">—</text>
+<rect x="356" y="212" width="112" height="36" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="412.0" y="235.0" font-size="13" font-weight="600" text-anchor="middle">ask</text>
+<rect x="476" y="212" width="112" height="36" rx="6" fill="#FFFFFF" stroke="#A6C8FF" stroke-width="1"/>
+<text x="532.0" y="235.0" font-size="13" text-anchor="middle">auto within 24 h</text>
+<rect x="596" y="212" width="112" height="36" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="652.0" y="235.0" font-size="13" font-weight="600" text-anchor="middle">ask</text>
+<path d="M48 257H708" stroke="#E8EAED" stroke-width="1"/>
+<text x="48" y="281" font-weight="600">Auto with Notification</text>
+<text x="48" y="299" font-size="12" fill="#525252">AUTO_WITH_NOTIFICATION</text>
+<text x="292.0" y="289" font-size="13" text-anchor="middle" fill="#8D8D8D">—</text>
+<rect x="356" y="266" width="112" height="36" rx="6" fill="#F5F9FF" stroke="#78A9FF" stroke-width="1"/>
+<text x="412.0" y="289.0" font-size="13" text-anchor="middle">auto + notify</text>
+<rect x="476" y="266" width="112" height="36" rx="6" fill="#F5F9FF" stroke="#78A9FF" stroke-width="1"/>
+<text x="532.0" y="289.0" font-size="13" text-anchor="middle">auto + notify</text>
+<rect x="596" y="266" width="112" height="36" rx="6" fill="#F5F9FF" stroke="#78A9FF" stroke-width="1"/>
+<text x="652.0" y="289.0" font-size="13" text-anchor="middle">auto + notify</text>
+<path d="M48 311H708" stroke="#E8EAED" stroke-width="1"/>
+<text x="48" y="335" font-weight="600">Full Trust</text>
+<text x="48" y="353" font-size="12" fill="#525252">FULL_TRUST</text>
+<text x="292.0" y="343" font-size="13" text-anchor="middle" fill="#8D8D8D">—</text>
+<rect x="356" y="320" width="112" height="36" rx="6" fill="#FFFFFF" stroke="#A6C8FF" stroke-width="1"/>
+<text x="412.0" y="343.0" font-size="13" text-anchor="middle">automatic</text>
+<rect x="476" y="320" width="112" height="36" rx="6" fill="#FFFFFF" stroke="#A6C8FF" stroke-width="1"/>
+<text x="532.0" y="343.0" font-size="13" text-anchor="middle">automatic</text>
+<rect x="596" y="320" width="112" height="36" rx="6" fill="#FFFFFF" stroke="#A6C8FF" stroke-width="1"/>
+<text x="652.0" y="343.0" font-size="13" text-anchor="middle">automatic</text>
+<text x="0" y="0" transform="translate(18 106) rotate(-90)" text-anchor="middle" font-size="12" fill="#525252">more human work</text>
+<text x="0" y="0" transform="translate(18 302) rotate(-90)" text-anchor="middle" font-size="12" fill="#525252">less human work</text>
+</svg>

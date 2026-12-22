@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 388" width="720" height="388" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">三种应用架构中控制流的归属</title>
+<desc id="d">三列依次是传统应用、AI 增强型应用和智能体原生应用，四行依次是入口、控制流主导者、可调用的能力、数据与环境。传统应用由应用业务逻辑主导并直接访问数据库与 API。AI 增强型应用仍由业务逻辑主导，智能体与 LLM 是可选的被调用能力。智能体原生应用由智能体主导，以用户意图为入口，通过工具层或直接作用于环境与持久化。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="388" fill="#FFFFFF"/>
+<rect x="112" y="10" width="190" height="368" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="207.0" y="33" font-weight="600" text-anchor="middle">传统应用</text>
+<rect x="128" y="52" width="158" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="207.0" y="79.0" text-anchor="middle">用户界面</text>
+<rect x="128" y="136" width="158" height="56" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="207.0" y="169.0" font-weight="600" text-anchor="middle">应用业务逻辑</text>
+<rect x="128" y="316" width="158" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="207.0" y="343.0" text-anchor="middle">数据库、API</text>
+<path d="M207.0 96L207.0 135" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M207.0 192L207.0 315" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="316" y="10" width="190" height="368" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="411.0" y="33" font-weight="600" text-anchor="middle">AI 增强型应用</text>
+<rect x="332" y="52" width="158" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="411.0" y="79.0" text-anchor="middle">用户界面</text>
+<rect x="332" y="136" width="158" height="56" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="411.0" y="169.0" font-weight="600" text-anchor="middle">应用业务逻辑</text>
+<rect x="332" y="226" width="114" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="389.0" y="249.0" text-anchor="middle">智能体 + LLM</text>
+<text x="389.0" y="269.0" font-size="12.5" text-anchor="middle">可选</text>
+<rect x="332" y="316" width="158" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="411.0" y="343.0" text-anchor="middle">数据库、API</text>
+<path d="M411.0 96L411.0 135" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M389 192L389 225" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<path d="M389 282L389 315" fill="none" stroke="#8D8D8D" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<path d="M472 192L472 315" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="520" y="10" width="190" height="368" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="615.0" y="33" font-weight="600" text-anchor="middle">智能体原生应用</text>
+<rect x="536" y="52" width="158" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="615.0" y="79.0" text-anchor="middle">用户意图</text>
+<rect x="536" y="136" width="158" height="56" rx="6" fill="#EDF5FF" stroke="#4589FF" stroke-width="1"/>
+<text x="615.0" y="159.0" font-weight="600" text-anchor="middle">智能体</text>
+<text x="615.0" y="179.0" font-size="12.5" text-anchor="middle">感知、推理、行动</text>
+<rect x="536" y="226" width="114" height="56" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="593.0" y="259.0" text-anchor="middle">工具层</text>
+<rect x="536" y="316" width="158" height="44" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="615.0" y="343.0" text-anchor="middle">环境、持久化</text>
+<path d="M615.0 96L615.0 135" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M593 192L593 225" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M593 282L593 315" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M676 192L676 315" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="100" y="79.0" font-size="13" text-anchor="end" fill="#525252">入口</text>
+<text x="100" y="169.0" font-size="13" text-anchor="end" fill="#525252">掌握控制流</text>
+<text x="100" y="259.0" font-size="13" text-anchor="end" fill="#525252">被调用的能力</text>
+<text x="100" y="343.0" font-size="13" text-anchor="end" fill="#525252">数据与环境</text>
+</svg>

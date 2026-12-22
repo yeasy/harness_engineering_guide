@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 232" width="720" height="232" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">MCP revisions and roadmap priorities</title>
+<desc id="d">The timeline shows three published revisions. The 2025-03-26 revision deprecated the older HTTP+SSE transport. The 2025-11-25 revision, the previous one, still used the initialize handshake. The 2026-07-28 revision is current: the protocol is stateless, server/discover advertises capabilities, subscriptions/listen delivers changes, and Roots, Sampling, and Logging are deprecated. A dashed segment shows roadmap priorities, which are not commitments: agentic messaging primitives, transport unification and hardening, agent identity and enterprise security, improved primitives, and SDK developer experience.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="232" fill="#FFFFFF"/>
+<path d="M20 30H534" stroke="#8D8D8D" stroke-width="2"/>
+<path d="M534 30L710 30" fill="none" stroke="#8D8D8D" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<circle cx="92" cy="30" r="7" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="2"/>
+<path d="M92 38V56" stroke="#A8A8A8"/>
+<rect x="9.0" y="56" width="166" height="108" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="92" y="78" font-weight="600" text-anchor="middle">2025-03-26</text>
+<text x="92" y="97" font-size="12.5" text-anchor="middle" fill="#393939">Earlier revision</text>
+<text x="92" y="123" font-size="12" text-anchor="middle">HTTP+SSE transport</text>
+<text x="92" y="142" font-size="12" text-anchor="middle">deprecated</text>
+<circle cx="268" cy="30" r="7" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="2"/>
+<path d="M268 38V56" stroke="#A8A8A8"/>
+<rect x="185.0" y="56" width="166" height="108" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="268" y="78" font-weight="600" text-anchor="middle">2025-11-25</text>
+<text x="268" y="97" font-size="12.5" text-anchor="middle" fill="#393939">Previous revision</text>
+<text x="268" y="123" font-size="12" text-anchor="middle">Capabilities set in the</text>
+<text x="268" y="142" font-size="12" text-anchor="middle">initialize handshake</text>
+<circle cx="446" cy="30" r="7" fill="#0F62FE" stroke="#0F62FE" stroke-width="2"/>
+<path d="M446 38V56" stroke="#A8A8A8"/>
+<rect x="363.0" y="56" width="166" height="164" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="446" y="78" font-weight="600" text-anchor="middle">2026-07-28</text>
+<text x="446" y="97" font-size="12.5" text-anchor="middle" fill="#393939">Current revision</text>
+<text x="446" y="123" font-size="12" text-anchor="middle">Stateless, no handshake</text>
+<text x="446" y="142" font-size="12" text-anchor="middle">server/discover</text>
+<text x="446" y="161" font-size="12" text-anchor="middle">subscriptions/listen</text>
+<text x="446" y="180" font-size="12" text-anchor="middle">Roots, Sampling, and</text>
+<text x="446" y="199" font-size="12" text-anchor="middle">Logging deprecated</text>
+<circle cx="626" cy="30" r="7" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="2"/>
+<path d="M626 38V56" stroke="#A8A8A8" stroke-dasharray="4 3"/>
+<rect x="543.0" y="56" width="166" height="164" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="626" y="78" font-weight="600" text-anchor="middle">Roadmap</text>
+<text x="626" y="97" font-size="12.5" text-anchor="middle" fill="#393939">Not a commitment</text>
+<text x="626" y="123" font-size="12" text-anchor="middle">Agentic messaging</text>
+<text x="626" y="142" font-size="12" text-anchor="middle">Transport unification</text>
+<text x="626" y="161" font-size="12" text-anchor="middle">Agent identity, security</text>
+<text x="626" y="180" font-size="12" text-anchor="middle">Improved primitives</text>
+<text x="626" y="199" font-size="12" text-anchor="middle">SDK developer experience</text>
+</svg>

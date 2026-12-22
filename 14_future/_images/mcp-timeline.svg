@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 232" width="720" height="232" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">MCP 的修订版与路线图方向</title>
+<desc id="d">时间轴上有三个已发布的修订版。2025-03-26 起废弃旧的 HTTP+SSE 传输；2025-11-25 是上一修订版，仍使用 initialize 握手；2026-07-28 是当前修订版，协议无状态，能力由 server/discover 提供，变更经 subscriptions/listen 订阅，并弃用 Roots、Sampling 和 Logging。时间轴后段以虚线表示路线图方向，不构成承诺：智能体消息原语、传输统一与加固、智能体身份与企业安全、改进原语、SDK 开发体验。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="232" fill="#FFFFFF"/>
+<path d="M20 30H534" stroke="#8D8D8D" stroke-width="2"/>
+<path d="M534 30L710 30" fill="none" stroke="#8D8D8D" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+<circle cx="92" cy="30" r="7" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="2"/>
+<path d="M92 38V56" stroke="#A8A8A8"/>
+<rect x="9.0" y="56" width="166" height="108" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="92" y="78" font-weight="600" text-anchor="middle">2025-03-26</text>
+<text x="92" y="97" font-size="12.5" text-anchor="middle" fill="#393939">早期修订版</text>
+<text x="92" y="123" font-size="12.5" text-anchor="middle">旧的 HTTP+SSE</text>
+<text x="92" y="142" font-size="12.5" text-anchor="middle">传输开始废弃</text>
+<circle cx="268" cy="30" r="7" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="2"/>
+<path d="M268 38V56" stroke="#A8A8A8"/>
+<rect x="185.0" y="56" width="166" height="108" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="268" y="78" font-weight="600" text-anchor="middle">2025-11-25</text>
+<text x="268" y="97" font-size="12.5" text-anchor="middle" fill="#393939">上一修订版</text>
+<text x="268" y="123" font-size="12.5" text-anchor="middle">连接时用 initialize</text>
+<text x="268" y="142" font-size="12.5" text-anchor="middle">握手协商能力</text>
+<circle cx="446" cy="30" r="7" fill="#0F62FE" stroke="#0F62FE" stroke-width="2"/>
+<path d="M446 38V56" stroke="#A8A8A8"/>
+<rect x="363.0" y="56" width="166" height="164" rx="6" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="446" y="78" font-weight="600" text-anchor="middle">2026-07-28</text>
+<text x="446" y="97" font-size="12.5" text-anchor="middle" fill="#393939">当前修订版</text>
+<text x="446" y="123" font-size="12.5" text-anchor="middle">移除握手，协议无状态</text>
+<text x="446" y="142" font-size="12.5" text-anchor="middle">server/discover</text>
+<text x="446" y="161" font-size="12.5" text-anchor="middle">subscriptions/listen</text>
+<text x="446" y="180" font-size="12.5" text-anchor="middle">弃用 Roots、Sampling</text>
+<text x="446" y="199" font-size="12.5" text-anchor="middle">和 Logging</text>
+<circle cx="626" cy="30" r="7" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="2"/>
+<path d="M626 38V56" stroke="#A8A8A8" stroke-dasharray="4 3"/>
+<rect x="543.0" y="56" width="166" height="164" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="626" y="78" font-weight="600" text-anchor="middle">路线图方向</text>
+<text x="626" y="97" font-size="12.5" text-anchor="middle" fill="#393939">不构成承诺</text>
+<text x="626" y="123" font-size="12.5" text-anchor="middle">智能体消息原语</text>
+<text x="626" y="142" font-size="12.5" text-anchor="middle">传输统一与加固</text>
+<text x="626" y="161" font-size="12.5" text-anchor="middle">智能体身份与企业安全</text>
+<text x="626" y="180" font-size="12.5" text-anchor="middle">改进原语、渐进式发现</text>
+<text x="626" y="199" font-size="12.5" text-anchor="middle">SDK 开发体验</text>
+</svg>

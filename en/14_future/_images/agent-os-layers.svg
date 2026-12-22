@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 508" width="720" height="508" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">The four layers of an agent OS</title>
+<desc id="d">From top to bottom, the layers are applications, the agent OS, the operating system, and hardware. The application layer includes multi-agent collaboration, long-term autonomous operation, and intelligent workflows. The agent OS is a proposed common layer. Its agent processes, context management, tool mounting, agent communication, and permissions framework correspond to the process management, memory management, file system, interprocess communication, and access control of the operating system. The hardware layer provides physical computing resources.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="508" fill="#FFFFFF"/>
+<rect x="10" y="10" width="700" height="92" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="26" y="33" font-weight="600">Agent application layer</text>
+<rect x="26.0" y="44" width="214.7" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="133.35" y="72.0" font-size="13" text-anchor="middle">Multi-agent collaboration</text>
+<rect x="252.7" y="44" width="214.7" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.04999999999995" y="72.0" font-size="13" text-anchor="middle">Long-term autonomy</text>
+<rect x="479.3" y="44" width="214.7" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="586.65" y="72.0" font-size="13" text-anchor="middle">Intelligent workflows</text>
+<rect x="10" y="142" width="700" height="92" rx="8" fill="#EDF5FF" stroke="#4589FF" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="26" y="165" font-weight="600">Agent OS layer (proposed)</text>
+<rect x="26.0" y="176" width="124.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="88.0" y="195.5" font-size="13" text-anchor="middle">Agent</text>
+<text x="88.0" y="212.5" font-size="13" text-anchor="middle">processes</text>
+<rect x="162.0" y="176" width="124.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="224.0" y="195.5" font-size="13" text-anchor="middle">Context</text>
+<text x="224.0" y="212.5" font-size="13" text-anchor="middle">management</text>
+<rect x="298.0" y="176" width="124.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="195.5" font-size="13" text-anchor="middle">Tool</text>
+<text x="360.0" y="212.5" font-size="13" text-anchor="middle">mounting</text>
+<rect x="434.0" y="176" width="124.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="496.0" y="195.5" font-size="13" text-anchor="middle">Agent</text>
+<text x="496.0" y="212.5" font-size="13" text-anchor="middle">communication</text>
+<rect x="570.0" y="176" width="124.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="632.0" y="195.5" font-size="13" text-anchor="middle">Permissions</text>
+<text x="632.0" y="212.5" font-size="13" text-anchor="middle">framework</text>
+<rect x="10" y="274" width="700" height="92" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="26" y="297" font-weight="600">Operating system layer</text>
+<rect x="26.0" y="308" width="124.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="88.0" y="327.5" font-size="13" text-anchor="middle">Process</text>
+<text x="88.0" y="344.5" font-size="13" text-anchor="middle">management</text>
+<rect x="162.0" y="308" width="124.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="224.0" y="327.5" font-size="13" text-anchor="middle">Memory</text>
+<text x="224.0" y="344.5" font-size="13" text-anchor="middle">management</text>
+<rect x="298.0" y="308" width="124.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="327.5" font-size="13" text-anchor="middle">File</text>
+<text x="360.0" y="344.5" font-size="13" text-anchor="middle">system</text>
+<rect x="434.0" y="308" width="124.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="496.0" y="327.5" font-size="13" text-anchor="middle">Interprocess</text>
+<text x="496.0" y="344.5" font-size="13" text-anchor="middle">communication</text>
+<rect x="570.0" y="308" width="124.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="632.0" y="327.5" font-size="13" text-anchor="middle">Access</text>
+<text x="632.0" y="344.5" font-size="13" text-anchor="middle">control</text>
+<rect x="10" y="406" width="700" height="92" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="26" y="429" font-weight="600">Hardware layer</text>
+<rect x="26.0" y="440" width="668.0" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="360.0" y="468.0" font-size="13" text-anchor="middle">Physical computing resources</text>
+<path d="M360 102L360 141" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="372" y="126" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">calls agent OS services</text>
+<path d="M88.0 234L88.0 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M224.0 234L224.0 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M360.0 234L360.0 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M496.0 234L496.0 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M632.0 234L632.0 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="428" y="258" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">maps to OS primitives</text>
+<path d="M360 366L360 405" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="372" y="390" font-size="12.5" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">drives hardware</text>
+</svg>

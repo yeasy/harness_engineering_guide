@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 376" width="720" height="376" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Nesting order of the four fault tolerance patterns and where failures go</title>
+<desc id="d">A request passes from the outside in through retry, circuit breaker, bulkhead, and timeout before the call runs. A success returns the result. A timeout or connection failure goes back to the retry layer, which waits and then passes the circuit breaker, bulkhead, and timeout again. When attempts run out or the exception is not retryable, when the circuit is open or another probe is in progress, or when the bulkhead queue is full or the wait times out, the request ends at once and the error is returned to the model as an observation.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="376" fill="#FFFFFF"/>
+<rect x="118" y="14" width="324" height="348" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="132" y="38" font-weight="600">Retry</text>
+<text x="132" y="58" font-size="12" fill="#525252">Back off, then pass every layer again</text>
+<rect x="136" y="72" width="288" height="274" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="150" y="96" font-weight="600">Circuit breaker</text>
+<text x="150" y="116" font-size="12" fill="#525252">Stop sending to a failing service</text>
+<rect x="154" y="130" width="252" height="200" rx="8" fill="#F7F8FA" stroke="#DDE1E6" stroke-width="1"/>
+<text x="168" y="154" font-weight="600">Bulkhead</text>
+<text x="168" y="174" font-size="12" fill="#525252">Limit concurrency and queue length</text>
+<rect x="172" y="188" width="216" height="126" rx="8" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="186" y="212" font-weight="600">Timeout</text>
+<text x="186" y="232" font-size="12" fill="#525252">Limit the time of one attempt</text>
+<rect x="212" y="250" width="136" height="46" rx="6" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="280.0" y="278.0" text-anchor="middle">Run the call</text>
+<rect x="10" y="247" width="84" height="52" rx="26" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="52.0" y="268.0" text-anchor="middle">Tool call</text>
+<text x="52.0" y="288.0" text-anchor="middle">request</text>
+<path d="M94 273L211 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M348 273L579 273" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="490" y="267" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">success</text>
+<rect x="580" y="251" width="130" height="44" rx="22" fill="#FFFFFF" stroke="#A8A8A8" stroke-width="1"/>
+<text x="645.0" y="278.0" text-anchor="middle">Return the result</text>
+<path d="M172 222L60 222Q52 222 52 214L52 46Q52 38 60 38L117 38" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="52" y="113.0" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">timeout or</text>
+<text x="52" y="130.0" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">connection</text>
+<text x="52" y="147.0" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">failure</text>
+<rect x="580" y="20" width="130" height="160" rx="6" fill="#FFF1F1" stroke="#FA4D56" stroke-width="1"/>
+<text x="645.0" y="85.0" text-anchor="middle">Error as</text>
+<text x="645.0" y="105.0" text-anchor="middle">observation</text>
+<text x="645.0" y="125.0" text-anchor="middle">for the model</text>
+<path d="M442 44L579 44" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="511" y="37" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">no attempts left</text>
+<text x="511" y="61" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">or not retryable</text>
+<path d="M424 100L579 100" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="511" y="93" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">circuit open</text>
+<text x="511" y="117" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">or probe in progress</text>
+<path d="M406 158L579 158" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<text x="511" y="151" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">queue full or</text>
+<text x="511" y="175" font-size="12.5" text-anchor="middle" fill="#393939" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke">wait timed out</text>
+</svg>
