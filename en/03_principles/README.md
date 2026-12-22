@@ -10,7 +10,7 @@ This chapter presents five principles for designing a production harness. Claude
 
 **Design for failure** assumes that any step may fail and plans the response in advance, so the system can degrade or recover when something goes wrong.
 
-**Agent ergonomics** treats the agent as the user of software and tools, providing clear instructions, prompt feedback, and consistent interfaces. Dongxu Huang introduced the concept at QCon 2026.
+**Agent ergonomics** treats the agent as the user of software and tools, providing clear instructions, prompt feedback, and consistent interfaces. Dongxu Huang discussed the concept in a talk at QCon 2026.
 
 ## Chapter Outline
 
