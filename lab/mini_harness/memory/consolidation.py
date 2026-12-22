@@ -2,11 +2,13 @@
 mini_harness/memory/consolidation.py - Memory consolidation engine
 """
 
+import hashlib
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 
-from mini_harness.memory.storage import MemoryEntry, MemoryStore
+from mini_harness.memory.storage import MemoryEntry, MemoryStore, is_before
+from mini_harness.reliability.redaction import contains_sensitive_value
 
 
 @dataclass
@@ -27,12 +29,11 @@ class ConsolidationEngine:
 
     def should_consolidate(self) -> bool:
         """检查是否应该触发整合"""
-        # 三门条件
         time_gate = self.state.last_consolidation is None or (
             datetime.now() - self.state.last_consolidation > timedelta(hours=24)
         )
         session_gate = self.state.sessions_since_consolidation >= 5
-        # 显式门由外部调用者控制
+        # 显式触发由调用方通过 consolidate(force=True) 控制
 
         return time_gate or session_gate
 
@@ -67,6 +68,9 @@ class ConsolidationEngine:
         }
 
         for msg in messages[-20:]:
+            # 存储层拒绝保存敏感内容；在此跳过，以免一条消息使整次整合失败
+            if contains_sensitive_value(msg):
+                continue
             msg_lower = msg.lower()
 
             # 提取偏好
@@ -88,43 +92,32 @@ class ConsolidationEngine:
         return gathered
 
     async def consolidate_phase(self, gathered: Dict[str, List[str]]) -> bool:
-        """阶段 3：融合到长期记忆"""
-        try:
-            # 更新用户档案
-            if gathered["user_preferences"]:
-                pref_entry = MemoryEntry(
-                    f"pref_{datetime.now().timestamp()}",
-                    "\n".join(gathered["user_preferences"]),
-                    memory_type="user",
-                    tags=["auto_consolidated"],
+        """阶段 3：融合到长期记忆；任何一项保存失败都返回 False"""
+        # 类别 -> (ID 前缀, 记忆类型, 标签, 置信度)
+        targets = {
+            "user_preferences": ("pref", "user", [], 1.0),
+            "project_updates": ("proj", "project", [], 1.0),
+            "learned_lessons": ("lesson", "episodic", ["learning"], 0.8),
+            "decisions": ("decision", "project", ["decision"], 1.0),
+        }
+        success = True
+        for category, (prefix, memory_type, tags, confidence) in targets.items():
+            if not gathered[category]:
+                continue
+            content = "\n".join(gathered[category])
+            # ID 由内容决定，失败后重试会覆盖同一条记忆，不产生重复
+            digest = hashlib.sha256(content.encode("utf-8")).hexdigest()[:16]
+            saved = await self.memory_store.save(
+                MemoryEntry(
+                    f"{prefix}_{digest}",
+                    content,
+                    memory_type=memory_type,
+                    tags=[*tags, "auto_consolidated"],
+                    confidence=confidence,
                 )
-                await self.memory_store.save(pref_entry)
-
-            # 更新项目进度
-            if gathered["project_updates"]:
-                proj_entry = MemoryEntry(
-                    f"proj_{datetime.now().timestamp()}",
-                    "\n".join(gathered["project_updates"]),
-                    memory_type="project",
-                    tags=["auto_consolidated"],
-                )
-                await self.memory_store.save(proj_entry)
-
-            # 记录教训
-            if gathered["learned_lessons"]:
-                lesson_entry = MemoryEntry(
-                    f"lesson_{datetime.now().timestamp()}",
-                    "\n".join(gathered["learned_lessons"]),
-                    memory_type="episodic",
-                    tags=["learning", "auto_consolidated"],
-                    confidence=0.8,
-                )
-                await self.memory_store.save(lesson_entry)
-
-            return True
-        except Exception as e:
-            print(f"Consolidate phase error: {e}")
-            return False
+            )
+            success = success and saved
+        return success
 
     async def prune_phase(self) -> int:
         """阶段 4：清理过期记忆"""
@@ -138,15 +131,15 @@ class ConsolidationEngine:
             memory_ids = await self.memory_store.list_by_type(mem_type)
             for mid in memory_ids:
                 entry = await self.memory_store.load(mid, mem_type)
-                if entry and entry.confidence < 0.3 and entry.last_modified < cutoff:
+                if entry and entry.confidence < 0.3 and is_before(entry.last_modified, cutoff):
                     await self.memory_store.delete(mid, mem_type)
                     count += 1
 
         return removed_count + count
 
-    async def consolidate(self, messages: List[str]) -> bool:
-        """执行完整的整合流程"""
-        if not self.should_consolidate():
+    async def consolidate(self, messages: List[str], force: bool = False) -> bool:
+        """执行完整的整合流程；force=True 时跳过触发条件"""
+        if not force and not self.should_consolidate():
             return False
 
         try:

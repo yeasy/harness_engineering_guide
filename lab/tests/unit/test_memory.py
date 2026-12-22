@@ -6,7 +6,8 @@ Tests for mini_harness.memory module:
 """
 
 import os
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pytest
 
@@ -498,3 +499,76 @@ class TestConsolidationEngine:
 
         result = await engine.consolidate(["some message"])
         assert result is False
+
+
+# ============ Regression Tests ============
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("memory_id", ["../../../escaped", "/tmp/escaped", "..", "", "a\\b"])
+async def test_memory_id_cannot_leave_the_store(tmp_path, memory_id):
+    store = MemoryStore(str(tmp_path / "store"))
+    assert await store.save(MemoryEntry(memory_id, "x", memory_type="user")) is False
+    assert list(tmp_path.rglob("*.md")) == []
+
+
+@pytest.mark.asyncio
+async def test_failed_write_keeps_the_previous_memory(tmp_dir, monkeypatch):
+    store = MemoryStore(tmp_dir)
+    await store.save(MemoryEntry("m", "old", memory_type="user"))
+
+    def disk_full(self, *args, **kwargs):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(Path, "write_text", disk_full)
+    assert await store.save(MemoryEntry("m", "new", memory_type="user")) is False
+    entry = await store.load("m", "user")
+    assert entry is not None and entry.content == "old"
+
+
+@pytest.mark.asyncio
+async def test_cleanup_accepts_timezone_aware_expiry(tmp_dir):
+    store = MemoryStore(tmp_dir)
+    now = datetime.now(timezone.utc)
+    await store.save(MemoryEntry("past", "x", expiry=now - timedelta(days=1)))
+    await store.save(MemoryEntry("future", "x", expiry=now + timedelta(days=1)))
+    assert await store.cleanup_expired() == 1
+    assert await store.list_by_type("episodic") == ["future"]
+
+
+@pytest.mark.asyncio
+async def test_failed_save_keeps_state_and_retry_creates_no_duplicates(tmp_dir, monkeypatch):
+    store = MemoryStore(tmp_dir)
+    engine = ConsolidationEngine(store)
+    engine.state.sessions_since_consolidation = 7
+    messages = ["I prefer tabs", "We decided on PostgreSQL"]
+    save = store.save
+
+    async def reject_decisions(entry):
+        return False if "decision" in entry.tags else await save(entry)
+
+    monkeypatch.setattr(store, "save", reject_decisions)
+    assert await engine.consolidate(messages) is False
+    assert engine.state.sessions_since_consolidation == 7
+
+    monkeypatch.setattr(store, "save", save)
+    assert await engine.consolidate(messages) is True
+    assert engine.state.sessions_since_consolidation == 0
+    assert len(await store.list_by_type("user")) == 1
+    assert [entry.content for entry in await store.search_by_tag("decision")] == [messages[1]]
+
+
+@pytest.mark.asyncio
+async def test_forced_consolidation_ignores_gates(tmp_dir):
+    engine = ConsolidationEngine(MemoryStore(tmp_dir))
+    engine.state.last_consolidation = datetime.now()
+    assert await engine.consolidate(["I prefer tabs"]) is False
+    assert await engine.consolidate(["I prefer tabs"], force=True) is True
+
+
+@pytest.mark.asyncio
+async def test_sensitive_message_does_not_block_consolidation(tmp_dir):
+    engine = ConsolidationEngine(MemoryStore(tmp_dir))
+    messages = ["I prefer mail to user@example.com", "I prefer tabs"]
+    gathered = await engine.gather_phase(messages, {})
+    assert gathered["user_preferences"] == ["I prefer tabs"]

@@ -7,7 +7,7 @@ import inspect
 import random
 import time
 from functools import wraps
-from typing import Any, Callable, Optional, Set, Type, TypeVar
+from typing import Any, Callable, Optional, Set, Tuple, Type, TypeVar, Union
 
 F = TypeVar("F", bound=Callable[..., Any])
 
@@ -238,14 +238,17 @@ class CircuitBreaker:
         self,
         failure_threshold: int = 5,
         recovery_timeout: float = 60.0,
-        expected_exception: Type[Exception] = Exception,
+        expected_exception: Union[Type[Exception], Tuple[Type[Exception], ...]] = (
+            ConnectionError,
+            TimeoutError,
+        ),
     ):
         """初始化熔断器
 
         Args:
             failure_threshold: 失败次数阈值，超过则打开熔断器
             recovery_timeout: 恢复超时时间（秒）
-            expected_exception: 期望的异常类型
+            expected_exception: 计为下游故障的异常；参数错误、权限拒绝等不应计入
         """
         self.failure_threshold = failure_threshold
         self.recovery_timeout = recovery_timeout
@@ -277,9 +280,9 @@ class CircuitBreaker:
                 self.last_failure_time
                 and now - self.last_failure_time >= self.recovery_timeout
             ):
-                # 恢复尝试
+                # 恢复尝试：再失败一次就重新打开
                 self.is_open = False
-                self.failure_count = 0
+                self.failure_count = self.failure_threshold - 1
             else:
                 raise RuntimeError("Circuit breaker is open")
 
@@ -288,7 +291,7 @@ class CircuitBreaker:
             # 成功调用，重置失败计数
             self.failure_count = 0
             return result
-        except self.expected_exception as e:
+        except self.expected_exception:
             self.failure_count += 1
             self.last_failure_time = time.time()
 

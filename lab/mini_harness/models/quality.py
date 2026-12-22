@@ -57,10 +57,14 @@ class QualityGate:
             )
 
         # 检查参数
+        if not isinstance(tool_call.input, dict):
+            errors.append("工具参数必须是 JSON 对象")
+            return ValidationReport(result=ValidationResult.FAIL, errors=errors)
+
         schema = self.registry.get_tool_schema(tool_call.name)
         if schema:
             try:
-                schema(**(tool_call.input or {}))
+                schema(**tool_call.input)
             except ValidationError as e:
                 for error in e.errors():
                     field = ".".join(str(x) for x in error["loc"])

@@ -134,3 +134,22 @@ async def test_turn_limit_never_returns_the_last_tool_result():
     agent.max_turns = 1
     with pytest.raises(RuntimeError, match="最大轮数"):
         await agent.run("test")
+
+
+@pytest.mark.asyncio
+async def test_invalid_tool_arguments_are_returned_to_the_model_without_execution():
+    module = load_example_module()
+
+    class BrokenArgumentsLLM(TwoTurnLLM):
+        async def chat_completion(self, **kwargs):
+            response = await super().chat_completion(**kwargs)
+            for call in response["choices"][0]["message"].get("tool_calls") or []:
+                call["function"]["arguments"] = '{"value":'
+            return response
+
+    application = HarnessApplication(tool_registry=ToolRegistry())
+    agent = module.SimpleAgent(llm=BrokenArgumentsLLM(), application=application)
+    assert await agent.run("test") == "done"
+    replies = [message for message in agent.messages if message["role"] == "tool"]
+    assert "Invalid JSON arguments" in replies[0]["content"]
+    assert not any(event.event_type.startswith("tool.") for event in application.event_trace)

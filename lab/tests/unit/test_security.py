@@ -617,3 +617,120 @@ class TestSecureToolExecutor:
             )
             with pytest.raises(PermissionError, match="Path validation failed"):
                 executor.sync_execute(tool_call, execute_func)
+
+
+# ============ Regression Tests ============
+
+
+async def _run_with_approval(answer, use_async):
+    async def ask_async(user_id, tool_call):
+        return answer
+
+    engine = PermissionDecisionEngine()
+    engine.register_policy("remote_write", PermissionLevel.ASK)
+    executor = SecureToolExecutor(
+        engine, user_approval_callback=ask_async if use_async else lambda *args: answer
+    )
+    executed = []
+
+    async def run(tool_call):
+        executed.append(tool_call)
+
+    try:
+        await executor.execute(ToolCall("remote_write", {}, "alice"), run)
+    except PermissionError:
+        pass
+    return bool(executed)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("use_async", [False, True])
+@pytest.mark.parametrize("answer, allowed", [(True, True), (False, False), ("no", False)])
+async def test_only_explicit_true_approves(use_async, answer, allowed):
+    assert await _run_with_approval(answer, use_async) is allowed
+
+
+def test_sync_execute_rejects_async_approval_callback():
+    async def ask(user_id, tool_call):
+        return True
+
+    engine = PermissionDecisionEngine()
+    engine.register_policy("remote_write", PermissionLevel.ASK)
+    executor = SecureToolExecutor(engine, user_approval_callback=ask)
+    with pytest.raises(PermissionError, match="synchronous"):
+        executor.sync_execute(ToolCall("remote_write", {}, "alice"), lambda call: "ran")
+
+
+@pytest.mark.asyncio
+async def test_approved_symlink_is_asked_again_after_it_points_elsewhere(tmp_path):
+    (tmp_path / "a.txt").write_text("a")
+    (tmp_path / "b.txt").write_text("b")
+    link = tmp_path / "link.txt"
+    link.symlink_to(tmp_path / "a.txt")
+    engine = PermissionDecisionEngine()
+    engine.register_policy("file_read", PermissionLevel.AUTO)
+    asked = []
+
+    def approve(user_id, call):
+        asked.append(call.args["path"])
+        return True
+
+    executor = SecureToolExecutor(
+        permission_engine=engine,
+        path_validator=PathValidator(str(tmp_path)),
+        command_detector=DangerousCommandDetector(),
+        user_approval_callback=approve,
+    )
+
+    async def read(call):
+        with open(call.args["path"]) as handle:
+            return handle.read()
+
+    def request():
+        return ToolCall(tool_name="file_read", args={"path": "link.txt"}, user_id="u")
+
+    assert await executor.execute(request(), read) == "a"
+    assert await executor.execute(request(), read) == "a"
+    assert len(asked) == 1
+    link.unlink()
+    link.symlink_to(tmp_path / "b.txt")
+    assert await executor.execute(request(), read) == "b"
+    assert len(asked) == 2
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("path", ["../secret", "%2e%2e/secret"])
+async def test_invalid_path_never_reaches_user_approval(tmp_path, path):
+    asked = []
+    engine = PermissionDecisionEngine()
+    engine.register_policy("file_read", PermissionLevel.ASK)
+    executor = SecureToolExecutor(
+        permission_engine=engine,
+        path_validator=PathValidator(str(tmp_path)),
+        command_detector=DangerousCommandDetector(),
+        user_approval_callback=lambda user_id, call: asked.append(call) or True,
+    )
+
+    async def read(call):
+        raise AssertionError("must not run")
+
+    with pytest.raises(PermissionError, match="Path validation failed"):
+        await executor.execute(
+            ToolCall(tool_name="file_read", args={"path": path}, user_id="u"), read
+        )
+    assert asked == []
+
+
+def test_path_encoded_too_many_times_is_rejected(tmp_path):
+    path = "../secret"
+    for _ in range(12):
+        path = path.replace("%", "%25").replace(".", "%2e")
+    with pytest.raises(ValueError, match="encoded too many times"):
+        PathValidator(str(tmp_path)).validate(path)
+
+
+def test_restricted_commands_are_configured_per_instance():
+    first, second = DangerousCommandDetector(), DangerousCommandDetector()
+    first.set_restricted_command("git", {"status"})
+    assert first.detect("git push") is True
+    assert second.detect("git push") is False

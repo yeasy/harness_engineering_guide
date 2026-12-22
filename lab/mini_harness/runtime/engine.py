@@ -33,7 +33,6 @@ class RuntimeEngine:
     def __init__(self, tool_registry=None):
         self.tool_registry = tool_registry
         self.max_turns = 10
-        self.token_budget = 4000  # 简化：每次推理最多 4k Token
 
     async def run(self, user_input: str) -> AsyncIterator[Event]:
         """运行 Agent，生成事件流"""
@@ -44,7 +43,10 @@ class RuntimeEngine:
         state = AgentState(session_id=session_id)
         state.add_message(RuntimeMessage.user(user_input))
 
+        turn_count = 0
+        stop_reason = "max_turns"
         for turn in range(self.max_turns):
+            turn_count = turn + 1
             yield TurnStartEvent(metadata={"turn_number": turn})
 
             # 模拟推理：调用 LLM
@@ -52,6 +54,7 @@ class RuntimeEngine:
 
             if response is None:
                 yield ErrorEvent(metadata={"error": "Inference failed", "turn": turn})
+                stop_reason = "error"
                 break
 
             state.add_message(response)
@@ -62,7 +65,7 @@ class RuntimeEngine:
             tool_calls = response.get_tool_calls()
 
             if tool_calls:
-                tool_results = []
+                tool_results: list[ToolResultBlock] = []
                 for tool_use in tool_calls:
                     yield ToolExecuteEvent(
                         metadata={"tool_name": tool_use.name, "tool_id": tool_use.id}
@@ -79,19 +82,23 @@ class RuntimeEngine:
                         }
                     )
 
-                # 添加工具结果到状态
-                for result in tool_results:
-                    state.add_message(RuntimeMessage.tool_result(result))
+                # 同一轮的全部工具结果放进一条用户消息
+                state.add_message(RuntimeMessage(role="user", content=list(tool_results)))
             else:
                 # 没有工具调用，循环结束
+                stop_reason = "completed"
                 break
 
             yield TurnEndEvent(metadata={"turn_number": turn, "has_tool_calls": bool(tool_calls)})
 
+        if stop_reason == "max_turns":
+            yield ErrorEvent(metadata={"error": "Max turns reached", "turn": turn_count})
+
         yield AgentEndEvent(
             metadata={
                 "session_id": session_id,
-                "turn_count": state.current_turn,
+                "turn_count": turn_count,
+                "stop_reason": stop_reason,
                 "final_response_preview": sanitize_observability_value(
                     "model_response",
                     state.messages[-1].get_text()[:200],

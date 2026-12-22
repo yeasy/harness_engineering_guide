@@ -23,6 +23,19 @@ class ToolUseBlock:
 class ThinkingBlock:
     type: str = "thinking"
     thinking: str = ""
+    signature: str = ""  # 回传思考块时须原样附上
+
+
+def parse_tool_arguments(tool_name: str, arguments: Any) -> dict[str, Any]:
+    """解析工具参数；残缺或不是对象时报错，不能当作空参数执行"""
+    if isinstance(arguments, str):
+        try:
+            arguments = json.loads(arguments)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"Invalid JSON arguments for tool {tool_name!r}") from error
+    if not isinstance(arguments, dict):
+        raise ValueError(f"Arguments for tool {tool_name!r} must be a JSON object")
+    return arguments
 
 
 ContentBlock = Union[TextBlock, ToolUseBlock, ThinkingBlock]
@@ -63,15 +76,18 @@ class ResponseParser:
             if block_type == "text":
                 content_blocks.append(TextBlock(text=block.get("text", "")))
             elif block_type == "tool_use":
-                input_data = block.get("input", {})
-                if isinstance(input_data, str):
-                    try:
-                        input_data = json.loads(input_data)
-                    except json.JSONDecodeError:
-                        input_data = {}
+                name = block.get("name", "")
                 content_blocks.append(
                     ToolUseBlock(
-                        id=block.get("id", ""), name=block.get("name", ""), input=input_data
+                        id=block.get("id", ""),
+                        name=name,
+                        input=parse_tool_arguments(name, block.get("input", {})),
+                    )
+                )
+            elif block_type == "thinking":
+                content_blocks.append(
+                    ThinkingBlock(
+                        thinking=block.get("thinking", ""), signature=block.get("signature", "")
                     )
                 )
         return ParsedMessage(

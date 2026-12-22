@@ -4,11 +4,18 @@ mini_harness/memory/storage.py - Memory storage layer
 
 import asyncio
 import json
+import os
+import shutil
 from datetime import datetime
 from pathlib import Path
 from typing import List, Optional
 
 from mini_harness.reliability.redaction import contains_sensitive_value
+
+
+def is_before(moment: datetime, reference: datetime) -> bool:
+    """比较两个时间；手工编辑的记忆可能带时区，无时区的按本地时间处理"""
+    return moment.astimezone() < reference.astimezone()
 
 
 class MemoryEntry:
@@ -145,7 +152,10 @@ class MemoryStore:
             (self.types_dir / mem_type).mkdir(exist_ok=True)
 
     def _get_path(self, memory_id: str, memory_type: str) -> Path:
-        """获取记忆文件路径"""
+        """获取记忆文件路径；ID 和类型只能是单个文件名，不能指向存储目录之外"""
+        for part in (memory_id, memory_type):
+            if part in {"", ".", ".."} or any(char in part for char in "/\\\0"):
+                raise ValueError(f"Invalid memory path component: {part!r}")
         return self.types_dir / memory_type / f"{memory_id}.md"
 
     async def save(self, entry: MemoryEntry) -> bool:
@@ -157,13 +167,15 @@ class MemoryStore:
             path = self._get_path(entry.id, entry.type)
             path.parent.mkdir(parents=True, exist_ok=True)
 
-            # 版本控制：创建备份
-            if path.exists():
-                backup_path = path.with_suffix(".bak")
-                path.rename(backup_path)
-
-            # 写入新内容
-            path.write_text(entry.to_markdown(), encoding="utf-8")
+            # 先写临时文件再替换，写入失败时原记忆不受影响
+            temp_path = path.with_name(f".{path.name}.tmp")
+            try:
+                temp_path.write_text(entry.to_markdown(), encoding="utf-8")
+                if path.exists():
+                    shutil.copy2(path, path.with_suffix(".bak"))
+                os.replace(temp_path, path)
+            finally:
+                temp_path.unlink(missing_ok=True)
 
             return True
         except Exception as e:
@@ -230,7 +242,7 @@ class MemoryStore:
 
             for md_file in type_dir.glob("*.md"):
                 entry = await self.load(md_file.stem, memory_type)
-                if entry and entry.expiry and entry.expiry < now:
+                if entry and entry.expiry and is_before(entry.expiry, now):
                     await self.delete(entry.id, memory_type)
                     count += 1
 

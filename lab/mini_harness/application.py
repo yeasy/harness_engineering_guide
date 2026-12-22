@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import asyncio
+import copy
 import hashlib
 import json
 import secrets
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import asdict, dataclass
 from typing import Any, cast
 
@@ -59,6 +60,7 @@ class HarnessApplication:
         context_assembler=None,
         checkpoint_store: CheckpointStore | None = None,
         retry_config: RetryConfig | None = None,
+        retry_safe_tools: Collection[str] = (),
         event_sink: Callable[[ApplicationEvent], None] | None = None,
     ):
         self.tool_registry = tool_registry
@@ -69,6 +71,8 @@ class HarnessApplication:
         )
         self.checkpoint_store = checkpoint_store or InMemoryCheckpointStore()
         self.retry_config = retry_config or RetryConfig()
+        # 超时或断连不代表工具未执行，只有可安全重复的工具才自动重试
+        self.retry_safe_tools = frozenset(retry_safe_tools)
         self.event_sink = event_sink
         self.event_trace: list[ApplicationEvent] = []
 
@@ -99,6 +103,8 @@ class HarnessApplication:
         trace_id: str | None = None,
     ) -> ApplicationToolResult:
         """Execute one local or MCP tool with recovery-safe ordering."""
+        # 等待审批期间，调用方对参数的修改不影响本次调用
+        arguments = copy.deepcopy(arguments)
         current_trace = trace_id or secrets.token_hex(16)
         fingerprint = self._fingerprint(tool_name, arguments, user_id)
         self._emit(
@@ -199,7 +205,8 @@ class HarnessApplication:
                 return await self._invoke(tool_call)
             except Exception as error:
                 if (
-                    attempt >= self.retry_config.max_attempts
+                    tool_call.tool_name not in self.retry_safe_tools
+                    or attempt >= self.retry_config.max_attempts
                     or not self.retry_config.should_retry(error)
                 ):
                     raise

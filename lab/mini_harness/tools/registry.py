@@ -15,8 +15,10 @@ class ToolRegistry:
         self.schema_cache: Dict[str, Dict] = {}
 
     def register(self, tool: Tool):
-        """注册工具"""
+        """注册工具；拒绝重名，以免后加载的工具顶替已授权的工具"""
         name = tool.name()
+        if name in self.tools:
+            raise ValueError(f"Tool already registered: {name}")
         self.tools[name] = tool
 
         # 缓存 Schema

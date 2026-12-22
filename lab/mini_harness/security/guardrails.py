@@ -48,6 +48,7 @@ class DangerousCommandDetector:
             custom_dangerous: Optional list of additional dangerous commands to block
         """
         self.dangerous_commands = self.DANGEROUS_COMMANDS.copy()
+        self.restricted_commands = self.RESTRICTED_COMMANDS.copy()
         if custom_dangerous:
             self.dangerous_commands.update(custom_dangerous)
 
@@ -83,11 +84,11 @@ class DangerousCommandDetector:
             return True
 
         # Layer 2: Check restricted commands with allowed subcommands
-        if main_cmd in self.RESTRICTED_COMMANDS:
+        if main_cmd in self.restricted_commands:
             if len(tokens) < 2:
                 return True  # No subcommand provided
             subcommand = tokens[1]
-            if subcommand not in self.RESTRICTED_COMMANDS[main_cmd]:
+            if subcommand not in self.restricted_commands[main_cmd]:
                 return True
 
         # Layer 3: Check piped commands
@@ -155,12 +156,12 @@ class DangerousCommandDetector:
             return inline_exec_reason
 
         # Check restricted commands
-        if main_cmd in self.RESTRICTED_COMMANDS:
+        if main_cmd in self.restricted_commands:
             if len(tokens) < 2:
                 return f"Command '{main_cmd}' requires explicit subcommand"
             subcommand = tokens[1]
-            if subcommand not in self.RESTRICTED_COMMANDS[main_cmd]:
-                allowed = ", ".join(self.RESTRICTED_COMMANDS[main_cmd])
+            if subcommand not in self.restricted_commands[main_cmd]:
+                allowed = ", ".join(self.restricted_commands[main_cmd])
                 return f"Command '{main_cmd} {subcommand}' not allowed. Only: {allowed}"
 
         # Check piped commands
@@ -193,7 +194,7 @@ class DangerousCommandDetector:
             cmd: Command name
             allowed_subcommands: Set of allowed subcommands
         """
-        self.RESTRICTED_COMMANDS[cmd] = allowed_subcommands
+        self.restricted_commands[cmd] = allowed_subcommands
 
     def _inline_exec_reason(self, main_cmd: str, tokens: List[str]) -> Optional[str]:
         flags = self.INLINE_EXEC_FLAGS.get(main_cmd)

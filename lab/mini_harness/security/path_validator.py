@@ -59,6 +59,9 @@ class PathValidator:
 
         Returns:
             Fully decoded path
+
+        Raises:
+            ValueError: If the path is still encoded after the maximum number of rounds
         """
         prev = None
         current = path
@@ -73,6 +76,8 @@ class PathValidator:
                 break
             iterations += 1
 
+        if prev != current:
+            raise ValueError("Path is encoded too many times")
         return current
 
     def _normalize_unicode(self, path: str) -> str:

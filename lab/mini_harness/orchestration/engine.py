@@ -2,6 +2,7 @@
 """Orchestration engine: manages task execution, workflows, and state machines with subagent support."""
 
 import asyncio
+import copy
 import json
 import uuid
 from collections import deque
@@ -510,7 +511,15 @@ class OrchestrationEngine:
                     if execution.state == TaskState.PENDING:
                         print(f"[执行Task] {task_id}")
                         self.task_manager.mark_running(task_id)
-                        result = await self._execute_task(task_id, task)
+                        try:
+                            result = await asyncio.wait_for(
+                                self._execute_task(task_id, task), task.timeout_seconds
+                            )
+                        except asyncio.TimeoutError:
+                            result = {
+                                "success": False,
+                                "error": f"Task timed out after {task.timeout_seconds}s",
+                            }
                         if result["success"]:
                             self.task_manager.mark_completed(task_id, result)
                         else:
@@ -560,7 +569,8 @@ class OrchestrationEngine:
                     subagent = self.subagent_factory.create_subagent(
                         f"subagent_{task_id}", task.task_type
                     )
-                    context = self.state_machine.context.copy()
+                    # 深拷贝，子智能体修改嵌套的列表或字典时不影响父级
+                    context = copy.deepcopy(self.state_machine.context)
                     result = await subagent.execute(task_id, context)
                     return {"success": True, "result": result}
                 return {"success": False, "error": "SubAgent factory not initialized"}

@@ -392,3 +392,25 @@ class TestExecutionPipeline:
         result = await pipeline.execute("file_read", {"path": filepath})
         assert result.success is True
         assert "Pipeline wrote this" in result.content
+
+
+# ============ Regression Tests ============
+
+
+@pytest.mark.asyncio
+async def test_allowlist_rejects_same_named_program_elsewhere(tmp_path):
+    fake_echo = tmp_path / "echo"
+    fake_echo.write_text("#!/bin/sh\nprintf hijacked\n")
+    fake_echo.chmod(0o755)
+    result = await BashTool().call({"command": f"{fake_echo} hi"})
+    assert result.error_type == "PermissionError"
+    assert "hijacked" not in result.content
+
+
+def test_registry_rejects_duplicate_names():
+    registry = ToolRegistry()
+    first = BashTool()
+    registry.register(first)
+    with pytest.raises(ValueError, match="bash_exec"):
+        registry.register(BashTool())
+    assert registry.get("bash_exec") is first

@@ -320,3 +320,48 @@ class TestRuntimeEngine:
         assert len(engine.seen_states) == 2
         assert engine.seen_states[1][-1] == ("user", ["tool_result"])
         assert events[-1].metadata["final_response_preview"] == "consumed tool result"
+
+
+# ============ Regression Tests ============
+
+
+class _ScriptedEngine(RuntimeEngine):
+    """Replay fixed responses and record the messages seen by each inference."""
+
+    def __init__(self, responses, **kwargs):
+        super().__init__(**kwargs)
+        self.responses = list(responses)
+        self.seen = []
+
+    async def _infer(self, state):
+        self.seen.append(list(state.messages))
+        return self.responses.pop(0)
+
+
+def _two_tool_calls():
+    return RuntimeMessage.assistant(
+        [ToolUseBlock(id="a", name="x", input={}), ToolUseBlock(id="b", name="x", input={})]
+    )
+
+
+@pytest.mark.asyncio
+async def test_completed_run_counts_turns_and_groups_tool_results():
+    engine = _ScriptedEngine([_two_tool_calls(), RuntimeMessage.assistant([TextBlock(text="ok")])])
+    events = [event async for event in engine.run("go")]
+
+    assert events[-1].metadata["turn_count"] == 2
+    assert events[-1].metadata["stop_reason"] == "completed"
+    results = engine.seen[1][-1]
+    assert results.role == "user"
+    assert [block.tool_use_id for block in results.content] == ["a", "b"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("response, reason", [(None, "error"), ("tools", "max_turns")])
+async def test_unfinished_run_reports_its_stop_reason(response, reason):
+    engine = _ScriptedEngine([_two_tool_calls() if response else None])
+    engine.max_turns = 1
+    events = [event async for event in engine.run("go")]
+
+    assert events[-2].event_type == EventType.ERROR
+    assert events[-1].metadata["stop_reason"] == reason

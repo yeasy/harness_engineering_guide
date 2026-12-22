@@ -135,6 +135,7 @@ def local_application(
     context_assembler=None,
     checkpoint_store=None,
     retry_config=None,
+    retry_safe_tools=(),
 ) -> HarnessApplication:
     registry = ToolRegistry()
     registry.register(tool)
@@ -144,6 +145,7 @@ def local_application(
         context_assembler=context_assembler,
         checkpoint_store=checkpoint_store,
         retry_config=retry_config,
+        retry_safe_tools=retry_safe_tools,
     )
 
 
@@ -189,6 +191,7 @@ async def test_retry_attempts_share_one_trace_and_emit_retry_event():
             jitter=False,
             retryable_exceptions={ConnectionError},
         ),
+        retry_safe_tools={"count"},
     )
 
     result = await app.execute_tool(
@@ -390,3 +393,15 @@ async def test_mcp_tool_uses_the_same_secure_executor():
     assert result.content == "remote:allowed"
     assert result.source == "mcp"
     assert mcp.calls == 1
+
+
+@pytest.mark.asyncio
+async def test_tools_are_not_retried_unless_marked_safe():
+    tool = CountingTool(failures_before_success=1)
+    app = local_application(tool, retry_config=RetryConfig(max_attempts=3, initial_delay=0))
+
+    with pytest.raises(ConnectionError):
+        await app.execute_tool(
+            "count", {"value": "once"}, user_id="u", session_id="s", call_id="c"
+        )
+    assert tool.attempts == 1

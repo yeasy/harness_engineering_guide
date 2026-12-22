@@ -7,13 +7,14 @@ mini_harness/models/provider.py - 模型提供者抽象层
   如 OpenAI、DeepSeek、Qwen、Ollama、vLLM、LiteLLM 等）
 """
 
-import json
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Dict, Generator, List, Optional
 from urllib.parse import urlparse
+
+from mini_harness.models.parser import parse_tool_arguments
 
 # 延迟导入，避免未安装时直接报错
 _anthropic = None
@@ -196,7 +197,12 @@ class ClaudeProvider(BaseProvider):
     def __init__(self, config: ModelConfig):
         super().__init__(config)
         anthropic = _get_anthropic()
-        self.client = anthropic.Anthropic(api_key=config.api_key)
+        kwargs: Dict[str, Any] = {"api_key": config.api_key}
+        if config.base_url:
+            kwargs["base_url"] = config.base_url
+        if config.timeout:
+            kwargs["timeout"] = config.timeout
+        self.client = anthropic.Anthropic(**kwargs)
 
     def complete(
         self, messages: List[ProviderMessage], tools: Optional[List[Dict]] = None
@@ -304,17 +310,13 @@ class OpenAIProvider(BaseProvider):
         tool_calls = []
         if message.tool_calls:
             for tc in message.tool_calls:
-                args = tc.function.arguments
-                if isinstance(args, str):
-                    try:
-                        args = json.loads(args)
-                    except json.JSONDecodeError:
-                        args = {}
                 tool_calls.append(
                     {
                         "id": tc.id,
                         "name": tc.function.name,
-                        "arguments": args,
+                        "arguments": parse_tool_arguments(
+                            tc.function.name, tc.function.arguments
+                        ),
                     }
                 )
 

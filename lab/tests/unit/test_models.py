@@ -406,9 +406,19 @@ class TestResponseParser:
             ],
             "stop_reason": "tool_use",
         }
-        msg = ResponseParser.parse_response(raw)
-        calls = msg.tool_calls()
-        assert calls[0].input == {}
+        with pytest.raises(ValueError, match="Invalid JSON arguments for tool 'test'"):
+            ResponseParser.parse_response(raw)
+
+    def test_parse_non_object_input(self):
+        raw = {"content": [{"type": "tool_use", "id": "t", "name": "test", "input": "[1]"}]}
+        with pytest.raises(ValueError, match="must be a JSON object"):
+            ResponseParser.parse_response(raw)
+
+    def test_parse_keeps_thinking_with_signature(self):
+        raw = {"content": [{"type": "thinking", "thinking": "plan", "signature": "sig"}]}
+        assert ResponseParser.parse_response(raw).content_blocks == [
+            ThinkingBlock(thinking="plan", signature="sig")
+        ]
 
     def test_parse_empty_content(self):
         raw = {"content": [], "stop_reason": "end_turn"}
@@ -551,3 +561,43 @@ class TestHallucinationDetector:
         tool_call = ParserToolUseBlock(id="t1", name="bash_exec", input={"timeout": 30})
         results = detector.detect(tool_call)
         assert len(results) == 0
+
+
+@pytest.mark.parametrize("arguments", [None, ["ls"], "ls"])
+def test_quality_gate_rejects_non_object_arguments(arguments):
+    registry = QualityToolRegistry()
+    registry.register("bash_exec", lambda: None, None)
+    report = QualityGate(registry).validate_tool_call(
+        ParserToolUseBlock(id="t1", name="bash_exec", input=arguments)
+    )
+    assert report.result == ValidationResult.FAIL
+
+
+def test_openai_provider_rejects_truncated_tool_arguments():
+    from types import SimpleNamespace as NS
+
+    call = NS(id="c1", function=NS(name="file_write", arguments='{"path": "a'))
+    choice = NS(message=NS(content=None, tool_calls=[call]), finish_reason="length")
+    provider = OpenAIProvider.__new__(OpenAIProvider)
+    provider.config = ModelConfig(ModelProviderType.OPENAI, "test-model")
+    completions = NS(create=lambda **kwargs: NS(choices=[choice], usage=None))
+    provider.client = NS(chat=NS(completions=completions))
+    with pytest.raises(ValueError, match="file_write"):
+        provider.complete([ProviderMessage("user", "hi")])
+
+
+def test_claude_provider_uses_timeout_and_base_url(monkeypatch):
+    from types import SimpleNamespace as NS
+
+    from mini_harness.models import provider as provider_module
+
+    captured = {}
+    fake = NS(Anthropic=lambda **kwargs: captured.update(kwargs))
+    monkeypatch.setattr(provider_module, "_anthropic", fake)
+    provider_module.ClaudeProvider(
+        ModelConfig(
+            ModelProviderType.CLAUDE, "test-model", base_url="http://localhost:1", timeout=7
+        )
+    )
+    assert captured["timeout"] == 7
+    assert captured["base_url"] == "http://localhost:1"

@@ -108,14 +108,18 @@ class PlanValidator:
             if tid in frozen:
                 errors.append(f"任务 {tid} 已完成，不能重新定义")
             seen.add(tid)
-            if task.get("task_type") not in allowed:
+            task_type = task.get("task_type")
+            if not isinstance(task_type, str) or task_type not in allowed:
                 errors.append(
-                    f"任务 {tid} 的类型 {task.get('task_type')!r} 不在允许列表 {sorted(allowed)}"
+                    f"任务 {tid} 的类型 {task_type!r} 不在允许列表 {sorted(allowed)}"
                 )
             if not str(task.get("description") or "").strip():
                 errors.append(f"任务 {tid} 缺少 description")
-            if not isinstance(task.get("depends_on", []), list):
-                errors.append(f"任务 {tid} 的 depends_on 必须是数组")
+            depends_on = task.get("depends_on", [])
+            if not isinstance(depends_on, list) or not all(
+                isinstance(dep, str) for dep in depends_on
+            ):
+                errors.append(f"任务 {tid} 的 depends_on 必须是字符串数组")
         return errors
 
     @staticmethod

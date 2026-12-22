@@ -274,8 +274,17 @@ class SimpleAgent:
                         if isinstance(func["arguments"], str)
                         else func["arguments"]
                     )
-                except json.JSONDecodeError:
-                    arguments = {}
+                except json.JSONDecodeError as error:
+                    # 参数残缺时不执行工具，把错误交给模型修正
+                    print(f"   → {tool_name}（参数不是有效 JSON，未执行）")
+                    self.messages.append(
+                        {
+                            "role": "tool",
+                            "tool_call_id": tc["id"],
+                            "content": f"[ERROR] Invalid JSON arguments: {error}",
+                        }
+                    )
+                    continue
 
                 print(f"   → {tool_name}({json.dumps(arguments, ensure_ascii=False)[:80]})")
 

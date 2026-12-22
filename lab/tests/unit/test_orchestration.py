@@ -3,6 +3,8 @@ Tests for mini_harness.orchestration module:
 - engine.py: TaskManager, WorkflowStateMachine, AgentContext, SubAgentFactory, OrchestrationEngine
 """
 
+import asyncio
+
 import pytest
 
 from mini_harness.orchestration.engine import (
@@ -373,3 +375,41 @@ class TestOrchestrationEngine:
         result = await engine.execute_workflow("only", {})
         assert result["final_state"] == "only"
         assert result["iterations"] == 0
+
+
+# ============ Regression Tests ============
+
+
+@pytest.mark.asyncio
+async def test_task_timeout_is_enforced(monkeypatch):
+    engine = OrchestrationEngine()
+    engine.setup_workflow([StateDefinition("work", StateType.NORMAL, "Work")], [])
+    task = TaskDefinition("slow", TaskType.LOCAL_BASH, "Slow", timeout_seconds=0.01, max_retries=0)
+    engine.register_tasks([task])
+
+    async def hang(task_id, task):
+        await asyncio.sleep(5)
+        return {"success": True}
+
+    monkeypatch.setattr(engine, "_execute_task", hang)
+    result = await asyncio.wait_for(engine.execute_workflow("work", {}), 2)
+    assert result["task_states"]["slow"]["state"] == "failed"
+    assert "timed out" in result["task_states"]["slow"]["error"]
+
+
+@pytest.mark.asyncio
+async def test_subagent_cannot_modify_nested_parent_context(monkeypatch):
+    engine = OrchestrationEngine()
+    engine.setup_workflow([StateDefinition("work", StateType.NORMAL, "Work")], [])
+    engine.initialize_subagent_factory("main")
+    engine.register_tasks([TaskDefinition("t1", TaskType.IN_PROCESS_TEAMMATE, "SubAgent")])
+
+    async def modify(self, task):
+        self.context.get("items").append("child")
+        return {}
+
+    monkeypatch.setattr("mini_harness.orchestration.engine.SubAgent._execute_task", modify)
+    context = {"items": ["parent"]}
+    result = await engine.execute_workflow("work", context)
+    assert result["task_states"]["t1"]["state"] == "completed"
+    assert context == {"items": ["parent"]}

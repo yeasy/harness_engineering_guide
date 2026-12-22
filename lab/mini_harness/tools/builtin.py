@@ -100,7 +100,8 @@ class BashTool(Tool):
         if not tokens:
             raise ValueError("Empty command")
 
-        executable = os.path.basename(tokens[0])
+        # 按原样比较：只比文件名会放行任意目录下的同名程序
+        executable = tokens[0]
         if executable not in self.allowed_commands:
             allowed = ", ".join(sorted(self.allowed_commands))
             raise ValueError(

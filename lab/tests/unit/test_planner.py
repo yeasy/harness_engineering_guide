@@ -142,3 +142,11 @@ class TestLLMPlanner:
         planner = LLMPlanner(ScriptedProvider(), policy=policy)
         item = planner.tool["input_schema"]["properties"]["tasks"]["items"]
         assert item["properties"]["task_type"]["enum"] == ["local_agent"]
+
+
+@pytest.mark.parametrize(
+    "fields", [{"task_type": ["local_agent"]}, {"depends_on": [{"id": "a"}]}, {"depends_on": [["a"]]}]
+)
+def test_unhashable_fields_are_reported_not_raised(fields):
+    plan = _plan({**_task("b"), **fields})
+    assert PlanValidator(PlanPolicy(max_tasks=5, max_depth=3)).validate(plan)

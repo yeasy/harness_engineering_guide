@@ -306,15 +306,15 @@ class TestCircuitBreaker:
         breaker = CircuitBreaker(failure_threshold=2, recovery_timeout=60.0)
 
         def failing_func():
-            raise RuntimeError("failure")
+            raise ConnectionError("failure")
 
         # First failure
-        with pytest.raises(RuntimeError):
+        with pytest.raises(ConnectionError):
             breaker.call(failing_func)
         assert breaker.is_open is False
 
         # Second failure - should open
-        with pytest.raises(RuntimeError):
+        with pytest.raises(ConnectionError):
             breaker.call(failing_func)
         assert breaker.is_open is True
 
@@ -322,10 +322,10 @@ class TestCircuitBreaker:
         breaker = CircuitBreaker(failure_threshold=1, recovery_timeout=60.0)
 
         def failing_func():
-            raise RuntimeError("failure")
+            raise ConnectionError("failure")
 
         # Open the circuit
-        with pytest.raises(RuntimeError):
+        with pytest.raises(ConnectionError):
             breaker.call(failing_func)
         assert breaker.is_open is True
 
@@ -337,13 +337,13 @@ class TestCircuitBreaker:
         breaker = CircuitBreaker(failure_threshold=1, recovery_timeout=0.1)
 
         def failing_func():
-            raise RuntimeError("failure")
+            raise ConnectionError("failure")
 
         def success_func():
             return "ok"
 
         # Open the circuit
-        with pytest.raises(RuntimeError):
+        with pytest.raises(ConnectionError):
             breaker.call(failing_func)
         assert breaker.is_open is True
 
@@ -364,13 +364,13 @@ class TestCircuitBreaker:
             nonlocal call_count
             call_count += 1
             if call_count in [1, 2]:
-                raise RuntimeError("failure")
+                raise ConnectionError("failure")
             return "ok"
 
         # Two failures
-        with pytest.raises(RuntimeError):
+        with pytest.raises(ConnectionError):
             breaker.call(sometimes_fails)
-        with pytest.raises(RuntimeError):
+        with pytest.raises(ConnectionError):
             breaker.call(sometimes_fails)
         assert breaker.failure_count == 2
 
@@ -378,6 +378,32 @@ class TestCircuitBreaker:
         result = breaker.call(sometimes_fails)
         assert result == "ok"
         assert breaker.failure_count == 0
+
+    @pytest.mark.parametrize("error", [ValueError, PermissionError, KeyError])
+    def test_circuit_breaker_ignores_errors_unrelated_to_downstream_health(self, error):
+        breaker = CircuitBreaker(failure_threshold=1)
+
+        def rejected():
+            raise error("bad request")
+
+        with pytest.raises(error):
+            breaker.call(rejected)
+        assert breaker.is_open is False
+        assert breaker.failure_count == 0
+
+    def test_circuit_breaker_reopens_after_one_failed_recovery_attempt(self):
+        breaker = CircuitBreaker(failure_threshold=3, recovery_timeout=0.05)
+
+        def failing_func():
+            raise ConnectionError("failure")
+
+        for _ in range(3):
+            with pytest.raises(ConnectionError):
+                breaker.call(failing_func)
+        time.sleep(0.1)
+        with pytest.raises(ConnectionError):
+            breaker.call(failing_func)
+        assert breaker.is_open is True
 
 
 # ============ MonitoringSystem Tests ============
@@ -468,3 +494,7 @@ class TestMonitoringSystem:
         system.reset_metrics()
         assert system.metrics.total_executions == 0
         assert len(system.alerts) == 0
+
+
+def test_monitoring_without_any_call_raises_no_alert():
+    assert MonitoringSystem().check_health() == []

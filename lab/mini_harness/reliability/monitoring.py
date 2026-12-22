@@ -196,7 +196,8 @@ class MonitoringSystem:
         alerts = []
 
         # 检查系统错误率
-        error_rate = self.metrics.failure_rate
+        # 尚无调用时没有错误率可言，不告警
+        error_rate = self.metrics.failure_rate if self.metrics.total_executions else 0.0
         if error_rate > self.error_rate_threshold:
             alert = Alert(
                 alert_type="error_rate_high",

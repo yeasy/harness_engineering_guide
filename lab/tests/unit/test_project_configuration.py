@@ -147,7 +147,7 @@ def test_mcp_documentation_authorizes_before_reading_a_checkpoint():
         "1. 执行权限和护栏判断；\n"
         "2. 原子认领相同 `session_id + call_id` 的检查点；"
     ) in chapter
-    assert "成功返回后保存可重放结果" in chapter
+    assert "调用返回后保存结果，并校验完成者持有对应 Lease" in chapter
 
 
 def test_preview_release_notes_script_preserves_markdown_values_in_real_bash(tmp_path):
