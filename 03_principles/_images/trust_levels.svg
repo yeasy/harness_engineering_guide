@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">渐进信任的六个等级</title>
+<desc id="d">六级台阶自左向右升高，表示权限逐级放宽。0 级完全人工操作，由人执行；1 级每步审批，逐项批准；2 级一次性批准，任务开始时批准计划；3 级事前询问，只确认关键操作；4 级自动加通知，事后查看通知；5 级充分信任，不再逐项介入，仍保留审计日志和降级检查。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="372" fill="#FFFFFF"/>
+<rect x="16" y="252" width="112" height="104" rx="4" fill="#FFFFFF" stroke="#A6C8FF"/>
+<text x="72" y="274" text-anchor="middle" font-size="12.5" fill="#525252">Level 0</text>
+<text x="72" y="294" text-anchor="middle" font-weight="600">完全人工操作</text>
+<text x="72" y="322" text-anchor="middle" font-size="12.5">由人执行</text>
+<rect x="132" y="210" width="112" height="146" rx="4" fill="#F8FBFF" stroke="#A6C8FF"/>
+<text x="188" y="232" text-anchor="middle" font-size="12.5" fill="#525252">Level 1</text>
+<text x="188" y="252" text-anchor="middle" font-weight="600">每步审批</text>
+<text x="188" y="322" text-anchor="middle" font-size="12.5">逐项批准</text>
+<rect x="248" y="168" width="112" height="188" rx="4" fill="#F2F7FF" stroke="#78A9FF"/>
+<text x="304" y="190" text-anchor="middle" font-size="12.5" fill="#525252">Level 2</text>
+<text x="304" y="210" text-anchor="middle" font-weight="600">一次性批准</text>
+<text x="304" y="322" text-anchor="middle" font-size="12.5">任务开始时</text>
+<text x="304" y="339" text-anchor="middle" font-size="12.5">批准计划</text>
+<rect x="364" y="126" width="112" height="230" rx="4" fill="#EDF5FF" stroke="#4589FF"/>
+<text x="420" y="148" text-anchor="middle" font-size="12.5" fill="#525252">Level 3</text>
+<text x="420" y="168" text-anchor="middle" font-weight="600">事前询问</text>
+<text x="420" y="322" text-anchor="middle" font-size="12.5">只确认</text>
+<text x="420" y="339" text-anchor="middle" font-size="12.5">关键操作</text>
+<rect x="480" y="84" width="112" height="272" rx="4" fill="#E4EEFF" stroke="#4589FF"/>
+<text x="536" y="106" text-anchor="middle" font-size="12.5" fill="#525252">Level 4</text>
+<text x="536" y="126" text-anchor="middle" font-weight="600">自动+通知</text>
+<text x="536" y="322" text-anchor="middle" font-size="12.5">事后</text>
+<text x="536" y="339" text-anchor="middle" font-size="12.5">查看通知</text>
+<rect x="596" y="42" width="112" height="314" rx="4" fill="#D8E6FF" stroke="#0F62FE"/>
+<text x="652" y="64" text-anchor="middle" font-size="12.5" fill="#525252">Level 5</text>
+<text x="652" y="84" text-anchor="middle" font-weight="600">充分信任</text>
+<text x="652" y="322" text-anchor="middle" font-size="12.5">不逐项介入</text>
+<text x="652" y="339" text-anchor="middle" font-size="12.5">保留审计</text>
+<path d="M16 222L380 56" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<g transform="rotate(-24.5 190 130)">
+<text x="190" y="130" text-anchor="middle" font-size="13" fill="#525252">权限逐级放宽，人工介入减少</text>
+</g>
+</svg>

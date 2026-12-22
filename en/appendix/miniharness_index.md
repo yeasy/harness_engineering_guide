@@ -11,17 +11,19 @@ The project covers tool calls, memory, orchestration, MCP, observability, securi
 `examples/simple_agent.py` implements a working agent in about 380 lines of code and illustrates the core harness loop:
 
 ```mermaid
-flowchart TD
-    A["User input"] --> B["LLM inference (streaming response)"]
-    B -->|"Returns text"| C["Output to user"]
-    B -->|"Returns tool_call"| D["HarnessApplication<br/>Permissions / Retries / Checkpoints"]
-    D --> E["Tool execution<br/>Local or MCP"]
-    E -->|"Return tool results"| B
-
-    style A fill:#e8f5e9,stroke:#388e3c
-    style B fill:#e3f2fd,stroke:#1565c0
-    style C fill:#f3e5f5,stroke:#7b1fa2
-    style D fill:#fff3e0,stroke:#ffb74d
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 260}}}%%
+flowchart TB
+    accTitle: The core loop in simple_agent.py
+    accDescr: User input goes to the LLM for streaming inference. When the LLM returns text, the agent outputs it to the user and finishes. When it returns a tool_call, HarnessApplication checks permissions, records a checkpoint, and applies the retry policy, then runs a local or MCP tool, and the result goes back to the LLM. If permission is denied, the tool does not run and the error goes back to the LLM instead.
+    A(["User input"]) --> B("LLM inference<br/>Streaming response")
+    B -->|"Returns text"| C(["Output to user"])
+    B -->|"Returns tool_call"| D("HarnessApplication<br/>Permissions, checkpoints, retries")
+    D -->|"Allowed"| E("Run tool<br/>Local or MCP")
+    E -->|"Tool result"| B
+    D -->|"Denied: return error"| B
+    class D bluekey
+    linkStyle 5 stroke:#FA4D56
+    classDef bluekey fill:#D0E2FF,stroke:#0F62FE,color:#161616,stroke-width:2px
 ```
 
 The following table maps the key components to MiniHarness modules and book chapters:
@@ -37,117 +39,85 @@ The following table maps the key components to MiniHarness modules and book chap
 
 ### Directory Structure
 
-The complete MiniHarness directory structure is shown below:
+The MiniHarness directory structure is shown below. Each package’s `__init__.py` is omitted:
 
-```mermaid
-graph TD
-    A["harness_engineering_guide/"]
-
-    A --> B["lab/"]
-
-    B --> B1["<b>pyproject.toml</b><br/>Project configuration"]
-    B --> B2["<b>README.md</b><br/>Project documentation"]
-
-    B --> B3["<b>mini_harness/</b><br/>Main package"]
-
-    B3 --> B3a["__init__.py"]
-    B3 --> B3b["application.py"]
-
-    B3 --> C1["<b>core/</b><br/>Core modules (Chapter 2)"]
-    C1 --> C1a["__init__.py"]
-    C1 --> C1b["message.py"]
-    C1 --> C1c["tool.py"]
-    C1 --> C1d["agent.py"]
-    C1 --> C1e["event.py"]
-
-    B3 --> C2["<b>runtime/</b><br/>Runtime modules (Chapter 4)"]
-    C2 --> C2a["__init__.py"]
-    C2 --> C2b["engine.py"]
-    C2 --> C2c["models.py"]
-    C2 --> C2d["events.py"]
-    C2 --> C2e["checkpoint.py"]
-
-    B3 --> C3["<b>tools/</b><br/>Tool layer (Chapter 5)"]
-    C3 --> C3a["__init__.py"]
-    C3 --> C3b["registry.py"]
-    C3 --> C3c["builtin.py"]
-
-    B3 --> C4["<b>memory/</b><br/>Memory layer (Chapter 6)"]
-    C4 --> C4a["__init__.py"]
-    C4 --> C4b["storage.py"]
-    C4 --> C4c["context.py"]
-    C4 --> C4d["consolidation.py"]
-
-    B3 --> C5["<b>models/</b><br/>Model layer (Chapter 7)"]
-    C5 --> C5a["__init__.py"]
-    C5 --> C5b["provider.py"]
-    C5 --> C5c["parser.py"]
-    C5 --> C5d["quality.py"]
-
-    B3 --> C6["<b>orchestration/</b><br/>Orchestration layer (Chapter 8)"]
-    C6 --> C6a["__init__.py"]
-    C6 --> C6b["engine.py"]
-    C6 --> C6c["planner.py"]
-
-    B3 --> C7["<b>mcp/</b><br/>MCP integration (Chapter 9)"]
-    C7 --> C7a["__init__.py"]
-    C7 --> C7b["client.py"]
-    C7 --> C7c["transports.py"]
-    C7 --> C7d["auth.py"]
-    C7 --> C7e["integration.py"]
-
-    B3 --> C8["<b>reliability/</b><br/>Observability and reliability (Chapter 11)"]
-    C8 --> C8a["__init__.py"]
-    C8 --> C8b["tracing.py"]
-    C8 --> C8c["monitoring.py"]
-    C8 --> C8d["logging.py"]
-    C8 --> C8e["resilience.py"]
-    C8 --> C8f["redaction.py"]
-
-    B3 --> C9["<b>security/</b><br/>Security controls (Chapter 12)"]
-    C9 --> C9a["__init__.py"]
-    C9 --> C9b["permissions.py"]
-    C9 --> C9c["path_validator.py"]
-    C9 --> C9d["guardrails.py"]
-    C9 --> C9e["secure_executor.py"]
-
-    B3 --> C10["<b>utils/</b><br/>Utility functions (Chapter 10)"]
-    C10 --> C10a["__init__.py"]
-    C10 --> C10b["config.py"]
-
-    B --> D["<b>examples/</b><br/>Usage examples"]
-    D --> D1["simple_agent.py"]
-    D --> D2["streamable_http_transport.py"]
-
-    B --> E["<b>tests/</b><br/>Test suite (Chapter 13)"]
-    E --> E1["../conftest.py"]
-    E --> E2["unit/"]
-    E2 --> E2a["test_core.py"]
-    E2 --> E2b["test_tools.py"]
-    E2 --> E2c["test_memory.py"]
-    E2 --> E2d["test_models.py"]
-    E2 --> E2e["test_orchestration.py"]
-    E2 --> E2m["test_planner.py"]
-    E2 --> E2f["test_mcp.py"]
-    E2 --> E2g["test_reliability.py"]
-    E2 --> E2h["test_security.py"]
-    E2 --> E2i["test_checkpoint_store.py"]
-    E2 --> E2j["test_project_configuration.py"]
-    E2 --> E2k["test_render_mermaid.py"]
-    E2 --> E2l["test_verify_artifacts.py"]
-    E --> E3["integration/"]
-    E3 --> E3a["test_runtime.py"]
-    E3 --> E3b["test_application.py"]
-    E3 --> E3c["test_mcp_lifecycle.py"]
-    E3 --> E3d["test_simple_agent.py"]
-    E --> E4["fakes/<br/>Test doubles"]
-    E4 --> E4a["mcp_server.py"]
-    E4 --> E4b["mcp_clients.py"]
-
-    style A fill:#e3f2fd
-    style B3 fill:#fff3e0
-    style E fill:#f3e5f5
-    style D fill:#c8e6c9
+```text
+lab/
+├── pyproject.toml                     # Project configuration and dependencies
+├── pytest.ini                         # pytest configuration
+├── conftest.py                        # Shared pytest setup
+├── .env.example                       # Sample environment variables
+├── README.md                          # Project documentation
+├── mini_harness/                      # Main package
+│   ├── application.py                 # Composition root
+│   ├── core/                          # Core interfaces, Chapter 2
+│   │   ├── agent.py
+│   │   ├── event.py
+│   │   ├── message.py
+│   │   └── tool.py
+│   ├── runtime/                       # Runtime engine, Chapter 4
+│   │   ├── checkpoint.py
+│   │   ├── engine.py
+│   │   ├── events.py
+│   │   └── models.py
+│   ├── tools/                         # Tool layer, Chapter 5
+│   │   ├── builtin.py
+│   │   └── registry.py
+│   ├── memory/                        # Memory, Chapter 6
+│   │   ├── consolidation.py
+│   │   ├── context.py
+│   │   └── storage.py
+│   ├── models/                        # Model integration, Chapter 7
+│   │   ├── parser.py
+│   │   ├── provider.py
+│   │   └── quality.py
+│   ├── orchestration/                 # Orchestration, Chapter 8
+│   │   ├── engine.py
+│   │   └── planner.py
+│   ├── mcp/                           # MCP integration, Chapter 9
+│   │   ├── auth.py
+│   │   ├── client.py
+│   │   ├── integration.py
+│   │   └── transports.py
+│   ├── reliability/                   # Reliability and observability, Chapter 11
+│   │   ├── logging.py
+│   │   ├── monitoring.py
+│   │   ├── redaction.py
+│   │   ├── resilience.py
+│   │   └── tracing.py
+│   ├── security/                      # Security, Chapter 12
+│   │   ├── guardrails.py
+│   │   ├── path_validator.py
+│   │   ├── permissions.py
+│   │   └── secure_executor.py
+│   └── utils/                         # Configuration helpers, Chapter 10
+│       └── config.py
+├── examples/                          # Usage examples
+│   ├── simple_agent.py                # Runnable agent
+│   └── streamable_http_transport.py   # MCP transport example
+└── tests/                             # Tests, Chapter 13
+    ├── fakes/                         # Fake MCP endpoints
+    │   ├── mcp_clients.py
+    │   └── mcp_server.py
+    ├── integration/                   # Integration tests
+    │   ├── test_application.py
+    │   ├── test_mcp_lifecycle.py
+    │   ├── test_runtime.py
+    │   └── test_simple_agent.py
+    └── unit/                          # Unit tests
+        ├── test_checkpoint_store.py
+        ├── test_core.py
+        ├── test_mcp.py
+        ├── test_memory.py
+        ├── test_models.py
+        ├── test_orchestration.py
+        ├── test_planner.py
+        ├── test_project_configuration.py
+        ├── test_reliability.py
+        ├── test_render_mermaid.py
+        ├── test_security.py
+        ├── test_tools.py
+        └── test_verify_artifacts.py
 ```
 
 ### Core Module Code Index
@@ -493,32 +463,39 @@ except Exception:
 
 ### Architecture Overview
 
-The diagram below shows how the layers of MiniHarness fit together:
+The diagram below shows how the MiniHarness modules fit together. `application.py` composes tools, MCP, memory, checkpoints, security, and retries. It does not compose `models/` or `orchestration/`, which applications import as needed:
 
 ```mermaid
-graph TD
-    A["<b>User application layer</b>"] --> B["<b>MiniHarness framework</b>"]
-
-    B --> C["<b>Runtime engine</b><br/>RuntimeEngine<br/>- Agent loop management<br/>- Tool call execution<br/>- Runtime event stream"]
-
-    C --> D["<b>Model</b><br/>Claude / OpenAI-compatible services"]
-    C --> E["<b>Tool layer</b><br/>Tools"]
-    C --> F["<b>Memory layer</b><br/>Memory"]
-
-    B --> G["<b>Supporting services</b>"]
-
-    G --> G1["<b>Security controls</b><br/>security/<br/>Permissions/Paths/Guardrails"]
-    G --> G2["<b>Observability</b><br/>reliability/<br/>Traces/Metrics/Logs"]
-    G --> G3["<b>Evaluation</b><br/>tests/<br/>Unit/Integration"]
-    G --> G4["<b>Orchestration</b><br/>orchestration/<br/>Workflows/Multi-agent coordination"]
-
-    B --> H["<b>External environment</b><br/>File system, model APIs, MCP servers"]
-
-    style A fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style B fill:#fff3e0,stroke:#ffb74d,stroke-width:2px
-    style C fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style G fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    style H fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 260}}}%%
+flowchart TB
+    accTitle: MiniHarness architecture overview
+    accDescr: Examples and tests use the framework through application.py, the composition root. It takes memory context, checkpoints, and tools from the functional modules, checks permissions with security, and retries according to the reliability configuration. The functional modules access model APIs, the file system, and MCP servers.
+    U("`**Examples and tests**
+    examples/, tests/`") -->|"Call"| A("`**Composition root**
+    application.py`")
+    A -->|"Assemble context, run tools,<br/>record checkpoints"| core
+    A -->|"Check permissions, retry"| base
+    subgraph core["Functional modules"]
+        direction LR
+        RT("`**Runtime engine**
+        runtime/`") ~~~ TL("`**Tool layer**
+        tools/`") ~~~ MC("`**MCP integration**
+        mcp/`")
+        ME("`**Memory**
+        memory/`") ~~~ MO("`**Model integration**
+        models/`") ~~~ OR("`**Orchestration**
+        orchestration/`")
+    end
+    subgraph base["Supporting services"]
+        direction TB
+        SE("`**Security controls**
+        security/`") ~~~ OB("`**Observability**
+        reliability/`")
+    end
+    core -->|"Access"| EX("`**External environment**
+    File system, model APIs, MCP servers`")
+    class A bluekey
+    classDef bluekey fill:#D0E2FF,stroke:#0F62FE,color:#161616,stroke-width:2px
 ```
 
 ### File-to-Chapter Mapping

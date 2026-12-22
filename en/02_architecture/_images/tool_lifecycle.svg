@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 344" width="720" height="344" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">The complete tool lifecycle from registration through execution</title>
+<desc id="d">A tool is first registered with its metadata. Before each LLM call, the runtime engine discovers the available tools in the registry and selects the relevant ones for the prompt. The LLM decides which tool to call and supplies the arguments. The tool layer looks up the tool and checks permissions and arguments. If the checks pass, the tool runs in isolation and its result becomes a standard ToolResult; if they fail, the tool does not run and an error is returned. The runtime engine then feeds the result back to the LLM, and the cycle returns to discovery when more calls are needed.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="344" fill="#FFFFFF"/>
+<rect x="182" y="10" width="356" height="110" rx="3" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="360" y="30" text-anchor="middle" font-size="13" fill="#525252">Before the LLM call: prepare the tool list</text>
+<rect x="182" y="190" width="530" height="144" rx="3" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="196" y="210" font-size="13" fill="#525252">Tool layer: handle one call</text>
+<g>
+<rect x="16" y="42" width="154" height="66" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="93" y="63.5" text-anchor="middle" font-weight="600">Registration</text>
+<text x="93" y="79.5" text-anchor="middle" font-size="12">name, description,</text>
+<text x="93" y="96" text-anchor="middle" font-size="12">argument schema</text>
+</g>
+<g>
+<rect x="194" y="42" width="154" height="66" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="271" y="63.5" text-anchor="middle" font-weight="600">Discovery</text>
+<text x="271" y="79.5" text-anchor="middle" font-size="12">find available tools</text>
+<text x="271" y="96" text-anchor="middle" font-size="12">in the registry</text>
+</g>
+<g>
+<rect x="372" y="42" width="154" height="66" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="449" y="63.5" text-anchor="middle" font-weight="600">Selection</text>
+<text x="449" y="79.5" text-anchor="middle" font-size="12">put relevant tools</text>
+<text x="449" y="96" text-anchor="middle" font-size="12">in the prompt</text>
+</g>
+<g>
+<rect x="550" y="42" width="154" height="66" rx="33" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="627" y="63.5" text-anchor="middle" font-weight="600">LLM</text>
+<text x="627" y="79.5" text-anchor="middle" font-size="12">picks a tool,</text>
+<text x="627" y="96" text-anchor="middle" font-size="12">supplies arguments</text>
+</g>
+<g>
+<rect x="550" y="222" width="154" height="66" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="627" y="243.5" text-anchor="middle" font-weight="600">Invocation</text>
+<text x="627" y="259.5" text-anchor="middle" font-size="12">look up tool, check</text>
+<text x="627" y="276" text-anchor="middle" font-size="12">permission, arguments</text>
+</g>
+<g>
+<rect x="372" y="222" width="154" height="66" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="449" y="243.5" text-anchor="middle" font-weight="600">Isolated execution</text>
+<text x="449" y="259.5" text-anchor="middle" font-size="12">controlled environment,</text>
+<text x="449" y="276" text-anchor="middle" font-size="12">with a timeout</text>
+</g>
+<g>
+<rect x="194" y="222" width="154" height="66" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="271" y="243.5" text-anchor="middle" font-weight="600">Result processing</text>
+<text x="271" y="259.5" text-anchor="middle" font-size="12">ToolResult for both</text>
+<text x="271" y="276" text-anchor="middle" font-size="12">success and failure</text>
+</g>
+<g>
+<rect x="16" y="222" width="154" height="66" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="93" y="243.5" text-anchor="middle" font-weight="600">Feedback</text>
+<text x="93" y="259.5" text-anchor="middle" font-size="12">runtime engine returns</text>
+<text x="93" y="276" text-anchor="middle" font-size="12">the result to the LLM</text>
+</g>
+<path d="M171 75H193" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M193 255H171" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M349 75H371" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M371 255H349" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M527 75H549" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M549 255H527" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M627 109V221" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="617" y="158" text-anchor="end" font-size="13" fill="#525252">Emits a tool call</text>
+<path d="M93 221V158Q93 154 97 154H267Q271 154 271 150V109" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="182" y="146" text-anchor="middle" font-size="13" fill="#525252">More calls needed</text>
+<path d="M627 289V310Q627 314 623 314H275Q271 314 271 310V289" fill="none" stroke="#FA4D56" stroke-width="1.2" marker-end="url(#r)"/>
+<rect x="371" y="304" width="156" height="20" fill="#F7F8FA"/>
+<text x="449" y="319" text-anchor="middle" font-size="13">Checks fail: return error</text>
+</svg>

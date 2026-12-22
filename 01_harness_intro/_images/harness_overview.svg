@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" width="720" height="434" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">Harness 五大核心子系统与两大基础保障</title>
+<desc id="d">运行时引擎位于中心，分别与工具层、模型集成与输出治理、记忆子系统、编排引擎交互。工具层连接外部环境，模型集成与输出治理连接大语言模型。安全层和可观测性层贯穿全部子系统。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="434" fill="#FFFFFF"/>
+<rect x="138" y="10" width="444" height="414" rx="3" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="360" y="32" text-anchor="middle" font-weight="600">Harness</text>
+<text x="360" y="54" text-anchor="middle" font-size="13" fill="#525252">五大核心子系统</text>
+<g>
+<rect x="150" y="68" width="202" height="62" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="251" y="95" text-anchor="middle" font-weight="600">2. 工具层</text>
+<text x="251" y="112.5" text-anchor="middle" font-size="12">注册 · 发现 · 执行 · 权限</text>
+</g>
+<g>
+<rect x="368" y="68" width="202" height="62" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="469" y="95" text-anchor="middle" font-weight="600">4. 模型集成与输出治理</text>
+<text x="469" y="112.5" text-anchor="middle" font-size="12">模型抽象 · 结构化校验 · 幻觉检测</text>
+</g>
+<g>
+<rect x="150" y="164" width="420" height="58" rx="5" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="360" y="189" text-anchor="middle" font-weight="600">1. 运行时引擎</text>
+<text x="360" y="206.5" text-anchor="middle" font-size="12">智能体循环 · 状态管理 · 流式处理</text>
+</g>
+<g>
+<rect x="150" y="256" width="202" height="62" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="251" y="283" text-anchor="middle" font-weight="600">3. 记忆子系统</text>
+<text x="251" y="300.5" text-anchor="middle" font-size="12">工作记忆 · 短期记忆 · 长期记忆</text>
+</g>
+<g>
+<rect x="368" y="256" width="202" height="62" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="469" y="283" text-anchor="middle" font-weight="600">5. 编排引擎</text>
+<text x="469" y="300.5" text-anchor="middle" font-size="12">工作流 · 多智能体 · 依赖管理</text>
+</g>
+<path d="M251 131V163" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M251 223V255" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M469 131V163" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M469 223V255" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<g>
+<rect x="4" y="62" width="98" height="74" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="53" y="86" text-anchor="middle" font-weight="600">外部环境</text>
+<text x="53" y="103.5" text-anchor="middle" font-size="12">API · 数据库</text>
+<text x="53" y="121.5" text-anchor="middle" font-size="12">文件系统</text>
+</g>
+<g>
+<rect x="618" y="62" width="98" height="74" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="667" y="86" text-anchor="middle" font-weight="600">大语言模型</text>
+<text x="667" y="103.5" text-anchor="middle" font-size="12">推理 · 决策</text>
+<text x="667" y="121.5" text-anchor="middle" font-size="12">生成</text>
+</g>
+<path d="M103 99H149" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M571 99H617" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M138 332H582" fill="none" stroke="#DDE1E6" stroke-width="1.2"/>
+<text x="360" y="352" text-anchor="middle" font-size="13" fill="#525252">两大基础保障：贯穿所有子系统</text>
+<g>
+<rect x="150" y="364" width="202" height="48" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="251" y="384" text-anchor="middle" font-weight="600">6. 安全层</text>
+<text x="251" y="401.5" text-anchor="middle" font-size="12">权限管理 · 沙箱隔离 · 注入防护</text>
+</g>
+<g>
+<rect x="368" y="364" width="202" height="48" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="469" y="384" text-anchor="middle" font-weight="600">7. 可观测性层</text>
+<text x="469" y="401.5" text-anchor="middle" font-size="12">日志 · 追踪 · 指标</text>
+</g>
+</svg>

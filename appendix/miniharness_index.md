@@ -11,17 +11,19 @@ MiniHarness 是本书的配套项目，用 Python 实现了一个小型 Agent Ha
 `examples/simple_agent.py` 用约 380 行代码实现了一个可运行的 Agent，展示 Harness 的核心循环：
 
 ```mermaid
-flowchart TD
-    A["用户输入"] --> B["LLM 推理(流式响应)"]
-    B -->|"返回文本"| C["输出给用户"]
-    B -->|"返回 tool_call"| D["HarnessApplication<br/>权限 / 重试 / 检查点"]
-    D --> E["工具执行<br/>本地或 MCP"]
-    E -->|"工具结果反馈"| B
-
-    style A fill:#e8f5e9,stroke:#388e3c
-    style B fill:#e3f2fd,stroke:#1565c0
-    style C fill:#f3e5f5,stroke:#7b1fa2
-    style D fill:#fff3e0,stroke:#ffb74d
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 200}}}%%
+flowchart TB
+    accTitle: simple_agent.py 的核心循环
+    accDescr: 用户输入交给 LLM 流式推理。返回文本时输出给用户并结束；返回 tool_call 时交给 HarnessApplication 检查权限、登记检查点并按策略重试，再执行本地或 MCP 工具，结果反馈给 LLM。权限不足时不执行工具，错误信息同样反馈给 LLM。
+    A(["用户输入"]) --> B("LLM 推理<br/>流式响应")
+    B -->|"返回文本"| C(["输出给用户"])
+    B -->|"返回 tool_call"| D("HarnessApplication<br/>权限、检查点、重试")
+    D -->|"放行"| E("执行工具<br/>本地或 MCP")
+    E -->|"工具结果"| B
+    D -->|"拒绝，返回错误"| B
+    class D bluekey
+    linkStyle 5 stroke:#FA4D56
+    classDef bluekey fill:#D0E2FF,stroke:#0F62FE,color:#161616,stroke-width:2px
 ```
 
 关键组件对应关系：
@@ -37,117 +39,85 @@ flowchart TD
 
 ### 目录结构
 
-MiniHarness 项目的完整目录结构：
+MiniHarness 项目的目录结构如下，各包的 `__init__.py` 从略：
 
-```mermaid
-graph TD
-    A["harness_engineering_guide/"]
-
-    A --> B["lab/"]
-
-    B --> B1["<b>pyproject.toml</b><br/>项目配置"]
-    B --> B2["<b>README.md</b><br/>项目说明"]
-
-    B --> B3["<b>mini_harness/</b><br/>主包"]
-
-    B3 --> B3a["__init__.py"]
-    B3 --> B3b["application.py"]
-
-    B3 --> C1["<b>core/</b><br/>核心模块第2章"]
-    C1 --> C1a["__init__.py"]
-    C1 --> C1b["message.py"]
-    C1 --> C1c["tool.py"]
-    C1 --> C1d["agent.py"]
-    C1 --> C1e["event.py"]
-
-    B3 --> C2["<b>runtime/</b><br/>运行时模块第4章"]
-    C2 --> C2a["__init__.py"]
-    C2 --> C2b["engine.py"]
-    C2 --> C2c["models.py"]
-    C2 --> C2d["events.py"]
-    C2 --> C2e["checkpoint.py"]
-
-    B3 --> C3["<b>tools/</b><br/>工具层第5章"]
-    C3 --> C3a["__init__.py"]
-    C3 --> C3b["registry.py"]
-    C3 --> C3c["builtin.py"]
-
-    B3 --> C4["<b>memory/</b><br/>记忆层第6章"]
-    C4 --> C4a["__init__.py"]
-    C4 --> C4b["storage.py"]
-    C4 --> C4c["context.py"]
-    C4 --> C4d["consolidation.py"]
-
-    B3 --> C5["<b>models/</b><br/>模型层第7章"]
-    C5 --> C5a["__init__.py"]
-    C5 --> C5b["provider.py"]
-    C5 --> C5c["parser.py"]
-    C5 --> C5d["quality.py"]
-
-    B3 --> C6["<b>orchestration/</b><br/>编排层第8章"]
-    C6 --> C6a["__init__.py"]
-    C6 --> C6b["engine.py"]
-    C6 --> C6c["planner.py"]
-
-    B3 --> C7["<b>mcp/</b><br/>MCP集成第9章"]
-    C7 --> C7a["__init__.py"]
-    C7 --> C7b["client.py"]
-    C7 --> C7c["transports.py"]
-    C7 --> C7d["auth.py"]
-    C7 --> C7e["integration.py"]
-
-    B3 --> C8["<b>reliability/</b><br/>可观测性和可靠性第11章"]
-    C8 --> C8a["__init__.py"]
-    C8 --> C8b["tracing.py"]
-    C8 --> C8c["monitoring.py"]
-    C8 --> C8d["logging.py"]
-    C8 --> C8e["resilience.py"]
-    C8 --> C8f["redaction.py"]
-
-    B3 --> C9["<b>security/</b><br/>安全防护第12章"]
-    C9 --> C9a["__init__.py"]
-    C9 --> C9b["permissions.py"]
-    C9 --> C9c["path_validator.py"]
-    C9 --> C9d["guardrails.py"]
-    C9 --> C9e["secure_executor.py"]
-
-    B3 --> C10["<b>utils/</b><br/>工具函数第10章"]
-    C10 --> C10a["__init__.py"]
-    C10 --> C10b["config.py"]
-
-    B --> D["<b>examples/</b><br/>使用示例"]
-    D --> D1["simple_agent.py"]
-    D --> D2["streamable_http_transport.py"]
-
-    B --> E["<b>tests/</b><br/>测试套件第13章"]
-    E --> E1["../conftest.py"]
-    E --> E2["unit/"]
-    E2 --> E2a["test_core.py"]
-    E2 --> E2b["test_tools.py"]
-    E2 --> E2c["test_memory.py"]
-    E2 --> E2d["test_models.py"]
-    E2 --> E2e["test_orchestration.py"]
-    E2 --> E2m["test_planner.py"]
-    E2 --> E2f["test_mcp.py"]
-    E2 --> E2g["test_reliability.py"]
-    E2 --> E2h["test_security.py"]
-    E2 --> E2i["test_checkpoint_store.py"]
-    E2 --> E2j["test_project_configuration.py"]
-    E2 --> E2k["test_render_mermaid.py"]
-    E2 --> E2l["test_verify_artifacts.py"]
-    E --> E3["integration/"]
-    E3 --> E3a["test_runtime.py"]
-    E3 --> E3b["test_application.py"]
-    E3 --> E3c["test_mcp_lifecycle.py"]
-    E3 --> E3d["test_simple_agent.py"]
-    E --> E4["fakes/<br/>测试替身"]
-    E4 --> E4a["mcp_server.py"]
-    E4 --> E4b["mcp_clients.py"]
-
-    style A fill:#e3f2fd
-    style B3 fill:#fff3e0
-    style E fill:#f3e5f5
-    style D fill:#c8e6c9
+```text
+lab/
+├── pyproject.toml                     # 项目配置和依赖
+├── pytest.ini                         # pytest 配置
+├── conftest.py                        # pytest 公共设置
+├── .env.example                       # 环境变量示例
+├── README.md                          # 项目说明
+├── mini_harness/                      # 主包
+│   ├── application.py                 # 组合入口
+│   ├── core/                          # 核心接口，第 2 章
+│   │   ├── agent.py
+│   │   ├── event.py
+│   │   ├── message.py
+│   │   └── tool.py
+│   ├── runtime/                       # 运行时引擎，第 4 章
+│   │   ├── checkpoint.py
+│   │   ├── engine.py
+│   │   ├── events.py
+│   │   └── models.py
+│   ├── tools/                         # 工具层，第 5 章
+│   │   ├── builtin.py
+│   │   └── registry.py
+│   ├── memory/                        # 记忆子系统，第 6 章
+│   │   ├── consolidation.py
+│   │   ├── context.py
+│   │   └── storage.py
+│   ├── models/                        # 模型集成，第 7 章
+│   │   ├── parser.py
+│   │   ├── provider.py
+│   │   └── quality.py
+│   ├── orchestration/                 # 编排引擎，第 8 章
+│   │   ├── engine.py
+│   │   └── planner.py
+│   ├── mcp/                           # MCP 集成，第 9 章
+│   │   ├── auth.py
+│   │   ├── client.py
+│   │   ├── integration.py
+│   │   └── transports.py
+│   ├── reliability/                   # 可靠性与可观测性，第 11 章
+│   │   ├── logging.py
+│   │   ├── monitoring.py
+│   │   ├── redaction.py
+│   │   ├── resilience.py
+│   │   └── tracing.py
+│   ├── security/                      # 安全防护，第 12 章
+│   │   ├── guardrails.py
+│   │   ├── path_validator.py
+│   │   ├── permissions.py
+│   │   └── secure_executor.py
+│   └── utils/                         # 配置工具，第 10 章
+│       └── config.py
+├── examples/                          # 使用示例
+│   ├── simple_agent.py                # 可运行的 Agent
+│   └── streamable_http_transport.py   # MCP 传输示例
+└── tests/                             # 测试，第 13 章
+    ├── fakes/                         # MCP 模拟端
+    │   ├── mcp_clients.py
+    │   └── mcp_server.py
+    ├── integration/                   # 集成测试
+    │   ├── test_application.py
+    │   ├── test_mcp_lifecycle.py
+    │   ├── test_runtime.py
+    │   └── test_simple_agent.py
+    └── unit/                          # 单元测试
+        ├── test_checkpoint_store.py
+        ├── test_core.py
+        ├── test_mcp.py
+        ├── test_memory.py
+        ├── test_models.py
+        ├── test_orchestration.py
+        ├── test_planner.py
+        ├── test_project_configuration.py
+        ├── test_reliability.py
+        ├── test_render_mermaid.py
+        ├── test_security.py
+        ├── test_tools.py
+        └── test_verify_artifacts.py
 ```
 
 ### 核心模块代码索引
@@ -493,32 +463,39 @@ except Exception:
 
 ### 架构总览图
 
-下图概括 MiniHarness 各层的关系：
+下图概括 MiniHarness 各模块的关系。`application.py` 组合工具、MCP、记忆、检查点、安全和重试；`models/` 和 `orchestration/` 不经它组合，由应用按需导入：
 
 ```mermaid
-graph TD
-    A["<b>用户应用层</b>"] --> B["<b>MiniHarness 框架</b>"]
-
-    B --> C["<b>运行时引擎</b><br/>RuntimeEngine<br/>- 智能体循环管理<br/>- 工具调用执行<br/>- 运行时事件流"]
-
-    C --> D["<b>模型</b><br/>Claude / OpenAI 兼容服务"]
-    C --> E["<b>工具层</b><br/>Tools"]
-    C --> F["<b>记忆层</b><br/>Memory"]
-
-    B --> G["<b>基础保障</b>"]
-
-    G --> G1["<b>安全防护</b><br/>security/<br/>权限/路径/护栏"]
-    G --> G2["<b>可观测性</b><br/>reliability/<br/>追踪/指标/日志"]
-    G --> G3["<b>评估</b><br/>tests/<br/>单元/集成"]
-    G --> G4["<b>编排</b><br/>orchestration/<br/>工作流/多智能体"]
-
-    B --> H["<b>外部环境</b><br/>文件系统、模型 API、MCP 服务器"]
-
-    style A fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
-    style B fill:#fff3e0,stroke:#ffb74d,stroke-width:2px
-    style C fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style G fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    style H fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 240}}}%%
+flowchart TB
+    accTitle: MiniHarness 架构总览
+    accDescr: 示例与测试经组合入口 application.py 使用框架。application.py 从功能模块取得记忆上下文、检查点和工具，用 security 检查权限，按 reliability 的配置重试。功能模块访问模型 API、文件系统和 MCP 服务器。
+    U("`**示例与测试**
+    examples/、tests/`") -->|"调用"| A("`**组合入口**
+    application.py`")
+    A -->|"组装上下文<br/>执行工具、登记检查点"| core
+    A -->|"检查权限、重试"| base
+    subgraph core["功能模块"]
+        direction LR
+        RT("`**运行时引擎**
+        runtime/`") ~~~ TL("`**工具层**
+        tools/`") ~~~ MC("`**MCP 集成**
+        mcp/`")
+        ME("`**记忆子系统**
+        memory/`") ~~~ MO("`**模型集成**
+        models/`") ~~~ OR("`**编排引擎**
+        orchestration/`")
+    end
+    subgraph base["基础保障"]
+        direction TB
+        SE("`**安全防护**
+        security/`") ~~~ OB("`**可靠性与可观测性**
+        reliability/`")
+    end
+    core -->|"访问"| EX("`**外部环境**
+    文件系统、模型 API、MCP 服务器`")
+    class A bluekey
+    classDef bluekey fill:#D0E2FF,stroke:#0F62FE,color:#161616,stroke-width:2px
 ```
 
 ### 文件到章节的映射

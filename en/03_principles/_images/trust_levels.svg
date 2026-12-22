@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 372" width="720" height="372" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">The six levels of progressive trust</title>
+<desc id="d">Six steps rise from left to right as permissions widen. At level 0, Manual Only, people carry out every operation. At level 1, Approve Always, people approve each step. At level 2, Approve Once, people approve the plan at the start. At level 3, Ask First, people confirm only critical operations. At level 4, Auto with Notification, people read notifications afterward. At level 5, Full Trust, people no longer step in per operation, while audit logs and demotion checks remain.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="372" fill="#FFFFFF"/>
+<rect x="16" y="234" width="112" height="122" rx="4" fill="#FFFFFF" stroke="#A6C8FF"/>
+<text x="72" y="256" text-anchor="middle" font-size="12.5" fill="#525252">Level 0</text>
+<text x="72" y="276" text-anchor="middle" font-size="13.5" font-weight="600">Manual</text>
+<text x="72" y="293" text-anchor="middle" font-size="13.5" font-weight="600">Only</text>
+<text x="72" y="322" text-anchor="middle" font-size="12.5">People do</text>
+<text x="72" y="339" text-anchor="middle" font-size="12.5">the work</text>
+<rect x="132" y="196" width="112" height="160" rx="4" fill="#F8FBFF" stroke="#A6C8FF"/>
+<text x="188" y="218" text-anchor="middle" font-size="12.5" fill="#525252">Level 1</text>
+<text x="188" y="238" text-anchor="middle" font-size="13.5" font-weight="600">Approve</text>
+<text x="188" y="255" text-anchor="middle" font-size="13.5" font-weight="600">Always</text>
+<text x="188" y="322" text-anchor="middle" font-size="12.5">Approve</text>
+<text x="188" y="339" text-anchor="middle" font-size="12.5">every step</text>
+<rect x="248" y="158" width="112" height="198" rx="4" fill="#F2F7FF" stroke="#78A9FF"/>
+<text x="304" y="180" text-anchor="middle" font-size="12.5" fill="#525252">Level 2</text>
+<text x="304" y="200" text-anchor="middle" font-size="13.5" font-weight="600">Approve</text>
+<text x="304" y="217" text-anchor="middle" font-size="13.5" font-weight="600">Once</text>
+<text x="304" y="322" text-anchor="middle" font-size="12.5">Approve the</text>
+<text x="304" y="339" text-anchor="middle" font-size="12.5">plan up front</text>
+<rect x="364" y="120" width="112" height="236" rx="4" fill="#EDF5FF" stroke="#4589FF"/>
+<text x="420" y="142" text-anchor="middle" font-size="12.5" fill="#525252">Level 3</text>
+<text x="420" y="162" text-anchor="middle" font-size="13.5" font-weight="600">Ask First</text>
+<text x="420" y="322" text-anchor="middle" font-size="12.5">Confirm critical</text>
+<text x="420" y="339" text-anchor="middle" font-size="12.5">operations</text>
+<rect x="480" y="82" width="112" height="274" rx="4" fill="#E4EEFF" stroke="#4589FF"/>
+<text x="536" y="104" text-anchor="middle" font-size="12.5" fill="#525252">Level 4</text>
+<text x="536" y="124" text-anchor="middle" font-size="13.5" font-weight="600">Auto with</text>
+<text x="536" y="141" text-anchor="middle" font-size="13.5" font-weight="600">Notification</text>
+<text x="536" y="322" text-anchor="middle" font-size="12.5">Read notices</text>
+<text x="536" y="339" text-anchor="middle" font-size="12.5">afterward</text>
+<rect x="596" y="44" width="112" height="312" rx="4" fill="#D8E6FF" stroke="#0F62FE"/>
+<text x="652" y="66" text-anchor="middle" font-size="12.5" fill="#525252">Level 5</text>
+<text x="652" y="86" text-anchor="middle" font-size="13.5" font-weight="600">Full Trust</text>
+<text x="652" y="322" text-anchor="middle" font-size="12.5">No step-by-step</text>
+<text x="652" y="339" text-anchor="middle" font-size="12.5">role; audit stays</text>
+<path d="M16 222L380 56" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<g transform="rotate(-24.5 190 130)">
+<text x="176" y="130" text-anchor="middle" font-size="13" fill="#525252">Wider permissions, less human involvement</text>
+</g>
+</svg>

@@ -29,34 +29,25 @@ MiniHarness 兼容所有 OpenAI API 格式的 LLM 服务（OpenAI、DeepSeek、�
 
 ## 项目结构
 
-```mermaid
-graph TD
-    A["lab/"]
-
-    A --> B["<b>pyproject.toml</b><br/>项目配置和依赖"]
-    A --> C["<b>.env.example</b><br/>环境变量示例"]
-    A --> D["<b>README.md</b><br/>本文件"]
-
-    A --> E["<b>mini_harness/</b><br/>源代码包"]
-    E --> E0["<b>application.py</b><br/>统一组合入口"]
-    E --> E1["<b>core/</b><br/>核心接口定义第2章"]
-    E --> E2["<b>runtime/</b><br/>运行时引擎与检查点第4章"]
-    E --> E3["<b>tools/</b><br/>工具层第5章"]
-    E --> E4["<b>memory/</b><br/>记忆子系统第6章"]
-    E --> E5["<b>models/</b><br/>模型集成第7章"]
-    E --> E6["<b>orchestration/</b><br/>任务编排第8章"]
-    E --> E7["<b>mcp/</b><br/>MCP集成第9章"]
-    E --> E8["<b>reliability/</b><br/>可靠性与可观测性第11章"]
-    E --> E9["<b>security/</b><br/>安全防护第12章"]
-    E --> E10["<b>utils/</b><br/>工具函数"]
-
-    A --> F["<b>tests/</b><br/>测试套件"]
-    A --> G["<b>examples/</b><br/>使用示例"]
-
-    style A fill:#e3f2fd
-    style E fill:#fff3e0
-    style F fill:#f3e5f5
-    style G fill:#c8e6c9
+```text
+lab/
+├── pyproject.toml       # 项目配置和依赖
+├── .env.example         # 环境变量示例
+├── README.md            # 本文件
+├── mini_harness/        # 源代码包
+│   ├── application.py   # 统一组合入口
+│   ├── core/            # 核心接口定义，第 2 章
+│   ├── runtime/         # 运行时引擎与检查点，第 4 章
+│   ├── tools/           # 工具层，第 5 章
+│   ├── memory/          # 记忆子系统，第 6 章
+│   ├── models/          # 模型集成，第 7 章
+│   ├── orchestration/   # 任务编排，第 8 章
+│   ├── mcp/             # MCP 集成，第 9 章
+│   ├── reliability/     # 可靠性与可观测性，第 11 章
+│   ├── security/        # 安全防护，第 12 章
+│   └── utils/           # 工具函数
+├── tests/               # 测试套件
+└── examples/            # 使用示例
 ```
 
 ## 章节对照

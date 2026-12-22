@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Three-layer reference architecture and its cross-cutting concerns</title>
+<desc id="d">From top to bottom: the access layer, the orchestration layer, and the agent core layer. Upper layers call lower ones, which report back with results and events. In the agent core layer, the runtime engine coordinates the tool layer, the memory system, and model integration and output governance. Security, observability, and storage run vertically through all three layers.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="452" fill="#FFFFFF"/>
+<rect x="8" y="36" width="704" height="62" rx="3" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="24" y="60" font-weight="600">Access layer</text>
+<text x="24" y="82" font-size="13" fill="#525252">CLI, web API, SDK: protocols, authentication, response formatting</text>
+<rect x="8" y="136" width="704" height="62" rx="3" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="24" y="160" font-weight="600">Orchestration layer</text>
+<text x="24" y="182" font-size="13" fill="#525252">Decomposition, coordination, workflows; simple tasks pass through</text>
+<rect x="8" y="236" width="704" height="206" rx="3" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="24" y="260" font-weight="600">Agent core layer</text>
+<path d="M200 99V135" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M300 135V99" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="190" y="122" text-anchor="end" font-size="13" fill="#525252">Call</text>
+<text x="310" y="122" font-size="13" fill="#525252">Results, events</text>
+<path d="M200 199V235" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M300 235V199" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="190" y="222" text-anchor="end" font-size="13" fill="#525252">Call</text>
+<text x="310" y="222" font-size="13" fill="#525252">Results, events</text>
+<g>
+<rect x="126" y="270" width="204" height="48" rx="5" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="228" y="290" text-anchor="middle" font-weight="600">Runtime engine</text>
+<text x="228" y="307.5" text-anchor="middle" font-size="12">Runs the agent loop</text>
+</g>
+<g>
+<rect x="20" y="354" width="132" height="78" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="86" y="382" text-anchor="middle" font-weight="600">Tool layer</text>
+<text x="86" y="397.5" text-anchor="middle" font-size="12">Registration,</text>
+<text x="86" y="413.5" text-anchor="middle" font-size="12">execution, isolation</text>
+</g>
+<g>
+<rect x="162" y="354" width="132" height="78" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="228" y="382" text-anchor="middle" font-weight="600">Memory system</text>
+<text x="228" y="397.5" text-anchor="middle" font-size="12">Working, short-term,</text>
+<text x="228" y="413.5" text-anchor="middle" font-size="12">long-term</text>
+</g>
+<g>
+<rect x="304" y="354" width="174" height="78" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="391" y="374" text-anchor="middle" font-weight="600">Model integration</text>
+<text x="391" y="390" text-anchor="middle" font-weight="600">and output governance</text>
+<text x="391" y="405.5" text-anchor="middle" font-size="12">LLM calls, validation,</text>
+<text x="391" y="421.5" text-anchor="middle" font-size="12">safety filtering</text>
+</g>
+<path d="M228 319V353" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M86 353V340Q86 336 90 336H180Q184 336 184 332V319" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M391 353V340Q391 336 387 336H276Q272 336 272 332V319" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<text x="602" y="18" text-anchor="middle" font-size="13" fill="#525252">Cross-cutting concerns</text>
+<rect x="492" y="28" width="68" height="418" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<g transform="rotate(-90 526 237)">
+<text x="526" y="232" text-anchor="middle" font-weight="600">Security</text>
+<text x="526" y="251" text-anchor="middle" font-size="12.5">permissions, sandbox, audit</text>
+</g>
+<rect x="566" y="28" width="68" height="418" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<g transform="rotate(-90 600 237)">
+<text x="600" y="232" text-anchor="middle" font-weight="600">Observability</text>
+<text x="600" y="251" text-anchor="middle" font-size="12.5">traces, logs, metrics</text>
+</g>
+<rect x="640" y="28" width="68" height="418" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<g transform="rotate(-90 674 237)">
+<text x="674" y="232" text-anchor="middle" font-weight="600">Storage</text>
+<text x="674" y="251" text-anchor="middle" font-size="12.5">memory, state, cache</text>
+</g>
+</svg>

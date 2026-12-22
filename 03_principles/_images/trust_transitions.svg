@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 618" width="720" height="618" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">信任等级的提升和降级机制</title>
+<desc id="d">六个等级自下而上排列。左侧实线为提升，每次升一级，条件是操作数、成功率和运行天数达标且没有严重错误，并由人确认：100 次、99%、7 天；1,000 次、99.5%、30 天；10,000 次、99.9%、90 天；50,000 次、99.99%、180 天；1,000,000 次、99.999%、365 天。右侧虚线为自动降级，任一降级条件触发即降一级；充分信任等级发生安全事件时直接降到事前询问。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FA4D56"/></marker></defs>
+<rect width="720" height="618" fill="#FFFFFF"/>
+<text x="128" y="22" text-anchor="middle" font-weight="600">提升：由人确认</text>
+<text x="128" y="41" text-anchor="middle" font-size="12.5" fill="#525252">操作数、成功率、天数均达标</text>
+<text x="128" y="58" text-anchor="middle" font-size="12.5" fill="#525252">且没有严重错误</text>
+<text x="572" y="22" text-anchor="middle" font-weight="600">降级：自动执行</text>
+<g>
+<rect x="250" y="554" width="212" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="356" y="575" text-anchor="middle" font-weight="600">完全人工操作</text>
+<text x="356" y="592.5" text-anchor="middle" font-size="12.5">Level 0: Manual Only</text>
+</g>
+<g>
+<rect x="250" y="450" width="212" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="356" y="471" text-anchor="middle" font-weight="600">每步审批</text>
+<text x="356" y="488.5" text-anchor="middle" font-size="12.5">Level 1: Approve Always</text>
+</g>
+<g>
+<rect x="250" y="346" width="212" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="356" y="367" text-anchor="middle" font-weight="600">一次性批准</text>
+<text x="356" y="384.5" text-anchor="middle" font-size="12.5">Level 2: Approve Once</text>
+</g>
+<g>
+<rect x="250" y="242" width="212" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="356" y="263" text-anchor="middle" font-weight="600">事前询问</text>
+<text x="356" y="280.5" text-anchor="middle" font-size="12.5">Level 3: Ask First</text>
+</g>
+<g>
+<rect x="250" y="138" width="212" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="356" y="159" text-anchor="middle" font-weight="600">自动+通知</text>
+<text x="356" y="176.5" text-anchor="middle" font-size="12.5">Level 4: Auto with Notification</text>
+</g>
+<g>
+<rect x="250" y="34" width="212" height="50" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="356" y="55" text-anchor="middle" font-weight="600">充分信任</text>
+<text x="356" y="72.5" text-anchor="middle" font-size="12.5">Level 5: Full Trust</text>
+</g>
+<path d="M316 553V501" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M396 501V553" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#r)"/>
+<text x="302" y="532" text-anchor="end" font-size="13">100 次，99%，7 天</text>
+<text x="410" y="532" font-size="13">任一条件触发</text>
+<path d="M316 449V397" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M396 397V449" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#r)"/>
+<text x="302" y="428" text-anchor="end" font-size="13">1,000 次，99.5%，30 天</text>
+<text x="410" y="428" font-size="13">任一条件触发</text>
+<path d="M316 345V293" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M396 293V345" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#r)"/>
+<text x="302" y="324" text-anchor="end" font-size="13">10,000 次，99.9%，90 天</text>
+<text x="410" y="324" font-size="13">任一条件触发</text>
+<path d="M316 241V189" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M396 189V241" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#r)"/>
+<text x="302" y="220" text-anchor="end" font-size="13">50,000 次，99.99%，180 天</text>
+<text x="410" y="220" font-size="13">任一条件触发</text>
+<path d="M316 137V85" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M396 85V137" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#r)"/>
+<text x="302" y="116" text-anchor="end" font-size="13">1,000,000 次，99.999%，365 天</text>
+<text x="410" y="116" font-size="13">错误或投诉达到阈值</text>
+<path d="M463 59H648Q652 59 652 63V263Q652 267 648 267H463" fill="none" stroke="#FA4D56" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#r)"/>
+<rect x="596" y="143" width="112" height="40" fill="#FFFFFF"/>
+<text x="652" y="161" text-anchor="middle" font-size="13">安全事件</text>
+<text x="652" y="179" text-anchor="middle" font-size="13">直接降两级</text>
+<rect x="520" y="406" width="192" height="130" rx="3" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="616" y="426" text-anchor="middle" font-size="13" fill="#525252">降级条件</text>
+<text x="616" y="450" text-anchor="middle" font-size="13">1 次严重错误</text>
+<text x="616" y="471" text-anchor="middle" font-size="13">24 小时内 3 次普通错误</text>
+<text x="616" y="492" text-anchor="middle" font-size="13">累计 5 次用户投诉</text>
+<text x="616" y="513" text-anchor="middle" font-size="13">1 次安全事件</text>
+</svg>

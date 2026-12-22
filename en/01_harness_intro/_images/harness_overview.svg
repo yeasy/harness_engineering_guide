@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">The five core subsystems and two cross-cutting layers of a harness</title>
+<desc id="d">The runtime engine sits at the center and interacts with the tool layer, model integration and output governance, the memory subsystem, and the orchestration engine. The tool layer connects to the external environment, and model integration and output governance connects to the LLM. The security and observability layers span every subsystem.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker><marker id="as" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10 0L0 5L10 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="480" fill="#FFFFFF"/>
+<rect x="138" y="10" width="444" height="460" rx="3" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="360" y="32" text-anchor="middle" font-weight="600">Harness</text>
+<text x="360" y="54" text-anchor="middle" font-size="13" fill="#525252">Five core subsystems</text>
+<g>
+<rect x="150" y="68" width="202" height="76" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="251" y="95" text-anchor="middle" font-weight="600">2. Tool layer</text>
+<text x="251" y="110.5" text-anchor="middle" font-size="12">Registration, discovery,</text>
+<text x="251" y="126.5" text-anchor="middle" font-size="12">execution, permissions</text>
+</g>
+<g>
+<rect x="368" y="68" width="202" height="76" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="469" y="87" text-anchor="middle" font-weight="600">4. Model integration</text>
+<text x="469" y="103" text-anchor="middle" font-weight="600">and output governance</text>
+<text x="469" y="118.5" text-anchor="middle" font-size="12">Abstraction, validation,</text>
+<text x="469" y="134.5" text-anchor="middle" font-size="12">hallucination detection</text>
+</g>
+<g>
+<rect x="150" y="178" width="420" height="58" rx="5" fill="#D0E2FF" stroke="#0F62FE" stroke-width="2"/>
+<text x="360" y="203" text-anchor="middle" font-weight="600">1. Runtime engine</text>
+<text x="360" y="220.5" text-anchor="middle" font-size="12">Agent loop, state management, stream processing</text>
+</g>
+<g>
+<rect x="150" y="270" width="202" height="76" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="251" y="297" text-anchor="middle" font-weight="600">3. Memory subsystem</text>
+<text x="251" y="312.5" text-anchor="middle" font-size="12">Working, short-term, and</text>
+<text x="251" y="328.5" text-anchor="middle" font-size="12">long-term memory</text>
+</g>
+<g>
+<rect x="368" y="270" width="202" height="76" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="469" y="297" text-anchor="middle" font-weight="600">5. Orchestration engine</text>
+<text x="469" y="312.5" text-anchor="middle" font-size="12">Workflows, multiple agents,</text>
+<text x="469" y="328.5" text-anchor="middle" font-size="12">dependency management</text>
+</g>
+<path d="M251 145V177" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M251 237V269" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M469 145V177" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M469 237V269" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<g>
+<rect x="4" y="69" width="98" height="74" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="53" y="87.75" text-anchor="middle" font-size="13" font-weight="600">External</text>
+<text x="53" y="103.25" text-anchor="middle" font-size="13" font-weight="600">environment</text>
+<text x="53" y="118.25" text-anchor="middle" font-size="12">APIs, files,</text>
+<text x="53" y="133.75" text-anchor="middle" font-size="12">databases</text>
+</g>
+<g>
+<rect x="618" y="69" width="98" height="74" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="667" y="87.75" text-anchor="middle" font-weight="600">LLM</text>
+<text x="667" y="102.75" text-anchor="middle" font-size="12">reasoning,</text>
+<text x="667" y="118.25" text-anchor="middle" font-size="12">decisions,</text>
+<text x="667" y="133.75" text-anchor="middle" font-size="12">generation</text>
+</g>
+<path d="M103 106H149" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M571 106H617" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-start="url(#as)" marker-end="url(#a)"/>
+<path d="M138 360H582" fill="none" stroke="#DDE1E6" stroke-width="1.2"/>
+<text x="360" y="380" text-anchor="middle" font-size="13" fill="#525252">Two cross-cutting layers: span every subsystem</text>
+<g>
+<rect x="150" y="392" width="202" height="64" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="251" y="413" text-anchor="middle" font-weight="600">6. Security layer</text>
+<text x="251" y="428.5" text-anchor="middle" font-size="12">Permission management,</text>
+<text x="251" y="444.5" text-anchor="middle" font-size="12">sandbox, injection prevention</text>
+</g>
+<g>
+<rect x="368" y="392" width="202" height="64" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="469" y="420" text-anchor="middle" font-weight="600">7. Observability layer</text>
+<text x="469" y="437.5" text-anchor="middle" font-size="12">Logs, traces, metrics</text>
+</g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="t d" font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14" fill="#161616">
+<title id="t">约束实现模式的安全性和灵活性权衡</title>
+<desc id="d">示意图，横轴为灵活性，纵轴为安全性。白名单模式最安全也最严格，未列出的操作一律拒绝。黑名单模式较灵活，漏列的操作会直接放行，安全性最低。规则引擎模式最灵活，按上下文判断，安全性由规则控制，介于两者之间。</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="380" fill="#FFFFFF"/>
+<path d="M58 330H704" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M58 330V16" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="381" y="364" text-anchor="middle" font-weight="600">灵活性</text>
+<text x="66" y="350" font-size="13" fill="#525252">低</text>
+<text x="700" y="350" text-anchor="end" font-size="13" fill="#525252">高</text>
+<text x="28" y="158" text-anchor="middle" font-weight="600">安</text>
+<text x="28" y="178" text-anchor="middle" font-weight="600">全</text>
+<text x="28" y="198" text-anchor="middle" font-weight="600">性</text>
+<text x="44" y="322" text-anchor="middle" font-size="13" fill="#525252">低</text>
+<text x="44" y="34" text-anchor="middle" font-size="13" fill="#525252">高</text>
+<g>
+<rect x="76" y="30" width="204" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="178" y="57" text-anchor="middle" font-weight="600">白名单模式</text>
+<text x="178" y="74.5" text-anchor="middle" font-size="13">只放行列出的操作</text>
+<text x="178" y="92.5" text-anchor="middle" font-size="13">未列出的一律拒绝</text>
+</g>
+<g>
+<rect x="274" y="236" width="204" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="376" y="263" text-anchor="middle" font-weight="600">黑名单模式</text>
+<text x="376" y="280.5" text-anchor="middle" font-size="13">只拦截列出的操作</text>
+<text x="376" y="298.5" text-anchor="middle" font-size="13">漏列的直接放行</text>
+</g>
+<g>
+<rect x="486" y="112" width="204" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="588" y="139" text-anchor="middle" font-weight="600">规则引擎模式</text>
+<text x="588" y="156.5" text-anchor="middle" font-size="13">按上下文逐条判断</text>
+<text x="588" y="174.5" text-anchor="middle" font-size="13">安全性由规则控制</text>
+</g>
+</svg>

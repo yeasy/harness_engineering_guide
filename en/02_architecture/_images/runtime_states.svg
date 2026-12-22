@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 476" width="720" height="476" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Runtime engine state machine and execution loop</title>
+<desc id="d">After it is created or restored, the agent moves through Initializing and ReadyToExecute to Executing. Executing contains a six-step loop: perception, reasoning, decision, execution, learning, and a termination check; when the check says continue, the loop returns to perception. Executing can pause and resume. When the task completes, fails, or reaches a limit, the state becomes Completed, then Finalizing, which releases resources and saves the final state, and finally Stopped.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="476" fill="#FFFFFF"/>
+<circle cx="24" cy="38" r="7" fill="#525252"/>
+<path d="M32 38H135" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="84" y="28" text-anchor="middle" font-size="12.5" fill="#525252">Create/restore</text>
+<g>
+<rect x="136" y="12" width="136" height="52" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="204" y="43" text-anchor="middle" font-weight="600">Initializing</text>
+</g>
+<path d="M273 38H311" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<g>
+<rect x="312" y="12" width="136" height="52" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="380" y="43" text-anchor="middle" font-weight="600">ReadyToExecute</text>
+</g>
+<path d="M380 65V101" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<rect x="12" y="102" width="530" height="246" rx="3" fill="#F7F8FA" stroke="#DDE1E6"/>
+<text x="28" y="124" font-size="13" fill="#525252">Executing: six steps per iteration</text>
+<g>
+<rect x="24" y="140" width="146" height="58" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="97" y="165" text-anchor="middle" font-weight="600">Perception</text>
+<text x="97" y="182.5" text-anchor="middle" font-size="12">memories and context</text>
+</g>
+<g>
+<rect x="204" y="140" width="146" height="58" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="277" y="165" text-anchor="middle" font-weight="600">Reasoning</text>
+<text x="277" y="182.5" text-anchor="middle" font-size="12">call the LLM</text>
+</g>
+<g>
+<rect x="384" y="140" width="146" height="58" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="457" y="165" text-anchor="middle" font-weight="600">Decision</text>
+<text x="457" y="182.5" text-anchor="middle" font-size="12">extract tool calls</text>
+</g>
+<g>
+<rect x="384" y="272" width="146" height="58" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="457" y="297" text-anchor="middle" font-weight="600">Execution</text>
+<text x="457" y="314.5" text-anchor="middle" font-size="12">run the tools</text>
+</g>
+<g>
+<rect x="204" y="272" width="146" height="58" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="277" y="297" text-anchor="middle" font-weight="600">Learning</text>
+<text x="277" y="314.5" text-anchor="middle" font-size="12">update state, memory</text>
+</g>
+<g>
+<rect x="24" y="272" width="146" height="58" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="97" y="297" text-anchor="middle" font-weight="600">Termination check</text>
+<text x="97" y="314.5" text-anchor="middle" font-size="12">continue or finish</text>
+</g>
+<path d="M171 169H203" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M203 301H171" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M351 169H383" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M383 301H351" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M457 199V271" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M97 271V199" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="107" y="240" font-size="13" fill="#525252">Continue</text>
+<g>
+<rect x="600" y="199" width="108" height="52" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="654" y="230" text-anchor="middle" font-weight="600">Paused</text>
+</g>
+<path d="M543 213H599" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="571" y="205" text-anchor="middle" font-size="13" fill="#525252">Pause</text>
+<path d="M599 237H543" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="571" y="255" text-anchor="middle" font-size="13" fill="#525252">Resume</text>
+<path d="M97 349V409" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="107" y="384" font-size="13" fill="#525252">Task complete, failed, or limit reached</text>
+<g>
+<rect x="28" y="410" width="142" height="52" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="99" y="441" text-anchor="middle" font-weight="600">Completed</text>
+</g>
+<path d="M171 436H211" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<g>
+<rect x="212" y="410" width="212" height="52" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="318" y="432" text-anchor="middle" font-weight="600">Finalizing</text>
+<text x="318" y="449.5" text-anchor="middle" font-size="12">release resources, save final state</text>
+</g>
+<path d="M425 436H465" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<g>
+<rect x="466" y="410" width="120" height="52" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="526" y="441" text-anchor="middle" font-weight="600">Stopped</text>
+</g>
+<path d="M587 436H635" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<circle cx="645" cy="436" r="8" fill="#FFFFFF" stroke="#525252" stroke-width="1.5"/><circle cx="645" cy="436" r="4" fill="#525252"/>
+</svg>

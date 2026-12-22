@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" role="img" aria-labelledby="t d" font-family="Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#161616">
+<title id="t">Security and flexibility trade-offs across constraint implementation patterns</title>
+<desc id="d">Schematic, with flexibility on the horizontal axis and security on the vertical axis. An allowlist is the most secure and most restrictive: anything unlisted is rejected. A denylist is more flexible but allows anything it fails to list, so it is the least secure. A rule engine is the most flexible, decides by context, and is only as secure as its rules, which places it in between.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8D8D8D"/></marker></defs>
+<rect width="720" height="380" fill="#FFFFFF"/>
+<path d="M58 330H704" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<path d="M58 330V16" fill="none" stroke="#8D8D8D" stroke-width="1.2" marker-end="url(#a)"/>
+<text x="381" y="364" text-anchor="middle" font-weight="600">Flexibility</text>
+<text x="66" y="350" font-size="13" fill="#525252">Low</text>
+<text x="700" y="350" text-anchor="end" font-size="13" fill="#525252">High</text>
+<g transform="rotate(-90 28 173)">
+<text x="28" y="173" text-anchor="middle" font-weight="600">Security</text>
+</g>
+<text x="52" y="322" text-anchor="end" font-size="13" fill="#525252">Low</text>
+<text x="52" y="34" text-anchor="end" font-size="13" fill="#525252">High</text>
+<g>
+<rect x="76" y="30" width="204" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="178" y="57" text-anchor="middle" font-weight="600">Allowlist</text>
+<text x="178" y="74.5" text-anchor="middle" font-size="13">Allows only listed operations</text>
+<text x="178" y="92.5" text-anchor="middle" font-size="13">Rejects everything else</text>
+</g>
+<g>
+<rect x="274" y="236" width="204" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="376" y="263" text-anchor="middle" font-weight="600">Denylist</text>
+<text x="376" y="280.5" text-anchor="middle" font-size="13">Blocks only listed operations</text>
+<text x="376" y="298.5" text-anchor="middle" font-size="13">Allows anything it missed</text>
+</g>
+<g>
+<rect x="486" y="112" width="204" height="80" rx="5" fill="#FFFFFF" stroke="#A8A8A8"/>
+<text x="588" y="139" text-anchor="middle" font-weight="600">Rule engine</text>
+<text x="588" y="156.5" text-anchor="middle" font-size="13">Decides by context</text>
+<text x="588" y="174.5" text-anchor="middle" font-size="13">Only as secure as its rules</text>
+</g>
+</svg>
