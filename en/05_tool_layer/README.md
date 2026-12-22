@@ -56,15 +56,24 @@ By the end of this chapter, you should understand:
 A skill tells the agent how to carry out a type of task. Tools still perform the actual operations.
 
 ```mermaid
-graph TD
-    A["User instructions"] --> B["<b>Skills (high-level instructions)</b><br/>Defined in Markdown<br/>SKILL.md files<br/>Explain how to combine tools"]
-    B --> C["<b>Tools (low-level capabilities)</b><br/>Abstract interface<br/>Single responsibility<br/>Managed by the system"]
-    C --> D["<b>Underlying systems</b><br/>bash/fs/network<br/>Implement the capabilities"]
-
-    style A fill:#f5e8f4,stroke:#a44a90,stroke-width:2px,color:#000000
-    style B fill:#e8f4f8,stroke:#4a90a4,stroke-width:2px,color:#000000
-    style C fill:#e8f4f8,stroke:#4a90a4,stroke-width:2px,color:#000000
-    style D fill:#f5e8f4,stroke:#a44a90,stroke-width:2px,color:#000000
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 240}}}%%
+flowchart TB
+    accTitle: How skills and tools relate
+    accDescr: The agent receives user instructions, reads the skill that explains how to combine tools, and then calls the tools. Tools operate on underlying systems such as bash, the file system, and the network through a uniform interface and return results to the agent.
+    U("`**User instructions**`")
+    S("`**Skills**
+    SKILL.md, how to combine tools`")
+    A("`**Agent**
+    decides the next action`")
+    T("`**Tools**
+    uniform interface, one responsibility`")
+    B("`**Underlying systems**
+    bash, file system, network`")
+    U -->|"Assign a task"| A
+    S -->|"Give the method"| A
+    A -->|"Call"| T
+    T -->|"Return results"| A
+    T -->|"Operate on"| B
 ```
 
 ## Design Decisions at a Glance

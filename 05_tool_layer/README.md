@@ -56,15 +56,24 @@
 技能告诉智能体怎样完成一类任务，实际操作仍由工具执行：
 
 ```mermaid
-graph TD
-    A["使用者指令"] --> B["<b>Skills(高级指令)</b><br/>Markdown 格式定义<br/>SKILL.md 文件<br/>说明如何组合使用工具"]
-    B --> C["<b>Tools(底层能力)</b><br/>抽象接口<br/>单一职责<br/>由系统管理"]
-    C --> D["<b>底层系统</b><br/>bash/fs/network<br/>实际能力实现"]
-
-    style A fill:#f5e8f4,stroke:#a44a90,stroke-width:2px,color:#000000
-    style B fill:#e8f4f8,stroke:#4a90a4,stroke-width:2px,color:#000000
-    style C fill:#e8f4f8,stroke:#4a90a4,stroke-width:2px,color:#000000
-    style D fill:#f5e8f4,stroke:#a44a90,stroke-width:2px,color:#000000
+%%{init: {"theme": "base", "themeVariables": {"fontSize": "14px", "primaryColor": "#FFFFFF", "primaryBorderColor": "#A8A8A8", "primaryTextColor": "#161616", "lineColor": "#8D8D8D", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F7F8FA", "clusterBorder": "#DDE1E6", "titleColor": "#525252"}, "flowchart": {"curve": "basis", "nodeSpacing": 36, "rankSpacing": 46, "padding": 14, "wrappingWidth": 200}}}%%
+flowchart TB
+    accTitle: 技能与工具的关系
+    accDescr: 智能体接收用户指令，读取技能中关于怎样组合工具的说明，然后调用工具。工具通过统一接口操作 bash、文件系统和网络等底层系统，并把结果返回给智能体。
+    U("`**用户指令**`")
+    S("`**技能 Skills**
+    SKILL.md，怎样组合工具`")
+    A("`**智能体**
+    决定下一步行动`")
+    T("`**工具 Tools**
+    统一接口，单一职责`")
+    B("`**底层系统**
+    bash、文件系统、网络`")
+    U -->|"提出任务"| A
+    S -->|"提供做法"| A
+    A -->|"调用"| T
+    T -->|"返回结果"| A
+    T -->|"操作"| B
 ```
 
 ## 设计决策速查

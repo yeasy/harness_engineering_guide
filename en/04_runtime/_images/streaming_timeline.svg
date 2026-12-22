@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="454" viewBox="0 0 720 454" id="streaming_timeline" role="img" aria-labelledby="streaming_timeline-title streaming_timeline-desc">
+  <title id="streaming_timeline-title">Batch and streaming timelines (illustrative)</title>
+  <desc id="streaming_timeline-desc">The horizontal axis is time and is illustrative only. Batch processing shows text and runs tools only after the whole response is generated. Streaming forwards text immediately. Tool argument deltas are only accumulated. When the content block ends and the arguments are complete, read-only tool A runs at once and overlaps further generation. Tool B writes, so it waits until the response ends normally. Both approaches need all tool results before the next round of inference, and streaming gets there earlier because of the overlap.</desc>
+  <style>
+    #streaming_timeline { max-width: 100%; height: auto }
+    #streaming_timeline text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #streaming_timeline .c { text-anchor: middle }
+    #streaming_timeline .r { text-anchor: end }
+    #streaming_timeline .s { font-size: 13px }
+    #streaming_timeline .g { font-size: 12px; fill: #525252 }
+    #streaming_timeline .t { font-weight: bold }
+    #streaming_timeline .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #streaming_timeline .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #streaming_timeline .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #streaming_timeline .b { fill: #EDF5FF; stroke: #4589FF }
+    #streaming_timeline .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #streaming_timeline .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #streaming_timeline .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #streaming_timeline .d { stroke-dasharray: 4 3 }
+    #streaming_timeline .er { stroke: #FA4D56 }
+    #streaming_timeline .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="streaming_timeline-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="streaming_timeline-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="streaming_timeline-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="454" fill="#FFFFFF"/>
+  <rect class="p" x="8" y="8" width="704" height="170" rx="6"/>
+  <text class="t" x="20" y="30">Batch: wait for the whole response</text>
+  <text class="r s" x="100" y="65">Generation</text>
+  <rect class="n" x="113" y="45" width="102" height="30" rx="4"/>
+  <text class="c s" x="164" y="65">Text</text>
+  <rect class="n" x="217" y="45" width="102" height="30" rx="4"/>
+  <text class="c s" x="268" y="65">Tool A args</text>
+  <rect class="n" x="321" y="45" width="102" height="30" rx="4"/>
+  <text class="c s" x="372" y="65">Tool B args</text>
+  <rect class="m" x="617" y="45" width="88" height="30" rx="4"/>
+  <text class="c s" x="661" y="65">Next round</text>
+  <text class="r s" x="100" y="107">User sees</text>
+  <rect class="n d" x="113" y="87" width="310" height="30" rx="4"/>
+  <text class="c s" x="268" y="107">Nothing yet</text>
+  <rect class="n" x="425" y="87" width="86" height="30" rx="4"/>
+  <text class="c s" x="468" y="107">Text</text>
+  <text class="r s" x="100" y="149">Tools</text>
+  <rect class="n" x="425" y="129" width="94" height="30" rx="4"/>
+  <text class="c s" x="472" y="149">A, read-only</text>
+  <rect class="n" x="521" y="129" width="94" height="30" rx="4"/>
+  <text class="c s" x="568" y="149">B, write</text>
+  <rect class="p" x="8" y="190" width="704" height="212" rx="6"/>
+  <text class="t" x="20" y="212">Streaming: process as it arrives</text>
+  <text class="r s" x="100" y="247">Generation</text>
+  <rect class="n" x="113" y="227" width="102" height="30" rx="4"/>
+  <text class="c s" x="164" y="247">Text</text>
+  <rect class="n" x="217" y="227" width="102" height="30" rx="4"/>
+  <text class="c s" x="268" y="247">Tool A args</text>
+  <rect class="n" x="321" y="227" width="102" height="30" rx="4"/>
+  <text class="c s" x="372" y="247">Tool B args</text>
+  <rect class="m" x="521" y="227" width="88" height="30" rx="4"/>
+  <text class="c s" x="565" y="247">Next round</text>
+  <text class="r s" x="100" y="289">User sees</text>
+  <rect class="n" x="113" y="269" width="102" height="30" rx="4"/>
+  <text class="c s" x="164" y="289">Text at once</text>
+  <text class="r s" x="100" y="331">Tools</text>
+  <rect class="n d" x="217" y="311" width="102" height="30" rx="4"/>
+  <text class="c s" x="268" y="331">Accumulate</text>
+  <rect class="b" x="321" y="311" width="94" height="30" rx="4"/>
+  <text class="c s" x="368" y="331">A runs early</text>
+  <rect class="n" x="425" y="311" width="94" height="30" rx="4"/>
+  <text class="c s" x="472" y="331">B, write</text>
+  <path class="e d" d="M320 258L320 310" marker-end="url(#streaming_timeline-a)"/>
+  <path class="e d" d="M424 258L424 310" marker-end="url(#streaming_timeline-a)"/>
+  <text class="c g" x="320" y="361">Tool A args</text>
+  <text class="c g" x="320" y="377">complete</text>
+  <text class="c g" x="424" y="361">Response</text>
+  <text class="c g" x="424" y="377">ends normally</text>
+  <path class="e" d="M520 432L616 432" marker-start="url(#streaming_timeline-a)" marker-end="url(#streaming_timeline-a)"/>
+  <rect x="548" y="422.5" width="40" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="568" y="436.5">Saved</text>
+  <path class="e d" d="M520 258L520 310"/>
+  <path class="e d" d="M520 342L520 442"/>
+  <path class="e d" d="M616 77L616 442"/>
+  <text class="g" x="20" y="437">Time runs left to right; lengths are illustrative</text>
+</svg>

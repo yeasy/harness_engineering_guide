@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="236" viewBox="0 0 720 236" id="token_budget" role="img" aria-labelledby="token_budget-title token_budget-desc">
+  <title id="token_budget-title">200,000 token 上下文窗口的预算分配（示例）</title>
+  <desc id="token_budget-desc">按比例绘制。输入约占 57,500：消息历史约 50,000，工具 Schema 约 5,000，用户输入约 2,000，系统提示词约 500。可用预留约 142,500：推理预留 100,000，实际可用约 42,500。</desc>
+  <style>
+    #token_budget { max-width: 100%; height: auto }
+    #token_budget text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #token_budget .c { text-anchor: middle }
+    #token_budget .r { text-anchor: end }
+    #token_budget .s { font-size: 13px }
+    #token_budget .g { font-size: 12px; fill: #525252 }
+    #token_budget .t { font-weight: bold }
+    #token_budget .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #token_budget .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #token_budget .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #token_budget .b { fill: #EDF5FF; stroke: #4589FF }
+    #token_budget .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #token_budget .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #token_budget .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #token_budget .d { stroke-dasharray: 4 3 }
+    #token_budget .er { stroke: #FA4D56 }
+    #token_budget .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="token_budget-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="token_budget-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="token_budget-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="236" fill="#FFFFFF"/>
+  <text class="g" x="20" y="24">总预算 200,000 token（示例，按比例绘制）</text>
+  <path class="e" d="M21 70V62H214.5V70"/>
+  <text class="c t" x="117.75" y="54">输入 ~57,500</text>
+  <path class="e" d="M216.5 70V62H699V70"/>
+  <text class="c t" x="457.75" y="54">可用预留 ~142,500</text>
+  <rect x="20.00" y="78" width="1.70" height="64" fill="#6F6F6F"/>
+  <rect x="21.70" y="78" width="6.80" height="64" fill="#A8A8A8"/>
+  <rect x="28.50" y="78" width="17.00" height="64" fill="#C6C6C6"/>
+  <rect class="m" x="45.5" y="78" width="170" height="64" rx="0"/>
+  <text class="c t" x="130.5" y="105.5">消息历史</text>
+  <text class="c" x="130.5" y="124.5">~50,000</text>
+  <rect class="b" x="215.5" y="78" width="340" height="64" rx="0"/>
+  <text class="c t" x="385.5" y="105.5">推理预留</text>
+  <text class="c" x="385.5" y="124.5">100,000</text>
+  <rect class="b" x="555.5" y="78" width="144.5" height="64" rx="0"/>
+  <text class="c t" x="627.75" y="105.5">实际可用</text>
+  <text class="c" x="627.75" y="124.5">~42,500</text>
+  <path class="e" d="M20.85 142V216H52"/>
+  <text class="s" x="58" y="221">系统提示词 ~500</text>
+  <path class="e" d="M25.10 142V194H52"/>
+  <text class="s" x="58" y="199">用户输入 ~2,000</text>
+  <path class="e" d="M37.00 142V172H52"/>
+  <text class="s" x="58" y="177">工具 Schema ~5,000</text>
+</svg>

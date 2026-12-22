@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="684" viewBox="0 0 720 684" id="event_stream" role="img" aria-labelledby="event_stream-title event_stream-desc">
+  <title id="event_stream-title">一次智能体运行的事件序列</title>
+  <desc id="event_stream-desc">运行以 agent_start 开始。每一轮从 turn_start 开始，响应流中，文本块依次产生 content_block_start、若干 text_delta 和 content_block_end，工具调用依次产生 tool_use_start、若干 tool_input_delta 和 tool_use_end，随后是 message_end。有工具调用时，先为每个工具产生 tool_result，再以 turn_end 结束本轮并进入下一轮；没有工具调用时，在 turn_end 后以 agent_end 结束。出错、回复不完整或达到轮数上限时，产生 error 事件。</desc>
+  <style>
+    #event_stream { max-width: 100%; height: auto }
+    #event_stream text { font: 14px PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif; fill: #161616 }
+    #event_stream .c { text-anchor: middle }
+    #event_stream .r { text-anchor: end }
+    #event_stream .s { font-size: 13px }
+    #event_stream .g { font-size: 12px; fill: #525252 }
+    #event_stream .t { font-weight: bold }
+    #event_stream .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #event_stream .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #event_stream .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #event_stream .b { fill: #EDF5FF; stroke: #4589FF }
+    #event_stream .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #event_stream .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #event_stream .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #event_stream .d { stroke-dasharray: 4 3 }
+    #event_stream .er { stroke: #FA4D56 }
+    #event_stream .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="event_stream-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="event_stream-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="event_stream-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="684" fill="#FFFFFF"/>
+  <rect class="n" x="225" y="11" width="230" height="46" rx="5"/>
+  <text class="c t" x="340" y="30.5">agent_start</text>
+  <text class="c g" x="340" y="47.5">user_input_length</text>
+  <rect class="p" x="20" y="86" width="640" height="480" rx="6"/>
+  <text class="t" x="34" y="110">一轮（turn）</text>
+  <path class="e" d="M340 57L340 106" marker-end="url(#event_stream-a)"/>
+  <rect class="n" x="225" y="107" width="230" height="46" rx="5"/>
+  <text class="c t" x="340" y="126.5">turn_start</text>
+  <text class="c g" x="340" y="143.5">turn_number, context_tokens</text>
+  <path class="e" d="M340 153L340 182" marker-end="url(#event_stream-a)"/>
+  <rect x="32" y="183" width="616" height="166" rx="6" fill="#FFFFFF" stroke="#DDE1E6"/>
+  <text class="g" x="44" y="204">响应流</text>
+  <text class="s" x="44" y="245">文本块</text>
+  <rect class="n" x="112" y="217" width="152" height="46" rx="5"/>
+  <text class="c t" x="188" y="236.5">content_block_start</text>
+  <text class="c g" x="188" y="253.5">block_id, block_type</text>
+  <rect class="n" x="285" y="217" width="152" height="46" rx="5"/>
+  <text class="c t" x="361" y="236.5">text_delta × n</text>
+  <text class="c g" x="361" y="253.5">block_id, text</text>
+  <rect class="n" x="458" y="217" width="178" height="46" rx="5"/>
+  <text class="c t" x="547" y="236.5">content_block_end</text>
+  <text class="c g" x="547" y="253.5">block_id</text>
+  <path class="e" d="M264 240L284 240" marker-end="url(#event_stream-a)"/>
+  <path class="e" d="M437 240L457 240" marker-end="url(#event_stream-a)"/>
+  <text class="s" x="44" y="313">工具调用</text>
+  <rect class="n" x="112" y="285" width="152" height="46" rx="5"/>
+  <text class="c t" x="188" y="304.5">tool_use_start</text>
+  <text class="c g" x="188" y="321.5">tool_use_id, tool_name</text>
+  <rect class="n" x="285" y="285" width="152" height="46" rx="5"/>
+  <text class="c t" x="361" y="304.5">tool_input_delta × n</text>
+  <text class="c g" x="361" y="321.5">tool_use_id, json_delta</text>
+  <rect class="n" x="458" y="285" width="178" height="46" rx="5"/>
+  <text class="c t" x="547" y="304.5">tool_use_end</text>
+  <text class="c g" x="547" y="321.5">tool_use_id, tool_name, input</text>
+  <path class="e" d="M264 308L284 308" marker-end="url(#event_stream-a)"/>
+  <path class="e" d="M437 308L457 308" marker-end="url(#event_stream-a)"/>
+  <path class="e" d="M340 349L340 378" marker-end="url(#event_stream-a)"/>
+  <rect class="n" x="215" y="379" width="250" height="46" rx="5"/>
+  <text class="c t" x="340" y="398.5">message_end</text>
+  <text class="c g" x="340" y="415.5">message_id, content, stop_reason</text>
+  <path class="e" d="M340 425L340 446" marker-end="url(#event_stream-a)"/>
+  <rect class="n d" x="215" y="447" width="250" height="46" rx="5"/>
+  <text class="c t" x="340" y="466.5">tool_result × n</text>
+  <text class="c g" x="340" y="483.5">tool_use_id, is_error, content_length</text>
+  <text class="g" x="476" y="475">仅在有工具调用时产生</text>
+  <path class="e" d="M340 493L340 514" marker-end="url(#event_stream-a)"/>
+  <rect class="n" x="225" y="515" width="230" height="46" rx="5"/>
+  <text class="c t" x="340" y="534.5">turn_end</text>
+  <text class="c g" x="340" y="551.5">turn_number, has_tool_calls</text>
+  <path class="e" d="M455 538L678 538Q684 538 684 532L684 136Q684 130 678 130L456 130" marker-end="url(#event_stream-a)"/>
+  <rect x="484.5" y="528.5" width="151" height="19" fill="#F7F8FA"/>
+  <text class="c s" x="560" y="542.5">有工具调用，进入下一轮</text>
+  <path class="e" d="M340 561L340 622" marker-end="url(#event_stream-a)"/>
+  <rect x="303.5" y="582.5" width="73" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="340" y="596.5">无工具调用</text>
+  <rect class="n" x="195" y="623" width="290" height="46" rx="5"/>
+  <text class="c t" x="340" y="642.5">agent_end</text>
+  <text class="c g" x="340" y="659.5">final_response, turn_count, message_count</text>
+  <path class="e er" d="M580 566L580 622" marker-end="url(#event_stream-ar)"/>
+  <rect class="x" x="512" y="623" width="176" height="46" rx="5"/>
+  <text class="c t" x="600" y="642.5">error</text>
+  <text class="c g" x="600" y="659.5">error_type, error_message</text>
+  <rect x="517.5" y="582.5" width="125" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="580" y="596.5">出错或达到轮数上限</text>
+</svg>

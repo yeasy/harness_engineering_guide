@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="404" viewBox="0 0 720 404" id="message_flow" role="img" aria-labelledby="message_flow-title message_flow-desc">
+  <title id="message_flow-title">Message history and content blocks</title>
+  <desc id="message_flow-desc">Messages are appended to the history in order. The user message carries a TextBlock. An assistant message can carry a ThinkingBlock, a TextBlock, and a ToolUseBlock. After running the tool, the runtime puts a ToolResultBlock in a user message and uses tool_use_id to refer to the id of the ToolUseBlock. The model infers again, and the conversation ends when the response has no ToolUseBlock.</desc>
+  <style>
+    #message_flow { max-width: 100%; height: auto }
+    #message_flow text { font: 14px Inter, Helvetica, Arial, sans-serif; fill: #161616 }
+    #message_flow .c { text-anchor: middle }
+    #message_flow .r { text-anchor: end }
+    #message_flow .s { font-size: 13px }
+    #message_flow .g { font-size: 12px; fill: #525252 }
+    #message_flow .t { font-weight: bold }
+    #message_flow .n { fill: #FFFFFF; stroke: #A8A8A8 }
+    #message_flow .p { fill: #F7F8FA; stroke: #DDE1E6 }
+    #message_flow .m { fill: #F2F4F8; stroke: #A8A8A8 }
+    #message_flow .b { fill: #EDF5FF; stroke: #4589FF }
+    #message_flow .k { fill: #D0E2FF; stroke: #0F62FE; stroke-width: 2 }
+    #message_flow .x { fill: #FFF1F1; stroke: #FA4D56 }
+    #message_flow .e { fill: none; stroke: #8D8D8D; stroke-width: 1.2 }
+    #message_flow .d { stroke-dasharray: 4 3 }
+    #message_flow .er { stroke: #FA4D56 }
+    #message_flow .eb { stroke: #4589FF }
+  </style>
+  <defs>
+    <marker id="message_flow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#8D8D8D"/></marker>
+    <marker id="message_flow-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#FA4D56"/></marker>
+    <marker id="message_flow-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.5L10 5L0 9.5Z" fill="#4589FF"/></marker>
+  </defs>
+  <rect width="720" height="404" fill="#FFFFFF"/>
+  <text class="g" x="20" y="24">Role</text>
+  <text class="g" x="130" y="24">Content blocks in the message</text>
+  <text class="g" x="560" y="24">Produced by</text>
+  <rect class="p" x="114" y="34" width="424" height="64" rx="6"/>
+  <text class="t" x="20" y="71">user</text>
+  <text x="560" y="71">User input</text>
+  <rect class="p" x="114" y="130" width="424" height="64" rx="6"/>
+  <text class="t" x="20" y="167">assistant</text>
+  <text x="560" y="158">Model inference</text>
+  <text class="g" x="560" y="176">Requests a tool</text>
+  <rect class="p" x="114" y="226" width="424" height="64" rx="6"/>
+  <text class="t" x="20" y="263">user</text>
+  <text x="560" y="254">Runtime runs the tool</text>
+  <text class="g" x="560" y="272">Appended to the history</text>
+  <rect class="p" x="114" y="322" width="424" height="64" rx="6"/>
+  <text class="t" x="20" y="359">assistant</text>
+  <text x="560" y="341">Model infers again</text>
+  <text class="g" x="560" y="359">No tool call,</text>
+  <text class="g" x="560" y="377">so the conversation ends</text>
+  <path class="e" d="M180 98L180 130" marker-end="url(#message_flow-a)"/>
+  <path class="e" d="M180 194L180 226" marker-end="url(#message_flow-a)"/>
+  <path class="e" d="M180 290L180 322" marker-end="url(#message_flow-a)"/>
+  <rect class="n" x="126" y="44" width="108" height="44" rx="5"/>
+  <text class="c t" x="180" y="71">TextBlock</text>
+  <rect class="n" x="124" y="140" width="112" height="44" rx="5"/>
+  <text class="c t" x="180" y="158.5">ThinkingBlock</text>
+  <text class="c g" x="180" y="175.5">optional</text>
+  <rect class="n" x="250" y="140" width="108" height="44" rx="5"/>
+  <text class="c t" x="304" y="167">TextBlock</text>
+  <rect class="b" x="372" y="140" width="152" height="44" rx="5"/>
+  <text class="c t" x="448" y="158.5">ToolUseBlock</text>
+  <text class="c g" x="448" y="175.5">id = "t1"</text>
+  <rect class="b" x="372" y="236" width="152" height="44" rx="5"/>
+  <text class="c t" x="448" y="254.5">ToolResultBlock</text>
+  <text class="c g" x="448" y="271.5">tool_use_id = "t1"</text>
+  <rect class="n" x="126" y="332" width="108" height="44" rx="5"/>
+  <text class="c t" x="180" y="359">TextBlock</text>
+  <path class="e eb" d="M448 184L448 236" marker-end="url(#message_flow-ab)"/>
+  <rect x="405.6" y="200.5" width="84.8" height="19" fill="#FFFFFF"/>
+  <text class="c s" x="448" y="214.5">Paired by id</text>
+</svg>
