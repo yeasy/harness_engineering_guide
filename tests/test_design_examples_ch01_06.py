@@ -551,14 +551,14 @@ class ConsolidationTests(BookExampleTestCase):
             extract_keywords=str.split,
             deduplicate_profiles=lambda items: items,
             compress_references=lambda items, max_lines: items,
-            save_claude_md_atomic=save,
+            save_memory_md_atomic=save,
         )
 
     def state(self, book):
         return book.ConsolidationState(
             last_consolidation=datetime.now() - timedelta(days=2),
             current_project="p",
-            claude_md={
+            memory_md={
                 "user_profile": [{"key": "tone", "value": "old"}],
                 "project_context": {},
                 "learning": [],
@@ -591,7 +591,7 @@ class ConsolidationTests(BookExampleTestCase):
             state = self.state(book)
             with self.assertLogs("book_example", "ERROR"):
                 self.assertFalse(asyncio.run(book.autoDream_consolidation(state)))
-            self.assertEqual(state.claude_md["user_profile"][0]["value"], "old")
+            self.assertEqual(state.memory_md["user_profile"][0]["value"], "old")
             self.assertEqual(state.recent_conversations, ["m1"])
             self.assertTrue(book.should_consolidate(state))
 
