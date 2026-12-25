@@ -59,6 +59,13 @@ warn_return_any = true
 warn_unused_configs = true
 disallow_untyped_defs = false
 
+# rpds-py (an indirect dependency) ships stubs that use Python 3.12 syntax,
+# which mypy rejects while checking against 3.11. Do not read them.
+[[tool.mypy.overrides]]
+module = ["rpds", "rpds.*"]
+follow_imports = "skip"
+follow_imports_for_stubs = true
+
 [tool.pylint.main]
 fail-under = 9.0
 py-version = "3.11"
