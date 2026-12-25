@@ -18,7 +18,7 @@
 
 Harness 原指马具，骑手用它引导马匹的方向，本书取“驾驭”之意。Agent Harness 包含运行时引擎、工具层、记忆子系统、模型集成与输出治理、编排引擎五大核心子系统，以及贯穿其中的安全层和可观测性层。
 
-本书不讲“Agent 是什么”，这是 [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/) 的主题；不讲“上下文如何管理”，这属于 [《大模型上下文工程权威指南》](https://baohua.ai/books/context_engineering_guide/) 的范围；也不讲“AI 安全攻防”，[《大模型安全权威指南》](https://baohua.ai/books/ai_security_guide/) 已有深入论述。本书只回答一个问题： **如何设计和构建驱动智能体的工程基础设施**。
+本书不讲“Agent 是什么”，这是 [《智能体 AI 权威指南》](https://baohua.ai/books/agentic_ai_guide/) 的主题；不系统讲解“上下文如何管理”，这属于 [《大模型上下文工程权威指南》](https://baohua.ai/books/context_engineering_guide/) 的范围；也不讲“AI 安全攻防”，[《大模型安全权威指南》](https://baohua.ai/books/ai_security_guide/) 已有深入论述。本书只回答一个问题： **如何设计和构建驱动智能体的工程基础设施**。
 
 ## 从哪里开始
 
