@@ -47,7 +47,7 @@ class RetryConfig:
         self.exponential_base = exponential_base
         self.jitter = jitter
         self.retryable_exceptions = (
-            retryable_exceptions or RETRYABLE_EXCEPTIONS
+            RETRYABLE_EXCEPTIONS if retryable_exceptions is None else retryable_exceptions
         )
 
     def should_retry(self, exception: Exception) -> bool:
@@ -74,14 +74,13 @@ class RetryConfig:
         delay = self.initial_delay * (
             self.exponential_base ** (attempt - 1)
         )
-        delay = min(delay, self.max_delay)
 
         # 添加抖动，防止雷鸣羊群效应
         if self.jitter:
             jitter_amount = delay * 0.1  # 10% 的抖动
             delay += random.uniform(0, jitter_amount)
 
-        return delay
+        return min(delay, self.max_delay)
 
 
 class RetryDecorator:

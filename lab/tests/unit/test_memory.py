@@ -251,6 +251,43 @@ class TestMemoryRequirement:
 
 class TestContextAssembler:
     @pytest.mark.asyncio
+    async def test_context_budget_includes_separators(self, tmp_dir):
+        store = MemoryStore(tmp_dir)
+        assert await store.save(MemoryEntry("u", "A" * 7, memory_type="user"))
+        assert await store.save(MemoryEntry("p", "B" * 4, memory_type="project"))
+        assembler = ContextAssembler(store, token_budget=12)
+        small = await assembler.assemble("project style")
+        assert assembler._estimate_tokens(small) <= 12
+        assert "User Profile" in small and "Project Context" not in small
+        assembler.token_budget = 13
+        full = await assembler.assemble("project style")
+        assert assembler._estimate_tokens(full) == 13
+        assert "User Profile" in full and "Project Context" in full
+
+    @pytest.mark.asyncio
+    async def test_recent_entries_use_memory_timestamps(self, tmp_dir, monkeypatch):
+        store = MemoryStore(tmp_dir)
+        assembler = ContextAssembler(store)
+        ids = {}
+        for kind in ("episodic", "feedback"):
+            ids[kind] = []
+            for day in range(1, 13):
+                entry = MemoryEntry(f"entry-{13-day}", f"day-{day}", kind)
+                entry.last_modified = datetime(2025, 1, day)
+                assert await store.save(entry)
+                ids[kind].append(entry.id)
+
+        async def listed(kind):
+            return ids[kind][::-1] if kind == "episodic" else ids[kind]
+
+        monkeypatch.setattr(store, "list_by_type", listed)
+        latest = [f"day-{day}" for day in range(12, 0, -1)]
+        history = await assembler._gather_recent_history()
+        feedback = await assembler._gather_feedback()
+        assert history.split("\n\n")[1:] == latest[:10]
+        assert feedback.split("\n\n")[1:] == latest[:5]
+
+    @pytest.mark.asyncio
     async def test_analyze_query_user_profile(self, tmp_dir):
         store = MemoryStore(tmp_dir)
         assembler = ContextAssembler(store)

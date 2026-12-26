@@ -535,12 +535,13 @@ class OrchestrationEngine:
                 print(f"后续可执行Task: {notification.next_tasks}")
 
             # 尝试状态转移
+            previous = self.state_machine.current_state
             next_state = self.state_machine.find_next_state()
             if next_state:
                 print(f"[转移] {self.state_machine.current_state} -> {next_state}")
                 self.state_machine.transition(next_state)
 
-            if not executed:
+            if not executed and self.state_machine.current_state == previous:
                 break
 
             iterations += 1

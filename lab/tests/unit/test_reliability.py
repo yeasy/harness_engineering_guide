@@ -197,6 +197,33 @@ class TestSpan:
 
 
 class TestRetryDecorator:
+    @pytest.mark.asyncio
+    async def test_empty_retry_list_disables_sync_and_async_retries(self):
+        retry = RetryDecorator(retryable_exceptions=set(), initial_delay=0)
+        calls = []
+
+        @retry
+        def sync_call():
+            calls.append("sync")
+            raise TimeoutError
+
+        @retry
+        async def async_call():
+            calls.append("async")
+            raise TimeoutError
+
+        with pytest.raises(TimeoutError):
+            sync_call()
+        with pytest.raises(TimeoutError):
+            await async_call()
+        assert calls == ["sync", "async"]
+
+    def test_jitter_respects_max_delay(self, monkeypatch):
+        monkeypatch.setattr("mini_harness.reliability.resilience.random.uniform", lambda a, b: b)
+        config = RetryConfig(max_attempts=11)
+        assert config.calculate_delay(1) == pytest.approx(1.1)
+        assert config.calculate_delay(10) == config.max_delay
+
     def test_async_detection_avoids_deprecated_asyncio_helper(self, monkeypatch):
         def deprecated_probe(_function):
             raise AssertionError("deprecated asyncio probe used")
@@ -410,6 +437,22 @@ class TestCircuitBreaker:
 
 
 class TestMonitoringSystem:
+    def test_no_failure_rate_without_calls(self):
+        system = MonitoringSystem()
+        assert system.get_metrics_report()["failure_rate"] == 0
+        assert ToolMetrics("tool").failure_rate == 0
+        assert system.check_health() == []
+
+    def test_error_rate_at_the_threshold_does_not_alert(self):
+        system = MonitoringSystem(error_rate_threshold=0.05, tool_failure_threshold=0.05)
+        for i in range(20):
+            system.record_execution("tool", success=i > 0, duration_ms=1.0)
+        assert system.metrics.failure_rate == 0.05
+        assert system.metrics.tool_metrics["tool"].failure_rate == 0.05
+        assert system.check_health() == []
+        system.record_execution("tool", success=False, duration_ms=1.0)
+        assert len(system.check_health()) == 2
+
     def test_monitoring_system_creation(self):
         system = MonitoringSystem()
         assert system.error_rate_threshold == 0.1

@@ -50,15 +50,18 @@ def localize_gitbook_links(page_html, path_to_id, site):
 
     def local_href(match):
         route = match.group(1).rstrip("/").lower()
+        anchor = match.group(2)
         page_id = routes.get(route)
         if page_id is None:
             # GitBook adds the SUMMARY part heading ahead of the source path.
             part, _, chapter = route.partition("/")
             if part.startswith("di-") or part == "fu-lu":
                 page_id = routes.get(chapter)
+        if page_id and anchor:
+            return f'href="{anchor}" data-page="{page_id}"'
         return f'href="#{page_id}"' if page_id else match.group(0)
 
-    return re.sub(r'href="' + re.escape(prefix) + r'([^"?#]+)"', local_href, page_html)
+    return re.sub(r'href="' + re.escape(prefix) + r'([^"?#]+)(#[^"]+)?"', local_href, page_html)
 
 
 def process_file(text, reldir, mermaid_store, path_to_id):
@@ -82,9 +85,11 @@ def process_file(text, reldir, mermaid_store, path_to_id):
     text = re.sub(r'<img\s+[^>]*src="([^"]+)"[^>]*>', html_img, text)
     def md_link(m):
         label, target = m.group(1), m.group(2).strip()
-        if "#" in target: target = target.split("#", 1)[0]
+        target, _, anchor = target.partition("#")
         if not target.endswith(".md"): return m.group(0)
         pid = path_to_id.get(posixpath.normpath(posixpath.join(reldir, target)))
+        if pid and anchor:
+            return f'[{label}](#{anchor}){{data-page="{pid}"}}'
         return f"[{label}](#{pid})" if pid else m.group(0)
     text = re.sub(r'(?<!\!)\[([^\]]*)\]\(([^)]+?\.md(?:#[^)]*)?)\)', md_link, text)
     return text
@@ -176,11 +181,52 @@ $body$
  var sb=document.getElementById('sidebar'),crumb=document.getElementById('crumb'),prog=document.getElementById('prog'),toggle=document.getElementById('navToggle');
  function curId(){var a=document.querySelector('.page.active');return a?a.id:order[0]}
  function setToc(id){var ls=sb.querySelectorAll('a[data-target]');for(var i=0;i<ls.length;i++){var on=ls[i].getAttribute('data-target')===id;ls[i].classList.toggle('active',on);if(on)ls[i].scrollIntoView({block:'nearest'})}}
- function show(id){var i=order.indexOf(id);if(i<0){i=0;id=order[0]}for(var k=0;k<pages.length;k++)pages[k].classList.toggle('active',pages[k].id===id);crumb.textContent=titleById[id];prog.textContent=(i+1)+' / '+order.length;setToc(id);if(toggle)toggle.checked=false;var de=document.documentElement,sbv=de.style.scrollBehavior;de.style.scrollBehavior='auto';window.scrollTo(0,0);de.style.scrollBehavior=sbv;if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
- document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(a){var id=a.getAttribute('href').slice(1);if(titleById[id]){e.preventDefault();show(id)}}});
+ function decodeHash(raw){try{return decodeURIComponent(raw)}catch(_){return raw}}
+ function findAnchor(page,id){
+   if(!id)return null;
+   var target=document.getElementById(id);
+   if(target&&page.contains(target))return target;
+   // Pandoc appends a number to repeated headings in the combined document.
+   var prefix=id+'-',all=page.querySelectorAll('[id]');
+   for(var i=0;i<all.length;i++){
+     if(all[i].id===id||all[i].id.indexOf(prefix)===0&&/^\d+$$/.test(all[i].id.slice(prefix.length)))return all[i]
+   }
+   return null
+ }
+ function show(id,anchor){
+   var i=order.indexOf(id);if(i<0){i=0;id=order[0]}
+   for(var k=0;k<pages.length;k++)pages[k].classList.toggle('active',k===i);
+   crumb.textContent=titleById[id];prog.textContent=(i+1)+' / '+order.length;
+   setToc(id);if(toggle)toggle.checked=false;
+   var de=document.documentElement,sbv=de.style.scrollBehavior;
+   de.style.scrollBehavior='auto';
+   var target=findAnchor(pages[i],anchor);
+   if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+   de.style.scrollBehavior=sbv;
+   var next=target?target.id:id;
+   if(decodeHash(location.hash.slice(1))!==next)history.replaceState(null,'','#'+next)
+ }
+ function navigate(raw,pageId){
+   var id=decodeHash(raw);
+   if(order.indexOf(pageId)>=0){show(pageId,id);return true}
+   if(order.indexOf(id)>=0){show(id);return true}
+   var target=document.getElementById(id),page=target&&target.closest('.page');
+   if(page){show(page.id,id);return true}
+   return false
+ }
+ document.addEventListener('click',function(e){
+   var a=e.target.closest('a[href^="#"]');
+   if(a&&navigate(a.getAttribute('href').slice(1),a.getAttribute('data-page')))e.preventDefault()
+ });
  window.addEventListener('keydown',function(e){if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'){var i=order.indexOf(curId());if(i<order.length-1)show(order[i+1])}else if(e.key==='ArrowLeft'){var j=order.indexOf(curId());if(j>0)show(order[j-1])}});
- window.addEventListener('hashchange',function(){var id=location.hash.slice(1);if(id&&titleById[id]&&id!==curId())show(id)});
- var h=location.hash.slice(1);show(h&&titleById[h]?h:order[0]);
+ window.addEventListener('hashchange',function(){navigate(location.hash.slice(1))});
+ // Embedded images can move a heading after the initial layout.
+ var initial=location.hash.slice(1);
+ if(initial&&order.indexOf(initial)<0){
+   history.scrollRestoration='manual';
+   window.addEventListener('load',function(){if(location.hash.slice(1)===initial)navigate(initial)});
+ }
+ if(!navigate(initial))show(order[0]);
 })();
 </script>
 </body>
@@ -242,7 +288,7 @@ def main():
         tpl = os.path.join(temp_dir, "template.html")
         with open(tpl, "w", encoding="utf-8") as template:
             template.write(TEMPLATE)
-        cmd = ["pandoc", "-", "-f", "markdown+lists_without_preceding_blankline", "-t", "html5",
+        cmd = ["pandoc", "-", "-f", "markdown+lists_without_preceding_blankline+gfm_auto_identifiers", "-t", "html5",
                "--standalone", "--embed-resources", "--mathml",
                "--template", tpl, "--metadata", f"title={a.title}"]
         print("  running pandoc ...")

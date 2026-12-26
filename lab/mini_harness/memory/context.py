@@ -105,37 +105,23 @@ class ContextAssembler:
 
         return "## References\n\n" + "\n\n".join(sections)
 
-    async def _gather_recent_history(self) -> str:
-        """收集最近的对话历史"""
-        # 查询episodic类型的记忆，这些通常包含对话历史
-        histories = await self.memory_store.list_by_type("episodic")
-
-        if not histories:
-            return ""
-
-        sections = []
-        # 仅获取最近的10条历史记录
-        for hist_id in histories[-10:]:
-            entry = await self.memory_store.load(hist_id, "episodic")
+    async def _recent(self, memory_type: str, title: str, limit: int) -> str:
+        """按最后修改时间倒序取最近记录，同一时刻以编号排序。"""
+        entries = []
+        for memory_id in await self.memory_store.list_by_type(memory_type):
+            entry = await self.memory_store.load(memory_id, memory_type)
             if entry:
-                sections.append(entry.content)
+                entries.append(entry)
+        if not entries:
+            return ""
+        entries.sort(key=lambda entry: (-entry.last_modified.timestamp(), entry.id))
+        return "\n\n".join([title, *(entry.content for entry in entries[:limit])])
 
-        return "## Recent History\n\n" + "\n\n".join(sections)
+    async def _gather_recent_history(self) -> str:
+        return await self._recent("episodic", "## Recent History", 10)
 
     async def _gather_feedback(self) -> str:
-        """收集反馈记录"""
-        feedbacks = await self.memory_store.list_by_type("feedback")
-
-        if not feedbacks:
-            return ""
-
-        sections = []
-        for fb_id in feedbacks[:5]:  # 仅最近的 5 条反馈
-            entry = await self.memory_store.load(fb_id, "feedback")
-            if entry:
-                sections.append(entry.content)
-
-        return "## Recent Feedback\n\n" + "\n\n".join(sections)
+        return await self._recent("feedback", "## Recent Feedback", 5)
 
     def _estimate_tokens(self, text: str) -> int:
         """粗略估算：每 4 个 UTF-8 字节约 1 个 token；精确值应使用模型的计数接口"""
@@ -171,16 +157,12 @@ class ContextAssembler:
 
         # 按优先级排序，限制总大小
         priority_order = ["user_profile", "project", "recent_history", "references", "feedback"]
-        assembled_parts = []
-        current_tokens = 0
-
+        context = ""
         for priority in priority_order:
-            if priority in gathered and gathered[priority]:
-                content = gathered[priority]
-                tokens = self._estimate_tokens(content)
+            content = gathered.get(priority)
+            if content:
+                candidate = f"{context}\n\n{content}" if context else content
+                if self._estimate_tokens(candidate) <= self.token_budget:
+                    context = candidate
 
-                if current_tokens + tokens <= self.token_budget:
-                    assembled_parts.append(content)
-                    current_tokens += tokens
-
-        return "\n\n".join(assembled_parts)
+        return context

@@ -345,6 +345,22 @@ def _two_tool_calls():
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("at_end", ["normal", "inference_error", "turn_limit"])
+async def test_each_started_turn_has_one_matching_end(at_end):
+    responses = [_two_tool_calls(), RuntimeMessage.assistant([TextBlock(text="ok")])]
+    if at_end == "inference_error":
+        responses[-1] = None
+    engine = _ScriptedEngine(responses)
+    engine.max_turns = 1 if at_end == "turn_limit" else 2
+    events = [event async for event in engine.run("go")]
+    turns = [(e.event_type, e.metadata["turn_number"]) for e in events
+             if e.event_type in (EventType.TURN_START, EventType.TURN_END)]
+    assert turns == [(kind, i) for i in range(engine.max_turns)
+                     for kind in (EventType.TURN_START, EventType.TURN_END)]
+    assert events[-1].event_type == EventType.AGENT_END
+
+
+@pytest.mark.asyncio
 async def test_completed_run_counts_turns_and_groups_tool_results():
     engine = _ScriptedEngine([_two_tool_calls(), RuntimeMessage.assistant([TextBlock(text="ok")])])
     events = [event async for event in engine.run("go")]

@@ -366,6 +366,13 @@ class HumanReviewExamples(BookExampleTestCase):
 class FaultToleranceExamples(BookExampleTestCase):
     FILE = "11_reliability/11.3_fault_tolerance.md"
 
+    def test_retry_jitter_respects_max_delay(self):
+        for ns in self.both(self.FILE, "class RetryPolicy"):
+            policy = ns["RetryPolicy"](ns["RetryConfig"](max_attempts=11))
+            with unittest.mock.patch("random.uniform", side_effect=lambda low, high: high):
+                self.assertAlmostEqual(policy._calculate_delay(1), 1.1)
+                self.assertEqual(policy._calculate_delay(10), 60.0)
+
     def test_half_open_breaker_admits_one_probe(self):
         for ns in self.both(self.FILE, "class CircuitBreaker:"):
             now = [0.0]

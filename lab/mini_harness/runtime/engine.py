@@ -53,6 +53,7 @@ class RuntimeEngine:
             response = await self._infer(state)
 
             if response is None:
+                yield TurnEndEvent(metadata={"turn_number": turn, "has_tool_calls": False})
                 yield ErrorEvent(metadata={"error": "Inference failed", "turn": turn})
                 stop_reason = "error"
                 break
@@ -87,6 +88,7 @@ class RuntimeEngine:
             else:
                 # 没有工具调用，循环结束
                 stop_reason = "completed"
+                yield TurnEndEvent(metadata={"turn_number": turn, "has_tool_calls": False})
                 break
 
             yield TurnEndEvent(metadata={"turn_number": turn, "has_tool_calls": bool(tool_calls)})

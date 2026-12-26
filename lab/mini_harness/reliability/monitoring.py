@@ -59,8 +59,8 @@ class ToolMetrics:
 
     @property
     def failure_rate(self) -> float:
-        """失败率"""
-        return 1.0 - self.success_rate
+        """失败率，无调用时记为零"""
+        return self.error_count / self.call_count if self.call_count else 0.0
 
     @property
     def avg_duration_ms(self) -> float:
@@ -102,8 +102,8 @@ class SystemMetrics:
 
     @property
     def failure_rate(self) -> float:
-        """系统失败率"""
-        return 1.0 - self.success_rate
+        """系统失败率，无调用时记为零"""
+        return self.failed_executions / self.total_executions if self.total_executions else 0.0
 
     @property
     def avg_latency_ms(self) -> float:
@@ -197,7 +197,7 @@ class MonitoringSystem:
 
         # 检查系统错误率
         # 尚无调用时没有错误率可言，不告警
-        error_rate = self.metrics.failure_rate if self.metrics.total_executions else 0.0
+        error_rate = self.metrics.failure_rate
         if error_rate > self.error_rate_threshold:
             alert = Alert(
                 alert_type="error_rate_high",

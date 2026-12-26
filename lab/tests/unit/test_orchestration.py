@@ -318,6 +318,26 @@ class TestSubAgentFactory:
 
 class TestOrchestrationEngine:
     @pytest.mark.asyncio
+    async def test_sample_workflow_reaches_complete_after_tasks_finish(self, capsys):
+        from mini_harness.orchestration.engine import main
+
+        await main()
+        output = capsys.readouterr().out
+        assert output.count('"state": "completed"') == 4
+        assert '"final_state": "complete"' in output
+
+    @pytest.mark.asyncio
+    async def test_a_stalled_transition_stops_the_workflow(self):
+        engine = OrchestrationEngine()
+        engine.setup_workflow(
+            [StateDefinition("start", StateType.INITIAL, "Begin")],
+            [TransitionDefinition("start", "start")],
+        )
+        result = await engine.execute_workflow("start", {}, max_iterations=5)
+        assert result["iterations"] < 5
+        assert result["final_state"] == "start"
+
+    @pytest.mark.asyncio
     async def test_simple_workflow(self):
         engine = OrchestrationEngine()
 
@@ -339,7 +359,7 @@ class TestOrchestrationEngine:
         engine.register_tasks(tasks)
 
         result = await engine.execute_workflow("start", {})
-        assert result["final_state"] in ["done", "process"]
+        assert result["final_state"] == "done"
         assert "t1" in result["task_states"]
 
     @pytest.mark.asyncio
