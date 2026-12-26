@@ -232,6 +232,41 @@ class TestMemoryStore:
         bak_path = os.path.join(tmp_dir, "by_type", "project", "versioned.bak")
         assert os.path.exists(bak_path)
 
+    @pytest.mark.asyncio
+    async def test_update_refreshes_time_and_version(self, tmp_dir):
+        store = MemoryStore(tmp_dir)
+        for day in range(1, 7):
+            entry = MemoryEntry(f"f{day}", f"feedback-{day}", memory_type="feedback", tags=["t"])
+            entry.created_at = entry.last_modified = datetime(2025, 1, day)
+            assert await store.save(entry)
+
+        # save 用于导入时保留原有时间和版本号
+        imported = await store.load("f1", "feedback")
+        assert (imported.last_modified, imported.version) == (datetime(2025, 1, 1), 1)
+
+        assert await store.update("f1", "corrected", memory_type="feedback")
+
+        updated = await store.load("f1", "feedback")
+        assert updated.last_modified > datetime(2025, 1, 6)
+        assert (updated.created_at, updated.version, updated.tags) == (
+            datetime(2025, 1, 1),
+            2,
+            ["t"],
+        )
+        recent = (await ContextAssembler(store)._gather_feedback()).split("\n\n")[1:]
+        assert recent == ["corrected", "feedback-6", "feedback-5", "feedback-4", "feedback-3"]
+
+    @pytest.mark.asyncio
+    async def test_update_missing_or_rejected(self, tmp_dir):
+        store = MemoryStore(tmp_dir)
+        assert await store.update("absent", "x", memory_type="feedback") is False
+        assert await store.load("absent", "feedback") is None
+
+        assert await store.save(MemoryEntry("kept", "old", memory_type="feedback"))
+        assert await store.update("kept", "api_key=sk-" + "a" * 40, "feedback") is False
+        kept = await store.load("kept", "feedback")
+        assert (kept.content, kept.version) == ("old", 1)
+
 
 # ============ MemoryRequirement Tests ============
 

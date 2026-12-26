@@ -159,7 +159,7 @@ class MemoryStore:
         return self.types_dir / memory_type / f"{memory_id}.md"
 
     async def save(self, entry: MemoryEntry) -> bool:
-        """保存记忆条目"""
+        """原样写入条目，保留其中的时间戳和版本号；修改已有记忆请用 update"""
         try:
             if contains_sensitive_value(entry.content):
                 raise ValueError("Memory content appears to contain secrets or PII")
@@ -194,6 +194,17 @@ class MemoryStore:
         except Exception as e:
             print(f"Error loading memory {memory_id}: {e}")
             return None
+
+    async def update(self, memory_id: str, content: str, memory_type: str = "episodic") -> bool:
+        """修改已有记忆的内容，刷新修改时间并将版本号加一；记忆不存在时返回 False"""
+        entry = await self.load(memory_id, memory_type)
+        if entry is None:
+            return False
+
+        entry.content = content
+        entry.last_modified = datetime.now()
+        entry.version += 1
+        return await self.save(entry)
 
     async def list_by_type(self, memory_type: str) -> List[str]:
         """列出某类型的所有记忆"""
