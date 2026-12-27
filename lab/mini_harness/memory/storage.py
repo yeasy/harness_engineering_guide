@@ -5,6 +5,7 @@ mini_harness/memory/storage.py - Memory storage layer
 import asyncio
 import json
 import os
+import re
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -59,17 +60,19 @@ tags: {json.dumps(self.tags)}
         return frontmatter + self.content
 
     @classmethod
-    def from_markdown(cls, content: str, memory_id: str) -> "MemoryEntry":
+    def from_markdown(
+        cls, content: str, memory_id: str, default_type: str = "episodic"
+    ) -> "MemoryEntry":
         """从 Markdown 解析"""
         import yaml
 
-        parts = content.split("---")
-        if len(parts) < 3:
-            # 没有 frontmatter，创建默认项
-            return cls(memory_id, content)
+        parts = re.split(r"^---[ \t]*\r?$", content, maxsplit=2, flags=re.MULTILINE)
+        if len(parts) < 3 or parts[0]:
+            # 正文中的分隔线不属于文件头。
+            return cls(memory_id, content, memory_type=default_type)
 
         frontmatter_str = parts[1]
-        body = "---".join(parts[2:]).strip()
+        body = parts[2].strip()
 
         # 安全解析 YAML，处理可能的解析错误
         try:
@@ -94,7 +97,7 @@ tags: {json.dumps(self.tags)}
             entry = cls(
                 memory_id=memory_id,
                 content=body,
-                memory_type=metadata.get("type", "episodic") if metadata else "episodic",
+                memory_type=metadata.get("type", default_type) if metadata else default_type,
                 tags=metadata.get("tags", []) if metadata else [],
                 confidence=metadata.get("confidence", 1.0) if metadata else 1.0,
                 expiry=expiry,
@@ -127,7 +130,7 @@ tags: {json.dumps(self.tags)}
         except Exception as e:
             print(f"Error parsing metadata for {memory_id}: {e}")
             # 返回带默认值的条目
-            return cls(memory_id, body, memory_type="episodic")
+            return cls(memory_id, body, memory_type=default_type)
 
 
 class MemoryStore:
@@ -190,7 +193,10 @@ class MemoryStore:
                 return None
 
             content = path.read_text(encoding="utf-8")
-            return MemoryEntry.from_markdown(content, memory_id)
+            entry = MemoryEntry.from_markdown(content, memory_id, default_type=memory_type)
+            if entry.type != memory_type:
+                raise ValueError("memory type conflicts with directory")
+            return entry
         except Exception as e:
             print(f"Error loading memory {memory_id}: {e}")
             return None

@@ -257,6 +257,30 @@ class TestMemoryStore:
         assert recent == ["corrected", "feedback-6", "feedback-5", "feedback-4", "feedback-3"]
 
     @pytest.mark.asyncio
+    @pytest.mark.parametrize(
+        "content", ["old", "---\nversion: 3\n---\nold", "notes\n---\ntype: episodic\n---\nold"]
+    )
+    async def test_update_defaults_to_directory_type(self, tmp_dir, content):
+        store = MemoryStore(tmp_dir)
+        assert await store.save(MemoryEntry("f1", "keep"))
+        path = Path(tmp_dir) / "by_type" / "feedback" / "f1.md"
+        path.write_text(content, encoding="utf-8")
+        assert await store.update("f1", "new", "feedback")
+        assert (await store.load("f1", "feedback")).content == "new"
+        assert (await store.load("f1", "episodic")).content == "keep"
+
+    @pytest.mark.asyncio
+    async def test_conflicting_type_cannot_redirect_an_update(self, tmp_dir):
+        store = MemoryStore(tmp_dir)
+        assert await store.save(MemoryEntry("f1", "keep"))
+        path = Path(tmp_dir) / "by_type" / "feedback" / "f1.md"
+        content = "---\ntype: episodic\n---\nold"
+        path.write_text(content, encoding="utf-8")
+        assert not await store.update("f1", "new", "feedback")
+        assert path.read_text(encoding="utf-8") == content
+        assert (await store.load("f1", "episodic")).content == "keep"
+
+    @pytest.mark.asyncio
     async def test_update_missing_or_rejected(self, tmp_dir):
         store = MemoryStore(tmp_dir)
         assert await store.update("absent", "x", memory_type="feedback") is False

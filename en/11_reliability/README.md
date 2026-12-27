@@ -69,7 +69,7 @@ Before discussing specific techniques, set measurable targets. The values below 
 | MTTR (mean time to recovery) | Average time from the alert to restored service | <5 minutes |
 | Rate of claims that contradict evidence | From a sample labeled by hand, with a confidence interval | Set by task risk |
 
-Availability here is based on requests: 99.9% means that at most 1 in 1,000 valid requests fails. Measured by time, the same figure means about 1.4 minutes of downtime per day. Do not mix the two definitions.
+If the measurement period includes 1,000 valid requests, at most one can fail for availability to reach 99.9%. Measured by uptime each day, the same target allows about 1.4 minutes of downtime per day. Do not mix the two definitions.
 
 ## Learning Path
 
