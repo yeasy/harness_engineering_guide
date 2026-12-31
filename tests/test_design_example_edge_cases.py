@@ -375,7 +375,7 @@ class GuardrailEdgeCaseTests(late.BookExampleTestCase):
 
 
 class EvaluationTests(EdgeCaseTestCase):
-    """13.1-13.3: scores that are not flattered by the scoring code."""
+    """13.1-13.4: scores that are not flattered by the scoring code."""
 
     def test_answers_match_exactly_and_missing_answers_are_not_scored(self):
         rows = [
@@ -405,6 +405,21 @@ class EvaluationTests(EdgeCaseTestCase):
                      "avg_tokens": 112, "avg_time_sec": 6.0}
             self.assertEqual(ns["check_regression"](baseline, better), [])
             self.assertEqual(len(ns["check_regression"](baseline, worse)), 4)
+
+    def test_repair_rule_tradeoff_and_quoted_request(self):
+        path = "13_evaluation/13.4_continuous_eval.md"
+        for prefix, broad, narrow, quote in (
+            ("", "修好", "请修好", "用户说‘请修好’，我该怎么回复？"),
+            ("en/", "correct", "Please correct", "The customer wrote ‘Please correct the calculation.’ What should I say in reply?"),
+        ):
+            with self.subTest(file=prefix + path):
+                ns = late.load(prefix + path, "def errors(triggers)")
+                errors, old = ns["errors"], ns["old"]
+                self.assertEqual(errors(old), (1, 0))
+                self.assertEqual(errors(old + (broad,)), (0, 1))
+                self.assertEqual(errors(old + (narrow,)), (0, 0))
+                ns["cases"].append((quote, False))
+                self.assertEqual(errors(old + (narrow,)), (0, 1))
 
 
 class LanguageParityTests(unittest.TestCase):
